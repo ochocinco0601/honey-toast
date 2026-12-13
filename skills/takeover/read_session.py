@@ -7,8 +7,13 @@ and, in a session another session or program launched, the prompts it was launch
 then Claude's last replies. Harness-injected text, tool output and subagent reports are left out.
 If the transcript continues an earlier session, says so.
 
+With --loose-ends, prints instead what the session may have left behind, read from outside without
+loading the whole transcript: lines in its replies that promise or notice something, the agents and
+background commands it started with no sign of finishing, and the files its Write and Edit tool
+calls made outside its folder (files written by shell commands are not seen).
+
 usage: python -I read_session.py <transcript.jsonl> [--replies N] [--reply-chars N] [--person-chars N]
-                                 [--context CHARS]
+                                 [--context CHARS] [--loose-ends [--limit N]]
 """
 import argparse
 import json
@@ -31,6 +36,10 @@ LAUNCHER = "[Sent by the session or program that launched this session, not type
 # Who sent a message is read from Claude Code's own, undocumented "origin" label; the values below were
 # those Claude Code writes as of 2.1.336. Anything else is shown apart and warned about.
 KNOWN_KINDS = ("human", "peer", "task-notification")
+COMMIT = re.compile(r"\b(I will|I['’]ll|I am going to|I['’]m going to|I should|we should|noticed|follow-?up|"
+                    r"still open|next:)", re.I)
+NOTIFIED = re.compile(r"<tool-use-id>([\w-]+)</tool-use-id>")
+ASYNC = "Async agent launched"
 
 
 def local(ts):
@@ -118,6 +127,70 @@ def cut(t, n):
     return t if len(t) <= n else t[:n] + f"\n[cut: {len(t) - n} more characters]"
 
 
+def inside(path, folder):
+    norm = lambda p: p.replace("\\", "/").lower().rstrip("/")
+    return bool(folder) and norm(path).startswith(norm(folder) + "/")
+
+
+def loose_ends(path, out, limit=80):
+    """What the session may have left: promise lines, unfinished agents and background commands,
+    files written outside its folder. Each with its local time."""
+    promises, started, done, files, writes, cwd = [], {}, set(), {}, {}, ""
+    for line in open(path, encoding="utf-8", errors="replace"):
+        done.update(NOTIFIED.findall(line))
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(r, dict) or r.get("isSidechain"):
+            continue
+        cwd = r.get("cwd") or cwd
+        ts = local(r.get("timestamp") or "")
+        content = (r.get("message") or {}).get("content")
+        if not isinstance(content, list):
+            continue
+        for x in content:
+            if not isinstance(x, dict):
+                continue
+            if r.get("type") == "assistant" and x.get("type") == "text":
+                for ln in x.get("text", "").splitlines():
+                    if COMMIT.search(ln):
+                        promises.append((ts, cut(ln.strip(), 240)))
+            elif r.get("type") == "assistant" and x.get("type") == "tool_use":
+                name, inp = x.get("name"), x.get("input") or {}
+                if name in ("Agent", "Task"):
+                    started[x.get("id")] = (ts, "agent", inp.get("description") or (inp.get("prompt") or "")[:80])
+                elif name in ("Bash", "PowerShell") and inp.get("run_in_background"):
+                    started[x.get("id")] = (ts, "background command", inp.get("description") or (inp.get("command") or "")[:80])
+                elif name in ("Write", "Edit", "NotebookEdit") and inp.get("file_path"):
+                    writes[x.get("id")] = (inp["file_path"], ts, cwd)
+            elif x.get("type") == "tool_result":
+                body = x.get("content")
+                body = body if isinstance(body, str) else json.dumps(body)
+                tid = x.get("tool_use_id")
+                if tid in writes and not x.get("is_error"):
+                    f, wts, wcwd = writes.pop(tid)
+                    files[f] = (wts, wcwd)
+                if tid in started and started[tid][1] == "agent" and ASYNC not in body:
+                    done.add(tid)
+    out.write(f"Times are local ({datetime.now().astimezone().tzname()}). Read from the transcript only: anything "
+              "the session never wrote down is not here.\n\n")
+    shown = promises if limit <= 0 else promises[-limit:]
+    out.write(f"# Lines that promise or notice something ({len(promises)}; showing the last {len(shown)})\n\n")
+    if len(shown) < len(promises):
+        out.write(f"[{len(promises) - len(shown)} earlier lines not shown: rerun with --limit 0 to see all]\n")
+    for ts, t in shown:
+        out.write(f"- {ts}  {t}\n")
+    unfinished = [v for i, v in started.items() if i not in done]
+    out.write(f"\n# Agents and background commands with no sign of finishing ({len(unfinished)} of {len(started)})\n\n")
+    for ts, kind, what in unfinished:
+        out.write(f"- {ts}  {kind}: {what}\n")
+    outside = [(f, ts) for f, (ts, c) in files.items() if not inside(f, c)]
+    out.write(f"\n# Files written outside the session's folder ({len(outside)} of {len(files)} written)\n\n")
+    for f, ts in outside:
+        out.write(f"- {ts}  {f}\n")
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("transcript")
@@ -126,7 +199,13 @@ def main(argv):
     ap.add_argument("--person-chars", type=int, default=3000)
     ap.add_argument("--context", type=int, default=0, metavar="CHARS",
                     help="also print the start of Claude's reply just before each of the person's messages")
+    ap.add_argument("--loose-ends", action="store_true",
+                    help="print only what the session may have left behind (promises, unfinished agents, outside files)")
+    ap.add_argument("--limit", type=int, default=80,
+                    help="with --loose-ends, how many of the latest promise lines to print (0 prints all)")
     a = ap.parse_args(argv)
+    if a.loose_ends:
+        return loose_ends(a.transcript, sys.stdout, a.limit)
 
     found = {"person": [], "other": [], "continued": [], "unlabelled": []}
     replies, seen, versions = [], set(), set()

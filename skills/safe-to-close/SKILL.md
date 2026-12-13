@@ -13,7 +13,7 @@ description: Answer the person's housekeeping question about the session in fron
 
 **Grounds:** a short fixed closing list run at the point of handover, in place of each session's memory.
 
-**Beside it:** `/takeover handover` ends a session that is out of context or moving PC, from a fresh tab, and reads the old session's transcript; this skill runs inside the live session, which alone knows what it said but never recorded. The phrases skill's debrief reads this file and goes through the sweep as a check only, changing nothing, and ends with this skill's verdict; this skill runs, and acts, only when invoked: on the question, or on "close up" after that debrief. Asked "safe to close?" by a session already short of context, run the sweep if it can finish; if it cannot, say Not yet and give the `/takeover handover` line instead.
+**Beside it:** `/takeover handover` ends a session that is out of context or moving PC, from a fresh tab, and reads the old session's transcript; this skill runs inside the live session, which alone knows what it said but never recorded. The phrases skill's debrief reads this file and goes through the sweep as a check only, changing nothing, and ends with this skill's verdict; this skill runs, and acts, only when invoked: on the question, or on "close up" after that debrief. A takeover also reads this file, to check another session from outside for the same kinds of item, under its own rules for acting on a session that is not its own. So this sweep's kinds of item are the one list all three use. Asked "safe to close?" by a session already short of context, run the sweep if it can finish; if it cannot, say Not yet and give the `/takeover handover` line instead.
 
 ## The sweep
 
