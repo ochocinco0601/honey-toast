@@ -1,0 +1,5 @@
+field,value,source,invented
+Arrival.arrived_at,"Thursday, 15:10",arrival.md (When),yes
+Arrival.party_id,P01 customer service team lead on shift,arrival.md (From); world-facts.csv Party.party_id and Party.name give the party its id,yes
+Report.words,"Hi all. Since about two o'clock we've been getting calls and chats from customers saying their orders were cancelled straight after they placed them. 11 calls so far plus a pile of chats. The catalogue update went out after lunch, so I'm guessing it's that? Can someone roll it back? I need to know what to tell people.",arrival.md (Their words). The model holds an arrival's words only on Report; this way in has no subtype of its own (view-ways-in.csv: 'Arrival only: no subtype holds the change named'),yes
+Report.on_behalf_of,"the customers calling and chatting to customer service (11 calls and a pile of chats), relayed by its team lead on shift",arrival.md (Their words): the team lead passes on what customers are telling the team,yes

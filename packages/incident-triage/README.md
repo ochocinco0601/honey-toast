@@ -1,0 +1,3 @@
+# Incident triage over a business-flow model
+
+This package holds a method for triaging incidents by reasoning over a model of the business flow an incident touches: the method itself, the data model under it, the views a responder or supervisor reads, a map of where each piece of data would come from, five walks and one tabletop exercise on a public sample application (eShop) with invented incidents, and the scripts that check and build it all. Nothing in it has met a real incident. Start with `guide/SETUP.md`, which says what the package is for, how to read its claims, and what the first session does; `guide/THINKING.md` holds the reasoning, and `views-page.html` shows the nine views filled with the sample cases.

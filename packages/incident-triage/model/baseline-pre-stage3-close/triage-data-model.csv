@@ -1,0 +1,240 @@
+entity,attribute,meaning,key,cardinality_note,kind,derivation,used_by_steps,standard_or_ours,issue,found_by
+Incident,id,The incident the triage works on,PK,,stored,,0; 5; 7; 8; S; 2.5; 2.6; 2.7; 2.S,ITIL incident,-,walk 01
+Incident,way_in,How the signal reached triage,,one per incident; its alerts may have come by several,stored,,0,ours (the method's ways in),-,walk 01; walk 03; walk 04; walk 05
+Incident,notes,"Hypotheses, tests and results, in order",,"ordered text, one log per incident",stored,,2.5; 2.7,ITIL incident record; SRE notes,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Alert,id,One alert,PK,,stored,,0; 3; 4; 2.0,ITIL event,-,walk 01
+Alert,incident_id,The incident the alert is grouped onto,FK -> Incident.id,many alerts to one incident,stored,,0,ITIL event to incident,-,walk 01
+Alert,measure_id,The measure the alert watches,FK -> Measure.id,many alerts to one measure; blank for an alert on a raw signal,stored,,0; 3,ours,-,walk 01; walk 02; walk 03
+Alert,service_name,The emitting service named on the alert,,,stored,,0,OTel service.name,open model gap: links to service records and telemetry,walk 01
+Alert,code_function,The function the exception was raised in,,,stored,,0,OTel code.function.name,open model gap: links to service records and telemetry,walk 01
+Alert,exception_type,The exception class,,,stored,,2.0,OTel exception.type,open model gap: links to service records and telemetry,walk 01
+Alert,start_time,When the alert's signal first crossed its rule,,,stored,,4,ITIL event,-,walk 01
+Subject,id,"Anything a measure is taken on: a part, or the case a flow carries",PK,,stored,,2.2; 2.4,ours (the register's subjects),open model gap: flow model keys,walk 01
+Subject,kind,Part or case,,one per subject,stored,,2.2; 2.4,ours (the register's part kind),open model gap: flow model keys,walk 01
+Component,id,The part in the flow model,PK; FK -> Subject.id,a part is a subject of kind part,stored,,0; 2; 5; 7; 8; S; 2.0; 2.1; 2.2; 2.3; 2.4; 2.6; 2.7; 2.A; 2.S,ours (C4 container),-,walk 01; walk 05
+Component,service_name,The telemetry key that joins an alert to the part,,one per part; several parts may share a deployable,stored,,0,OTel service.name,open model gap: flow model keys,walk 01
+Component,ci_id,The configuration item the part is recorded as,FK -> CI.id,many parts to one CI,stored,,0; 2; 2.1; 2.7,ITIL CI; a CMDB vendor's common service data model,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+Component,owner,"Who owns the part, with a record id and as-of date from the source",,one per part,stored,,8; 2.5; 2.A; 2.S,ITIL service configuration,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+Component,on_call,Who is paged for the part,,one per part,stored,,S; 2.S,ITIL; on-call practice,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+Component,version,The release running when the signal began,,one per part at a time,stored,,2.1; 2.A,OTel service.version,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+Component,environment,Which deployment the signal came from,,,stored,,0,OTel deployment.environment.name,open model gap: links to service records and telemetry,walk 01
+Component,criticality,"How critical the part is, if it is to feed priority",,,stored,,7,OTel service.criticality,open model gap: links to service records and telemetry (open scope question),walk 01; walk 02; walk 03; walk 04; walk 05
+Component,is_third_party,"Whether we run the part or a third party does; blank for a part that stands for endpoints run by different parties, such as a subscriber endpoint, whose runner is held per Subscription",,zero or one per part,stored,,2.2; 2.S,ours,open model gap: flow model keys,walk 01; walk 02; walk 03; walk 04
+Component,serves_flows,Every flow the part serves,,many flows per part,derived,"OperationStep.step_id, or MoveComponent.move_id -> Move.step_id for a part a move carries or needs, -> Step.stage_id -> Stage.flow_id, distinct",0; 5,ours,open model gap: flow model keys,walk 01; walk 05
+CI,id,A configuration item in the CMDB,PK,,stored,,0; 2; 2.1; 2.7,ITIL CI,open model gap: links to service records and telemetry,walk 01
+Capability,id,A capability (business service) a flow delivers,PK,,stored,,0,ours; ITIL business service,-,walk 01
+Operation,component_id,The part that performs the operation,PK; FK -> Component.id,one row per part and operation,stored,,0; 2.4; 2.6,ours,open model gap: flow model keys,walk 01; walk 02; walk 04
+Operation,operation_name,"The operation as the part names it: a route (method and path), a consumed message, or a timer",PK,one row per part and operation name; a step may use several,stored,,0; 2.4; 2.6,ours,open model gap: flow model keys,walk 01; walk 02; walk 03; walk 04
+Operation,operation_kind,"Route, message, timer or call (a gRPC method, or a route a gateway forwards)",,one per operation,stored,,2.4,ours,open model gap: flow model keys,walk 02
+Operation,http_route,"The route, for an operation of kind route",,zero or one per operation; blank unless the kind is route,stored,,0,OTel http.route,open model gap: flow model keys,walk 01
+Operation,code_function,The function telemetry would name for the operation,,one per operation,stored,,0; 2.4,OTel code.function.name,open model gap: flow model keys,walk 01
+OperationStep,component_id,The part,PK; FK -> Operation (component_id; operation_name),"OperationStep resolves Operation to Step, many to many",stored,,0; 2.4,ours,open model gap: flow model keys,walk 01; walk 02; walk 04
+OperationStep,operation_name,The operation's name,PK; FK -> Operation (component_id; operation_name),,stored,,0; 2.4,ours,open model gap: flow model keys,walk 01; walk 02; walk 04
+OperationStep,step_id,The step the operation serves,PK; FK -> Step.id,one row per operation and step it serves,stored,,0; 2.4,ours,open model gap: flow model keys,walk 01; walk 02; walk 04
+Step,id,The flow step,PK,,stored,,0; 3; 5; 2.4,ours,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Step,stage_id,The stage the step belongs to,FK -> Stage.id,many steps to one stage,stored,,0; 2.4,ours,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Step,right_outcome,What a case has when the step went right; its OutcomeTerm rows decompose it into terms compared per case,,,stored,,0; 1; 3,ours,-,walk 01; walk 04; walk 05
+Step,impact_unit,"What is counted when the step fails, in the party's terms",,,stored,,5,ours (impact model),-,walk 01; walk 02; walk 03; walk 04; walk 05
+Step,impact_category,"Customer, financial, legal-risk-compliance or operational",,,stored,,5,ours; ISO 22301-style,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Stage,id,The stage of a flow,PK,,stored,,0; 1; 3; 5; 2.4,ours,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Stage,flow_id,The flow the stage belongs to,FK -> Flow.id,many stages to one flow,stored,,0; 2.4,ours,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Stage,expected_arrivals,The baseline: cases expected to enter the stage in one period,,"one per stage and period; deferred: repeating group; would need a StageArrivals entity (stage_id; period_start; expected), with Stage.period",stored,,3; 5,ours (impact model baseline),open model gap: case; impact model,walk 01; walk 02
+Stage,period,The period expected_arrivals counts over,,,stored,,3,ours,open model gap: impact model,walk 01; walk 02
+Stage,time_limit,"The longest a case should stay in the stage, read from how the stage works",,zero or one per stage; blank unless the working is known,stored,,1; 3; 4; 6,ours (stage kit: the bound read from the code),open model gap: impact model,walk 02; walk 03; walk 04; walk 05
+Flow,id,The business flow,PK,,stored,,0; 5; 2.2,ours,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Flow,case_type,What one case of the flow is,,one per flow,stored,,5,XES trace; WfMC process instance,open model gap: case,walk 01
+Flow,case_key_field,"Which field names one case, and where it is lost",,one per flow,stored,,5,XES case id,open model gap: case,walk 01
+Flow,starts_at,The event that starts a case of the flow,,one per flow,stored,,0; 2.2,ours,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Flow,ends_at,The events that end a case of the flow,,one or more per flow; deferred: repeating group; would need a FlowEnd entity (flow_id; end_event),stored,,0; 2.2,ours,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow,component_id,The part,PK; FK -> Component.id,one row per part and flow it serves,stored,,2.2,ours,open model gap: flow model keys,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow,flow_id,The flow,PK; FK -> Flow.id,,stored,,2.2,ours,open model gap: flow model keys,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow,position,"Where the part sits against the flow's span, for this part in this flow: before (it sends the cases in), within (between the flow's first step and its last) or after (it takes them after the last step)",,one per part and flow,stored,,2.2,"ours (impact model fault locus, its first axis)",open model gap: flow model keys,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow,run_by,"Who runs the part, for this part in this flow: us or a third party; both where the part stands for endpoints run by different parties",,one per part and flow,derived,"Component.is_third_party of ComponentFlow.component_id; for a part whose runner is held per Subscription, us, a third party or both from Subscription.is_third_party of its subscriptions",2.2,"ours (impact model fault locus, its second axis)",open model gap: flow model keys,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentCall,caller_id,The part that makes the call,PK; FK -> Component.id,"one row per pair of parts where one calls the other; resolves Component calls Component, many to many",stored,,0; 2.0; 2.1; 2.4,ours (C4 relationship),open model gap: flow model keys,walk 05
+ComponentCall,callee_id,The part called,PK; FK -> Component.id,,stored,,0; 2.0; 2.1; 2.4,ours (C4 relationship),open model gap: flow model keys,walk 05
+Case,case_key,"The case's identity across its whole life, from its first event on",PK,one per case,stored,,0; 2; 3; 4; 5; 2.0; 2.4; P3,XES case id,open model gap: case,walk 01; walk 03
+Case,id,"The business id, once the case is created",AK,zero or one per case; blank until the case is created,stored,,0; 3; 4; 5; 2.0; P3,XES case id,open model gap: case,walk 01; walk 02; walk 03; walk 04; walk 05
+Case,flow_id,The flow the case belongs to,FK -> Flow.id,many cases to one flow,stored,,0; 5,XES trace,open model gap: case,walk 01; walk 03
+Case,correlation_id,The request id at the case's first event,AK,one per case; a retry carries the same one,stored,,2; 4; 5; P3,ours; W3C-style correlation,open model gap: links to service records and telemetry,walk 01
+Case,id_in_telemetry,The case key carried on spans and logs,,,stored,,5,XES case id; no OTel attribute,open model gap: case; links to service records and telemetry,walk 01
+Case,value,What one case is worth,,,stored,,5,ours,open model gap: impact model,walk 01; walk 02; walk 03; walk 04; walk 05
+Case,who,Who the case belongs to,,,stored,,5; 8,ours,open model gap: impact model,walk 01; walk 02; walk 03; walk 04; walk 05
+Case,channel,The slice the case came through,,one per case,stored,,5; 2.0,ours,-,walk 01; walk 02; walk 03
+Case,last_state,The last lifecycle state the case reached,,,derived,CaseEvent.state_after of the case's latest CaseEvent,0; 2; 3; 8; 2.0; 2.4; P3,XES lifecycle,open model gap: case,walk 01; walk 02; walk 03; walk 04; walk 05
+Case,waiting_since,When the case entered the state it is in now,,"one per case; not stored, so it cannot disagree with the case's events",derived,CaseEvent.time of the earliest event in the case's latest unbroken run of events whose state_after is Case.last_state,3; 4; 8; 2.0,XES time:timestamp; ours,open model gap: case,walk 03
+CaseEvent,case_key,The case the event belongs to,PK; FK -> Case.case_key,many events per case,stored,,2; 3; 4; 2.0; P3,XES event,open model gap: case,walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent,move_id,The move the event records,PK; FK -> Move.id,many events per move,stored,,2; 3; 4; 2.0; P3,XES concept:name (activity),open model gap: case,walk 01; walk 02; walk 03; walk 04
+CaseEvent,time,When the case reached or failed the move,PK,,stored,,2; 3; 4; 2.0; P3,XES time:timestamp,open model gap: case,walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent,outcome,Whether the case got the move's outcome,,one per event,stored,,2; 3; P3,XES lifecycle:transition,open model gap: case; links to service records and telemetry,walk 01
+CaseEvent,state_after,The lifecycle state the case is recorded in after the event,FK -> State.id,"many events to one state; recorded, not derived from Move.to_state, because the case can be in a state the move did not intend",stored,,0; 4; 2.0,XES lifecycle,open model gap: case,walk 01; walk 02; walk 03; walk 04; walk 05
+Move,id,The lifecycle move,PK,,stored,,0; 2; 3; 5; 6; 2.0; 2.3; 2.4,ours; XES activity,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Move,step_id,The step the move completes,FK -> Step.id,many moves to one step (assumed; not confirmed by a source),stored,,0; 2.4,ours,open model gap: flow model keys,walk 01; walk 02; walk 03; walk 04; walk 05
+Move,if_not,"What happens to the case when the move fails, retries included",,,stored,,2; 4; 6,ours,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Move,recovery,"Not created, moves on, or stranded",,,stored,,2; 6,ours,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Move,from_state,The state the case leaves; blank where the case does not exist before the move,FK -> State.id,"zero or one per move; many moves from one state; constraint: the state belongs to the move's flow (State.flow_id = the flow of Move.step_id, through Step.stage_id and Stage.flow_id)",stored,,0; 5; 2.0; 2.2,UML state machine transition,open model gap: flow model keys,walk 02; walk 03; walk 04; walk 05
+Move,to_state,The state the case enters; blank where the move leaves no state of its own,FK -> State.id,"zero or one per move; many moves into one state; constraint: the state belongs to the move's flow (State.flow_id = the flow of Move.step_id, through Step.stage_id and Stage.flow_id)",stored,,0; 5; 2.0; 2.2,UML state machine transition,open model gap: flow model keys,walk 02; walk 03; walk 04; walk 05
+Hop,hop_id,"One hop a case travels by, which several moves may share",PK,"one row per hop; a hop that several moves travel is one row, placed in each by MoveHop",stored,,5; 2.0; 2.4,ours (EIP),open model gap: flow model keys,walk 01; walk 02; walk 03; walk 05
+Hop,kind,"How the case travels at this hop: call, message, outbox, poll, timer, in-process or person (a person carries it on)",,one per hop,stored,,5; 2.0; 2.4,ours (EIP),open model gap: flow model keys,walk 01; walk 02; walk 03; walk 05
+Hop,target,"The queue or topic a message hop travels to, named logically; blank for any other kind: a call names its call (caller_id; callee_id), and an outbox, poll, timer, in-process or person hop stays with the move's own parts",,zero or one per hop; failure modes at a message are matched to hops by it,stored,,5; 2.0; 2.3; 2.4,ours (EIP),open model gap: flow model keys,walk 01; walk 02; walk 03; walk 05
+Hop,caller_id,"For a call hop, the part that makes the call; with the other column, the call the hop makes, as the parts' call association holds it",FK -> ComponentCall (caller_id; callee_id),zero or one call per hop; blank unless the hop is a call; many hops to one call; failure modes at a call are matched to hops by it,stored,,0; 2.2; 2.3; 2.4,ours (EIP),open model gap: flow model keys,walk 05
+Hop,callee_id,"For a call hop, the part called; with the other column, the call the hop makes, as the parts' call association holds it",FK -> ComponentCall (caller_id; callee_id),zero or one call per hop; blank unless the hop is a call; many hops to one call; failure modes at a call are matched to hops by it,stored,,0; 2.2; 2.3; 2.4,ours (EIP),open model gap: flow model keys,walk 05
+MoveHop,move_id,The move,PK; FK -> Move.id,"one or more hops per move, in order",stored,,5; 2.0; 2.4,ours (EIP),open model gap: flow model keys,walk 01; walk 02; walk 03; walk 05
+MoveHop,sequence,"The hop's place in the move, from 1",PK,,stored,,5; 2.0; 2.4,ours (EIP),open model gap: flow model keys,walk 01; walk 02; walk 03; walk 05
+MoveHop,hop_id,The hop at that place,FK -> Hop.hop_id,many move places to one hop; a hop two moves share is two rows,stored,,5; 2.0; 2.4,ours (EIP),open model gap: flow model keys,walk 01; walk 02; walk 03; walk 05
+MoveComponent,move_id,The move,PK; FK -> Move.id,one row per move and part it uses,stored,,5; 2.1; 2.4,ours,open model gap: flow model keys,walk 02; walk 03; walk 04; walk 05
+MoveComponent,component_id,The part the move uses,PK; FK -> Component.id,,stored,,5; 2.1; 2.4,ours,open model gap: flow model keys,walk 02; walk 03; walk 04; walk 05
+MoveComponent,role,"Carries (the part carries the act out) or needs (a store, broker or outside service the move cannot complete without)",,one per move and part,stored,,2.1; 2.4,ours (EIP),open model gap: flow model keys,walk 02; walk 03; walk 04; walk 05
+Expectation,id,What a party counts on,PK,,stored,,1; 2; 3; 6; 8,SRE user journey,-,walk 01
+Expectation,stage_id,The stage the expectation is held for,FK -> Stage.id,many expectations to one stage,stored,,1; 3,ours,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation,step_id,The step the expectation is judged at,FK -> Step.id,many expectations to one step,stored,,3,ours,open model gap: impact model,walk 01; walk 04; walk 05
+Expectation,party,Who counts on it,,,stored,,1; 8,SRE user journey,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation,satisfied_when,The state one case reaches when the expectation is met,,,stored,,1,SRE user journey,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation,objective,"The bound: a deadline, a duration, a good-event rate",,zero or one; blank unless someone states one,stored,,1; 2; 6,SRE SLO,open model gap: impact model,walk 01; walk 02; walk 03; walk 04; walk 05
+Baseline,measure_id,The measure the baseline is for,PK; FK -> Measure.id,one baseline per measure,stored,,3,ours (impact model),open model gap: impact model,walk 01; walk 02; walk 03
+Baseline,method,"How the expected value is set (same window last week, ...)",,,stored,,3,ours (impact model),open model gap: impact model,walk 01
+Baseline,normal_failure_rate,The failure rate expected,,,stored,,3,SRE SLO / error budget,open model gap: impact model,walk 01
+Measure,id,A measure,PK,,stored,,0; 3; 2.0; 2.2; 2.3; 2.4,ours,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Measure,subject_id,The part or case the measure is taken on,FK -> Subject.id,many measures to one subject,stored,,2.2; 2.4,ours,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Measure,step_id,The step whose cases the measure counts,FK -> Step.id,many measures to one step; exactly one of step_id and stage_id is set,stored,,3,ours,open model gap: impact model,walk 01; walk 04; walk 05
+Measure,layer,"System, Application, Business Health or Business Impact",,,stored,,3; 2.0; 2.4,ours (four layers),open model gap: flow model keys,walk 01; walk 02; walk 04; walk 05
+Measure,stage_id,"The stage whose cases the measure counts, when it counts a whole stage",FK -> Stage.id,many measures to one stage; exactly one of step_id and stage_id is set,stored,,3; 2.4,ours,open model gap: impact model,walk 02; walk 03
+Measure,form,"What the value is: a count held, the age of the oldest, a rate, a time through",,one per measure,stored,,3,ours (stage kit measure forms),open model gap: impact model,walk 02; walk 03
+Measure,watched,"Whether anything collects the measure; if not, it is taken by hand at triage",,one per measure,stored,,3,ours,open model gap: impact model,walk 02; walk 03; walk 04; walk 05
+Measure,counted_how,How to take the measure by hand,,one per measure,stored,,3; 2.5,ours (runbook model),open model gap: impact model,walk 02; walk 03; walk 04; walk 05
+Measure,kept_for,"How long the measure's readings are kept, and so whether a past window can still be read at triage",,one per measure; blank where nothing states it,stored,,3,ours; retention period [recalled],open model gap: links to service records and telemetry,walk 04; walk 05
+MeasureObservation,measure_id,The measure observed,PK; FK -> Measure.id,"many observations per measure, one per window",stored,,3; 4; 5; 2.2; 2.4,ours; OTel metric point,-,walk 01; walk 02; walk 03; walk 04; walk 05
+MeasureObservation,window_start,Start of the window counted,PK,,stored,,3; 4; 5; 2.2; 2.4,OTel metric point,-,walk 01; walk 02; walk 03; walk 04; walk 05
+MeasureObservation,state_id,"The state whose cases the observation counts, where the measure is broken down by state",PK; FK -> State.id,"one observation per measure, window and state; an observation with no breakdown by state, such as one of a measure taken on a part, keys to the global state 'none', so the key is never blank",stored,,3; 2.2; P3,ours; a dimension key on the observation (Kimball) [recalled],open model gap: impact model,walk 02; walk 03
+MeasureObservation,window_end,End of the window counted,,,stored,,4,OTel metric point,-,walk 01
+MeasureObservation,value,"The count or rate in the window (failed, arrived, errors, latency)",,,stored,,3; 4; 5; 2.0; 2.2; 2.4; 2.5; P3,SRE four golden signals; ours,-,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode,id,A known way the move fails,PK,,stored,,S; 2.3; 2.5; 2.6; 2.A,FMEA,-,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode,test,An observable test that tells the failure apart,,,stored,,2.3; 2.5,FMEA; ITIL incident model,-,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode,expected,What the test shows when this failure mode is not the cause,,one per failure mode,stored,,2.3; 2.5,FMEA; ITIL incident model,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode,seen,What the test shows when it is the cause,,one per failure mode,stored,,2.3; 2.5,FMEA; ITIL incident model,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode,remedy_id,The remedy the failure mode points to,FK -> Remedy.id,many failure modes to one remedy,stored,,2.6; 2.A,ours (runbook model),open model gap: triage method,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode,customer_told,Whether the customer is told when this failure hits,,"one per failure mode (and channel, where they differ)",stored,,8; S,ours,open model gap: impact model,walk 01; walk 02; walk 03; walk 04
+FailureMode,hop,"The kind of hop the failure mode strikes at, or needs for a mode that strikes through a needed part",,"one per failure mode; not stored, so it cannot disagree with Hop.kind",derived,"Hop.kind of the hops the failure mode strikes at, distinct; 'needs' where it strikes at no hop",2.3,ours (EIP hop kinds),open model gap: flow model keys,walk 02; walk 03
+Remedy,id,A remedy,PK,,stored,,2.6; 2.A; P3,ours (runbook model),open model gap: triage method,walk 01
+Remedy,action,What to do,,,stored,,2; 6; 2.A; P3,ours (runbook model),open model gap: triage method,walk 01; walk 02; walk 03; walk 04; walk 05
+Remedy,kind,The kind of remedy,,,stored,,2.A,SRE generic mitigations,open model gap: triage method,walk 01; walk 02; walk 03; walk 04; walk 05
+Remedy,needs_approval,Whether it needs approval first,,,stored,,2.A,ITIL change,open model gap: triage method,walk 01; walk 02; walk 03; walk 04; walk 05
+Change,id,"A release, configuration push or flag change",PK,,stored,,2; 2.1; 2.A,ITIL change; OTel feature_flag,open model gap: links to service records and telemetry,walk 01
+Change,component_id,The part changed,FK -> Component.id,many changes to one part,stored,,2; 2.1; 2.A,ITIL change,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+Change,time,When it took effect,,,stored,,2; 2.1; 2.A,ITIL change,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+Change,kind,"Release, configuration or flag",,,stored,,2.1,ITIL change; OTel feature_flag,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+KnownError,id,A known error,PK,,stored,,2; 2.3,ITIL known error,open model gap: links to service records and telemetry,walk 01
+KnownError,component_id,The part it applies to,FK -> Component.id,many known errors to one part,stored,,2; 2.3,ITIL known error,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+KnownError,diagnosis,The known error's diagnosis,,,stored,,2; 2.3,ITIL known error,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+Priority,incident_id,The incident prioritised,PK; FK -> Incident.id,one priority per incident at a time,stored,,7,ITIL priority,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+Priority,value,The priority set,,,stored,,7,ITIL priority,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+Priority,scheme_id,The severity scheme the priority is set under,FK -> SeverityScheme.id,many priorities to one scheme,stored,,7,ours,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+SeverityScheme,id,Our link to the organisation's severity scheme,PK,,stored,,7; S; 2.S,ours,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+SeverityScheme,major_threshold,The trigger for declaring a major incident,,,stored,,S; 2.S,ITIL major incident,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement,id,One issued statement of the harm,PK,,stored,,4; 5; 7; 8; 2.6,ours (impact model),open model gap: impact model,walk 01
+ImpactStatement,incident_id,The incident it describes,FK -> Incident.id,"many statements per incident, one per issue",stored,,5,ours,open model gap: impact model,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement,step_id,The step whose impact unit it counts in,FK -> Step.id,many statements to one step,stored,,5,ours (impact model),open model gap: impact model,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement,impacted,"Cases that did not get the outcome, in the impact unit, as stated",,,stored,,5; 8,ours (impact model),open model gap: impact model,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement,affected,"Cases exposed to the fault in the window, as stated",,,stored,,5,ours; an APM vendor's term impacted,open model gap: impact model,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement,missing_volume,"Cases that should have arrived and did not, as 'up to'",,,derived,Stage.expected_arrivals for the window minus arrivals in MeasureObservation.value,5,ours (impact model),open model gap: impact model,walk 01
+ImpactStatement,figure_basis,"Measured, estimated or not measured",,one per figure in the statement; deferred: repeating group; would need a StatementFigure entity (statement_id; figure; basis),stored,,5,ours; Google SRE,open model gap: impact model,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement,window_start,When the harm began,,,stored,,4; 8,ours (impact model),open model gap: impact model,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement,window_end,When the harm ended; blank while ongoing,,,stored,,4,ours (impact model),open model gap: impact model,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement,not_affected,"Steps, channels or customers still getting their outcome",,,stored,,5,ours; PagerDuty,open model gap: impact model,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement,breadth_and_trend,"Other steps and flows hit, and the rate over the window",,,derived,"Component.serves_flows of the located part, and MeasureObservation.value over successive windows",5,ours,open model gap: impact model,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement,level,The impact level that feeds priority,,,stored,,7,ITIL impact,open model gap: impact model,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement,fault_locus,"Inside, upstream or downstream",,,derived,"ComponentFlow.position and ComponentFlow.run_by for Location.component_id and the flow of ImpactStatement.step_id: inside (within, run by us), upstream (before), downstream (after); within and run by a third party is none of the three",8; 2.6,ours (impact model),open model gap: impact model,walk 01; walk 02; walk 03; walk 04; walk 05
+Location,incident_id,The incident located,PK; FK -> Incident.id,zero or one location per incident,stored,,2.6; P3,ours; SRE Workbook ch. 9,open model gap: triage method,walk 01; walk 02; walk 03; walk 04; walk 05
+Location,component_id,The located part,FK -> Component.id,,stored,,2.6,ours,open model gap: triage method,walk 01; walk 02; walk 03; walk 04; walk 05
+Location,operation_name,The located operation,"FK -> Operation (component_id; operation_name), with Location.component_id",many locations to one operation; blank where the located part offers no named operation (a broker's binding),stored,,2.6,ours,open model gap: triage method,walk 01; walk 02; walk 03; walk 04
+Location,code_ref,"The located code, below the operation",,,stored,,2.6,ours; SRE Workbook ch. 9,open model gap: triage method,walk 01; walk 02; walk 03; walk 04; walk 05
+Location,mitigation_kind,The kind of mitigation the location points to,,,stored,,2.6; P3,SRE generic mitigations,open model gap: triage method,walk 01; walk 02; walk 03; walk 04; walk 05
+Communication,incident_id,The incident communicated about,PK; FK -> Incident.id,many communications per incident,stored,,8,ITIL communications,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+Communication,audience,Who was told,PK,,stored,,8,ITIL communications,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+Communication,sent_at,When,PK,,stored,,8,ITIL communications,open model gap: links to service records and telemetry,walk 01
+Communication,statement_id,The impact statement sent,FK -> ImpactStatement.id,many communications to one statement,stored,,8,ours,open model gap: impact model,walk 01; walk 02; walk 03; walk 04; walk 05
+Problem,id,A problem investigation,PK,,stored,,2.7,ITIL problem,-,walk 01
+Problem,ci_id,The configuration item it is raised against,FK -> CI.id,,stored,,2.7,ITIL problem,open model gap: links to service records and telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentProblem,incident_id,The incident handed on,PK; FK -> Incident.id,one row per incident and problem,stored,,2.7,ITIL problem,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentProblem,problem_id,The problem it is handed on as,PK; FK -> Problem.id,,stored,,2.7,ITIL problem,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Role,name,"A triage role: responder, incident commander, communicator, owner",PK,,stored,,every step (acting_role),Google IMAG; PagerDuty incident response; ITIL service owner,-,walk 01
+Role,duty,What the role does at triage,,,stored,,every step (acting_role),Google IMAG; PagerDuty incident response,-,walk 01
+IncidentRole,incident_id,The incident,PK; FK -> Incident.id,one row per role filled in an incident,stored,,S; 2.S,Google IMAG,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole,role,The role filled,PK; FK -> Role.name,,stored,,S; 2.S,Google IMAG,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole,who,The person filling it,,,stored,,S; 2.S,Google IMAG,-,walk 01; walk 02; walk 03; walk 04; walk 05
+HealthQuestion,id,"One question asked about the health of a flow, with no alert behind it",PK,,stored,,0,ours; service health views and status pages (ways in D) [recalled],-,walk 02
+HealthQuestion,flow_id,The flow asked about,FK -> Flow.id,many questions to one flow,stored,,0,ours,-,walk 02
+HealthQuestion,asked_by,"Who asked, by role or name",,one per question,stored,,0; 8,ours,-,walk 02
+HealthQuestion,asked_at,When it was asked,,one per question,stored,,0,ours,-,walk 02
+HealthQuestion,answer,"The answer given: OK, not OK, or cannot tell",,zero or one per question; blank until answered,stored,,8,ours (ways in D: becomes 'technical staff notice' or 'no harm found'),-,walk 02
+HealthQuestion,reason,Why that answer was given,,zero or one per question; blank until answered,stored,,8,ours,-,walk 02
+HealthQuestion,incident_id,"The incident the question opened, if harm was found",FK -> Incident.id,zero or one per question,stored,,8,ours,-,walk 02
+State,id,A lifecycle state a case of one flow can be in,PK,"surrogate; identified by (flow_id; name), so each flow has its own states; one global row, 'none', has no flow and no stage",stored,,0; 3; 4; 5; 2.0; 2.2; P3,XES lifecycle; UML state machine,open model gap: case,walk 02
+State,flow_id,The flow whose cases the state belongs to,AK; FK -> Flow.id,"many states to one flow; blank only for the single global state 'none', which belongs to no flow (a deliberate exception: it keys observations with no state breakdown); constraint: where State.stage_id is set, State.flow_id = Stage.flow_id of that stage",stored,,0,ours,open model gap: case,walk 02
+State,name,"The state's name, as the system records it",AK,unique within a flow,stored,,0; 2.0,XES lifecycle; UML state machine,open model gap: case,walk 02; walk 03; walk 04; walk 05
+State,stage_id,The stage a case in this state is in; blank for an end state,FK -> Stage.id,many states to one stage; constraint: the stage's flow is State.flow_id,stored,,0; 3,ours,open model gap: case,walk 02; walk 03
+State,visible_to_customer,"Whether the flow's customer, through one channel, can see that their case is harmed while it is in this state; seeing the state's name is not seeing the harm",,one per state and channel; deferred: repeating group; would need a StateVisibility entity (state_id; channel; harm_visible); blank where not known,stored,,8; S,ours,open model gap: impact model,walk 03; walk 04; walk 05
+Report,id,"One report from an affected party, as received",PK,,stored,,0,ours; ITIL incident from a user contact [recalled],-,walk 03
+Report,reported_by,"Who reported, by party: the flow's customer, a partner, a regulator",,one per report,stored,,0; 8,ours (ways in: an affected party reports it),-,walk 03
+Report,reported_at,When the report was received,,one per report,stored,,0,ours; ITIL incident from a user contact [recalled],-,walk 03
+Report,words,"The report in the reporter's words, with whatever they gave to name their case",,one per report,stored,,0,ours,-,walk 03
+Report,case_key,"The case the report names, found from the identifier the reporter gave (the business id or the correlation id)",FK -> Case.case_key,zero or one per report: blank where the reporter names no case or the identifier finds none; many reports to one case,stored,,0,XES case id; ours,open model gap: case,walk 03
+Report,incident_id,The incident the report opened or joined,FK -> Incident.id,"zero or one per report; many reports to one incident; constraint: where Report.case_key is set, a report on incident I naming case X implies an IncidentCase row (I; X)",stored,,2; 8,ours,-,walk 03
+Report,answer,"What the reporter is told about their own case: its state, since when, and what happens next",,zero or one per report; blank until answered; a later update to the reporter is a Communication,stored,,8; P3,ours,-,walk 03
+Report,answered_at,When the answer was given,,zero or one per report; blank until answered,stored,,8,ours,-,walk 03
+IncidentCase,incident_id,The incident,PK; FK -> Incident.id,"IncidentCase resolves Incident to Case, many to many: one row per incident and case it covers",stored,,2; 3; 5; 2.0; 2.5; P3,ours,open model gap: case,walk 03; walk 04; walk 05
+IncidentCase,case_key,A case the incident covers,PK; FK -> Case.case_key,,stored,,2; 3; 5; 2.0; 2.5; P3,ours; XES case id,open model gap: case,walk 03; walk 04; walk 05
+IncidentCase,harm,"Whether the case is harmed, as judged at harm_as_of: impacted (did not get its outcome), affected (exposed to the fault, harm not yet determined) or not affected",,"one per incident and case at a time; restated as tests run, so the judgement in force is the latest",stored,,3; 5; 2.5; P3,"ours (impact model: impacted, affected); an APM vendor's term impacted",open model gap: impact model,walk 03; walk 04; walk 05
+IncidentCase,harm_as_of,When the case's harm was last judged,,one per incident and case; set with each restatement of harm,stored,,3; 5; 2.5; P3,ours,open model gap: impact model,walk 03; walk 04; walk 05
+IncidentCase,failure_mode_id,The failure mode a test ruled in for this case,FK -> FailureMode.id,zero or one per incident and case; blank until a test rules one in; many cases to one failure mode,stored,,2.5; P3,FMEA; ours,open model gap: case,walk 03; walk 04; walk 05
+IncidentCaseFinding,incident_id,The incident,PK; FK -> IncidentCase (incident_id; case_key),"one row per incident, case and way the case was found",stored,,5,ours,open model gap: case,walk 03; walk 04
+IncidentCaseFinding,case_key,The case,PK; FK -> IncidentCase (incident_id; case_key),,stored,,5,ours; XES case id,open model gap: case,walk 03; walk 04
+IncidentCaseFinding,found_how,"One way the case came into the incident: reported by its party, counted by a measure, listed by a test, or listed from what a business check found",PK,one or more per incident and case: a reported case may also be counted and listed,stored,,5,ours,open model gap: case,walk 03; walk 04
+IncidentCaseFinding,check_id,"The check whose finding listed the case, where a business check found it",FK -> CheckFinding (check_id; sequence),zero or one per row; set only where found_how is 'listed from what a business check found'; a case listed by several findings of one check keeps the first,stored,,5,ours,open model gap: case,walk 04
+IncidentCaseFinding,check_sequence,"The place, in that check's output, of the finding that listed the case",FK -> CheckFinding (check_id; sequence),set with check_id,stored,,5,ours,open model gap: case,walk 04
+Item,id,"Something the business keeps a figure of apart from its cases, which a case's lines name: a catalogue item and its stock figure",PK,,stored,,0; 3; 2.A; P3,ours; reconciliation's matching of two records [recalled],-,walk 04
+BusinessCheck,id,"One run of a check that compares what the flow's records say with what is found elsewhere, after the fact: a reconciliation, a stock count, an exception queue",PK,,stored,,0,ours; reconciliation and exception handling as business practice (ways in C) [recalled],-,walk 04
+BusinessCheck,what_compared,"What the check compares, in its own terms: for example the stock figures against a count of the shelf",,one per check,stored,,0; 2.2,ours,-,walk 04
+BusinessCheck,run_by,"Who ran the check and sent its findings, by role or name",,one per check,stored,,0; 2; 8; 2.2; 2.S,ours,-,walk 04
+BusinessCheck,run_at,When the check's findings were received,,one per check,stored,,0,ours,-,walk 04
+BusinessCheck,covers_from,"The start of the period the check covers, usually the last run of the same check",,one per check,stored,,4,ours,-,walk 04
+BusinessCheck,covers_to,The end of the period the check covers,,one per check,stored,,4,ours,-,walk 04
+BusinessCheck,incident_id,The incident the check's findings opened or joined,FK -> Incident.id,"zero or one per check; many checks to one incident; constraint: where a finding of a check on incident I names case X, there is an IncidentCase row (I; X)",stored,,,ours,-,walk 04
+CheckFinding,check_id,The check that reported the mismatch,PK; FK -> BusinessCheck.id,many findings per check,stored,,,ours,-,walk 04
+CheckFinding,sequence,"The finding's place in the check's output, as reported",PK,,stored,,,ours,-,walk 04
+CheckFinding,names,"What the finding names, in the check's own terms, as reported: a case's business id, or something that is not a case, such as a catalogue item",,one per finding,stored,,0; 2.0,ours,-,walk 04
+CheckFinding,item_id,"The item the finding names, where it names one",FK -> Item.id,zero or one per finding; constraint: at most one of item_id and case_key is set; neither where what the finding names is not found,stored,,,ours,-,walk 04
+CheckFinding,case_key,"The case the finding names, where it names one",FK -> Case.case_key,zero or one per finding; constraint: at most one of item_id and case_key is set,stored,,,XES case id; ours,open model gap: case,walk 04
+CheckFinding,recorded,"What the flow's records said, as the check read them: for a stock count, the stock figure",,one per finding,stored,,3; 5; 2.0,ours; reconciliation's book side [recalled],-,walk 04
+CheckFinding,found,"What the check found elsewhere: for a stock count, the units on the shelf",,one per finding,stored,,2; 3; 5; 2.0; 2.A; P3,ours; reconciliation's other side [recalled],-,walk 04
+OutcomeTerm,id,"One comparable part of a step's right outcome: what is compared, per case, to judge the outcome right. OutcomeTerm rows decompose Step.right_outcome",PK,"many terms per step: a payment step has two (the amount, and taken once)",stored,,,ours,open model gap: impact model,walk 04
+OutcomeTerm,step_id,The step whose outcome the term judges,FK -> Step.id,many terms to one step,stored,,,ours,open model gap: impact model,walk 04; walk 05
+OutcomeTerm,compares,"What is compared: for a step that reduces stock, each item's stock figure reduced by the units the case ordered",,one per term,stored,,0,ours,open model gap: impact model,walk 04
+OutcomeTerm,expected_from,"How the expected value for one case is derived from the case's own record, such as its lines",,one per term,stored,,3,ours,open model gap: impact model,walk 04
+OutcomeTerm,actual_from,Where the value a case actually got is recorded; blank where nothing records it,,zero or one per term,stored,,3; 2.7,ours,open model gap: impact model,walk 04; walk 05
+CaseLine,case_key,The case the line belongs to,PK; FK -> Case.case_key,"CaseLine resolves Case to Item, many to many: one row per case and item it names",stored,,3,ours; XES case id,open model gap: case,walk 04
+CaseLine,item_id,The item the line names,PK; FK -> Item.id,,stored,,3,ours,open model gap: case,walk 04
+CaseLine,units,How many units of the item the case has,,one per case and item,stored,,3,ours,open model gap: case,walk 04
+OutcomeComparison,case_key,The case compared,PK; FK -> CaseLine (case_key; item_id),"one row per case line and term; a term compared per line is compared on CaseLine; a term compared on the whole case would be compared on (case; term), which no walk has needed, so nothing holds it yet",stored,,,XES case id; ours,open model gap: case,walk 04
+OutcomeComparison,term_id,The term it is compared on,PK; FK -> OutcomeTerm.id,,stored,,,ours,open model gap: impact model,walk 04
+OutcomeComparison,item_id,The item of the case's line compared,PK; FK -> CaseLine (case_key; item_id),,stored,,,ours,open model gap: impact model,walk 04
+OutcomeComparison,expected,The value the case should have got,,"one per case, term and item",derived,OutcomeTerm.expected_from applied to the case's own record,3; 2.0,ours,open model gap: impact model,walk 04
+OutcomeComparison,actual,"The value the case got, as recorded",,"zero or one per case, term and item; blank where nothing records it",stored,,3; 2.0; 2.5,ours; reconciliation [recalled],open model gap: impact model,walk 04
+OutcomeComparison,actual_as_of,When the actual value was read,,zero or one; set with actual,stored,,3; 4,ours,open model gap: impact model,walk 04
+OutcomeComparison,right,"Whether the case got the right outcome on this term: yes, no, or unknown where actual is blank",,"one per case line and term; constraint: where right is no for a case that incident I covers, IncidentCase (I; case).harm is impacted",derived,yes where OutcomeComparison.actual equals OutcomeComparison.expected; no where it differs; unknown where actual is blank,3; 2.0; P3,ours,open model gap: impact model,walk 04
+DependencyNotice,id,"One notice from a supplier, a partner or the team that runs a dependency, saying a part the flow relies on is failing or degraded",PK,,stored,,0,"ours; ITIL suppliers and partners (ways in B) [checked, second-hand]",-,walk 05
+DependencyNotice,sent_by,"Who gave notice, by party: a supplier, a partner, or the team that runs the dependency",,one per notice,stored,,0; 8; 2.S; 2.A; P3,"ours (ways in: a supplier, partner or dependency gives notice)",-,walk 05
+DependencyNotice,received_at,When the notice was received,,one per notice,stored,,0,ours,-,walk 05
+DependencyNotice,words,"The notice in the sender's words: what is failing or degraded, and anything it says of when or why",,one per notice,stored,,0; 2; 2.0; 2.1,ours,-,walk 05
+DependencyNotice,says_from,"When the sender says the failure or degradation began, as stated; blank where the notice gives no time",,zero or one per notice,stored,,2; 4,ours,-,walk 05
+DependencyNotice,sender_reference,"The sender's own reference for its incident, as the notice gives it, which later updates from the sender quote",,"zero or one per notice; many notices to one reference, as updates follow",stored,,0; 8,ours (ITIL suppliers and partners),-,walk 05
+DependencyNotice,incident_id,The incident the notice opened or joined,FK -> Incident.id,"zero or one per notice; many notices to one incident; a notice names parts, not cases, so it implies no IncidentCase row",stored,,0,ours,-,walk 05
+NoticeComponent,notice_id,The notice,PK; FK -> DependencyNotice.id,one row per notice and part it is matched to; a notice may name several parts,stored,,0,ours,-,walk 05
+NoticeComponent,component_id,"A part the notice is matched to, which places it on the flow",PK; FK -> Component.id,many notices to one part,stored,,0,ours,-,walk 05
+Subscription,id,One registration by a subscriber to be posted one kind of event at an address it gives,PK,,stored,,0; 3; 5,ours (webhook subscription),open model gap: flow model keys,walk 05
+Subscription,component_id,The part that stands for the subscription's endpoint,FK -> Component.id,many subscriptions to one part,stored,,0,ours,open model gap: flow model keys,walk 05
+Subscription,event_type,The one kind of event the subscription is posted,,"one per subscription, so a case's event goes to a subscription at most once",stored,,0; 3,ours,open model gap: flow model keys,walk 05
+Subscription,is_third_party,Whether we run the subscription's endpoint or a third party does,,one per subscription,stored,,0; 2.2; S; 2.S,ours,open model gap: flow model keys,walk 05
+SubscriptionPost,case_key,The case whose event was posted,PK; FK -> Case.case_key,one row per case and subscription posted its event; the grain the harm falls on where a step posts to several subscribers,stored,,3; 4; 5; 2.5; P3,ours; XES case id,open model gap: case,walk 05
+SubscriptionPost,subscription_id,The subscription posted to,PK; FK -> Subscription.id,,stored,,3; 4; 5; 2.5; P3,ours,open model gap: case,walk 05
+SubscriptionPost,outcome,"What the post came to once retries were spent: accepted, refused (an error answer), not sent, or unknown",,"one per case and subscription; constraint: where outcome is refused or not sent for a case that incident I covers, IncidentCase (I; case).harm is impacted",stored,,3; 5; 2.5; P3,ours,open model gap: case; links to service records and telemetry,walk 05
+SubscriptionPost,answered_at,When the post's last attempt was answered or gave up,,zero or one per case and subscription,stored,,4,ours,open model gap: case; links to service records and telemetry,walk 05

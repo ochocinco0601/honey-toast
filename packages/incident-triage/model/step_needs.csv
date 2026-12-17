@@ -1,0 +1,20 @@
+step,factor,why,if_missing
+0,Meaning,To get from the software to the flow step it serves,"Place it on the software only, and mark it ""not placed on a step"""
+1,Expectation,The expectation is a business fact,Put the three parts to a subject-matter expert; if none is reachable the expectation stays unstated and step 3 cannot conclude harm
+2,Changes and known issues,"Already known, expected and planned are in the records","Ask whoever owns the failing part, if known; otherwise mark it unverified"
+2,Behaviour after a failure,"""Recovered by itself"" must be judged on the cases, which needs to know whether stuck cases clear",Do not close as recovered; keep it open as possibly harmed
+2,Counting in cases,To see whether cases recovered,Do not close as recovered; keep it open as possibly harmed
+2,Expectation,"""Degraded within the stated objective"" is judged against the expectation",Do not close as within tolerance
+3,Expectation,Harm is judged against the expectation,End at undetermined
+3,Counting in cases,"To find cases not meeting the expectation, including cases that never arrived","Use service symptoms as a stand-in, marked as such; end at undetermined"
+3,Vantage,To see failures the system's own checks miss,Note that harm may exist while everything looks healthy
+4,Counting in cases,The window is read from case times,"Use the software's degradation time as a stand-in, marked. If the software never degraded, the window is undetermined; take the earliest affected case reported"
+5,Counting in cases,To count harmed cases,"Requests are at best a lower bound and read zero when requests succeeded and cases failed. State the size as undetermined, and treat it as harm for escalation"
+5,Value and who,Value and who are business facts,"State the count only, with value and who marked unknown"
+5,Meaning,"""Local or wide, could it spread"" needs what depends on the failing part",State the scope as unknown; treat it as wide for escalation
+6,Behaviour after a failure,To say whether cases will clear by themselves,Treat as stuck until shown otherwise
+6,Expectation,Deadlines set urgency,"Ask the business owner for any deadline; until one is known, treat it as urgent"
+7,Severity scheme,The severity scheme,Treat it as high until a severity scheme is found; say so
+8,Ownership and stakeholders,The stakeholder list and channel,Post where the incident is being worked and to whoever reported it
+S,Severity scheme,The major-incident threshold,Declare early: escalate to whoever reported it and to the incident's leads
+S,Ownership and stakeholders,"Ownership and on-call, to know whom to escalate to",Escalate to whoever reported it and to the incident's leads

@@ -1,0 +1,24 @@
+old,new,why,changed_by
+Alert.id,Alert.arrival_id,the subtype's key is now the arrival's id,stage 3 close
+Alert.incident_id,Arrival.incident_id,moved up to the Arrival supertype,stage 3 close
+HealthQuestion.id,HealthQuestion.arrival_id,the subtype's key is now the arrival's id,stage 3 close
+HealthQuestion.asked_by,Arrival.party_id,moved up to the Arrival supertype; the free text is now a reference to a Party,stage 3 close
+HealthQuestion.asked_at,Arrival.arrived_at,moved up to the Arrival supertype,stage 3 close
+HealthQuestion.incident_id,Arrival.incident_id,moved up to the Arrival supertype,stage 3 close
+Report.id,Report.arrival_id,the subtype's key is now the arrival's id,stage 3 close
+Report.reported_by,Arrival.party_id,moved up to the Arrival supertype; the free text is now a reference to a Party,stage 3 close
+Report.reported_at,Arrival.arrived_at,moved up to the Arrival supertype,stage 3 close
+Report.incident_id,Arrival.incident_id,moved up to the Arrival supertype,stage 3 close
+BusinessCheck.id,BusinessCheck.arrival_id,the subtype's key is now the arrival's id,stage 3 close
+BusinessCheck.run_by,Arrival.party_id,moved up to the Arrival supertype; the free text is now a reference to a Party,stage 3 close
+BusinessCheck.run_at,Arrival.arrived_at,moved up to the Arrival supertype,stage 3 close
+BusinessCheck.incident_id,Arrival.incident_id,moved up to the Arrival supertype,stage 3 close
+DependencyNotice.id,DependencyNotice.arrival_id,the subtype's key is now the arrival's id,stage 3 close
+DependencyNotice.sent_by,Arrival.party_id,moved up to the Arrival supertype; the free text is now a reference to a Party,stage 3 close
+DependencyNotice.received_at,Arrival.arrived_at,moved up to the Arrival supertype,stage 3 close
+DependencyNotice.incident_id,Arrival.incident_id,moved up to the Arrival supertype,stage 3 close
+Incident>Alert,Arrival>Incident,each subtype's link to its incident is now the supertype's,stage 3 close
+HealthQuestion>Incident,Arrival>Incident,each subtype's link to its incident is now the supertype's,stage 3 close
+Report>Incident,Arrival>Incident,each subtype's link to its incident is now the supertype's,stage 3 close
+BusinessCheck>Incident,Arrival>Incident,each subtype's link to its incident is now the supertype's,stage 3 close
+DependencyNotice>Incident,Arrival>Incident,each subtype's link to its incident is now the supertype's,stage 3 close

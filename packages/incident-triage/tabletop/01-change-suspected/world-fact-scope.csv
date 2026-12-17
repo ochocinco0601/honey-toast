@@ -1,0 +1,54 @@
+field,shown_when,why
+Change.id,clauses,V4 shows the changes on the placed part and the parts it calls: a change record shows once its part (or a part that calls it) is in play
+Change.component_id,clauses,As for Change.id
+Change.time,clauses,As for Change.id
+Change.kind,clauses,As for Change.id
+KnownError.id,clauses,V4 shows known errors on the placed parts
+KnownError.component_id,clauses,As for KnownError.id
+KnownError.diagnosis,clauses,"As for KnownError.id; the sentence naming no part ('no known errors for any other part') shows once anything is placed"
+CI.id,clauses,A configuration item shows once its part is in play
+Component.ci_id,clauses,As for CI.id
+Component.owner,clauses,V6 shows owner for the implicated parts only
+Component.on_call,part placed,The on-call list names teams not parts: shown whole once any part is placed
+Component.criticality,clauses,V6 shows criticality for the implicated parts only
+Component.is_third_party,part placed,Says who runs every part in play: shown once any part is placed
+Expectation.objective,clauses,V2a and V4 show the objective of the stage placed
+Stage.expected_arrivals,clauses,V4 shows arrivals into the placed stage against normal
+Stage.period,stage placed,The period of the placed stage's counts
+Baseline.method,stage placed,How normal is set for the placed stage's measures
+Baseline.normal_failure_rate,stage placed,As for Baseline.method
+ImpactStatement.missing_volume,stage placed,The rule for counting missing volume applies once a stage is placed
+State.visible_to_customer,stage placed,Whether the customer sees the states of the placed stage
+FailureMode.customer_told,stage placed,What the customer is told for the modes of the placed stage's moves
+SeverityScheme.id,always,The scheme is reference: it does not depend on what is placed
+SeverityScheme.major_threshold,always,As for SeverityScheme.id
+Role.name,always,The roles are reference
+Role.duty,always,As for Role.name
+IncidentRole.who,clauses,"Only roles filled show: the responder from the start, others once the play log records them"
+Party.party_id,clauses,"Only parties in play show: whoever sent the arrival (P01) from the start, others once the play log names them"
+Party.name,clauses,As for Party.party_id
+Party.kind,clauses,As for Party.party_id
+Party.contact_ref,clauses,As for Party.party_id
+Party.maintained_where,always,A reference to the directory: shown wherever a view shows it
+Component.service_name,clauses,Prep slice: a part's service name shows once the part is in play
+Component.serves_flows,clauses,As for Component.service_name
+ComponentFlow.component_id,clauses,As for Component.service_name
+ComponentFlow.flow_id,clauses,As for Component.service_name
+ComponentFlow.run_by,clauses,As for Component.service_name
+Move.step_id,clauses,Prep slice: a move shows once it is in play (named in the play log or a move of the placed stage)
+Move.recovery,clauses,As for Move.step_id
+State.id,stage placed,Prep slice: the states show once a stage is placed
+State.stage_id,stage placed,As for State.id
+Stage.time_limit,stage placed,Prep slice: the placed stage's time limit
+Expectation.step_id,clauses,Prep slice: the expectation of the placed stage
+Expectation.party,clauses,As for Expectation.step_id
+Expectation.satisfied_when,clauses,As for Expectation.step_id
+Step.impact_category,stage placed,Prep slice: shown once a stage is placed
+Step.impact_unit,stage placed,As for Step.impact_category
+Measure.step_id,stage placed,Prep slice: shown once a stage is placed
+FailureMode.test,clauses,Prep slice: the failure modes of the moves in play and the parts in play
+FailureMode.expected,clauses,As for FailureMode.test
+FailureMode.seen,clauses,As for FailureMode.test
+FailureMode.remedy_id,clauses,As for FailureMode.test
+Remedy.needs_approval,clauses,Prep slice: the remedies the failure modes in play name
+Operation.operation_kind,part placed,Prep slice: shown once a part is placed

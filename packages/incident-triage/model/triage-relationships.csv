@@ -1,0 +1,80 @@
+from_entity,to_entity,relationship,cardinality,through,needed_by_steps,exists_in_register,found_by
+Component,Step,performs,many-to-many,OperationStep (component_id; operation_name; step_id),0; 2.4,exists: participation.csv,walk 01; walk 02; walk 04
+Component,Operation,offers,one-to-many,Operation.component_id,0; 2.4; 2.6,exists: participation.subject_id,walk 01; walk 04
+Step,Stage,belongs to,many-to-one,Step.stage_id,0; 2.4,exists: steps.stage,walk 01; walk 02; walk 03; walk 04; walk 05
+Stage,Flow,belongs to,many-to-one,Stage.flow_id,0; 2.4,exists: stages.flow (F1 only),walk 01; walk 02; walk 03; walk 04; walk 05
+Move,Step,completes,many-to-one,Move.step_id,0; 2.4,missing: steps.source cites the move in text only,walk 01; walk 02; walk 03; walk 04; walk 05
+Case,Flow,is a case of,many-to-one,Case.flow_id,0; 5,exists: flows.case,walk 01; walk 03
+Case,CaseEvent,has,one-to-many,CaseEvent.case_key,3; 4,"maintained elsewhere: telemetry, by request id (L01); application database, outbox rows by Order.Id (later moves)",walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent,Move,records,many-to-one,CaseEvent.move_id,3; 2.0,missing: log lines are not keyed to a move,walk 01; walk 03; walk 04
+Expectation,Stage,is held for,many-to-one,Expectation.stage_id,1; 3,exists: expectations.stage,walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation,Step,is judged at,many-to-one,Expectation.step_id,1; 3; 8,missing,walk 01; walk 04; walk 05
+Arrival,Incident,opens or joins,"many-to-zero-or-one, for every kind (an alert closed as an event at step 2 has no incident); a report or check finding on incident I naming case X implies IncidentCase (I; X)",Arrival.incident_id,0; 2; 8,"missing: held for alerts only, by monitoring and the incident record; nothing records the other kinds of arrival",walk 01; walk 02; walk 03; walk 04; walk 05; stage 3 close
+Incident,Arrival,is opened by,"one-to-one: each incident is opened by one arrival, and an arrival opens at most one; constraint: that arrival's incident_id is this incident",Incident.opened_by,0,"missing: the incident record holds the way in as a word, entered by hand, not which arrival opened it; nothing records arrivals other than alerts",stage 3 close
+Arrival,Party,comes from,many-to-zero-or-one; an alert comes from no party,Arrival.party_id,0; 8; 2.S; 2.A; P3,missing: nothing records arrivals or parties as one set,stage 3 close
+Arrival,Alert,"is, for its kind","one-to-zero-or-one; disjoint and partial, by Arrival.kind",Alert.arrival_id,0,maintained elsewhere: monitoring holds the alert; nothing holds it as an arrival,stage 3 close
+Arrival,HealthQuestion,"is, for its kind","one-to-zero-or-one; disjoint and partial, by Arrival.kind",HealthQuestion.arrival_id,0,missing,stage 3 close
+Arrival,Report,"is, for its kind","one-to-zero-or-one; disjoint and partial, by Arrival.kind",Report.arrival_id,0,missing,stage 3 close
+Arrival,BusinessCheck,"is, for its kind","one-to-zero-or-one; disjoint and partial, by Arrival.kind",BusinessCheck.arrival_id,0,missing,stage 3 close
+Arrival,DependencyNotice,"is, for its kind","one-to-zero-or-one; disjoint and partial, by Arrival.kind",DependencyNotice.arrival_id,0,missing,stage 3 close
+Incident,ImpactStatement,states its harm in,one-to-many,ImpactStatement.incident_id,5,missing: the statement has no store,walk 01; walk 02; walk 03; walk 04; walk 05
+Incident,Location,is located at,one-to-zero-or-one,Location.incident_id,2.6,missing,walk 01; walk 02; walk 03; walk 04; walk 05
+Incident,Priority,has,one-to-one,Priority.incident_id,7,maintained elsewhere: incident record,walk 01; walk 02; walk 03; walk 04; walk 05
+Incident,IncidentRole,is staffed by,one-to-many,IncidentRole.incident_id,S; 2.S,maintained elsewhere: incident record,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole,Role,fills,many-to-one,IncidentRole.role,S; 2.S,missing: the method defines no roles,walk 01; walk 02; walk 03; walk 04; walk 05
+Incident,Communication,is told by,one-to-many,Communication.incident_id,8; P3,maintained elsewhere: incident communications,walk 01; walk 02; walk 03; walk 04; walk 05
+Communication,ImpactStatement,carries,many-to-one,Communication.statement_id,8,missing,walk 01; walk 02; walk 03; walk 04; walk 05
+Incident,Problem,is handed on as,many-to-many,IncidentProblem (incident_id; problem_id),2.7,maintained elsewhere: problem records,walk 01; walk 02; walk 03; walk 04; walk 05
+Problem,CI,is raised against,many-to-one,Problem.ci_id,2.7,blank in eShop: no CI,walk 01; walk 02; walk 03; walk 04; walk 05
+Component,Component,calls,many-to-many,ComponentCall (caller_id; callee_id),2.0; 2.1; 2.4,exists: subjects.from_id; subjects.to_id,walk 01; walk 02; walk 03; walk 04
+Component,CI,is recorded as,many-to-one,Component.ci_id,0; 2; 2.1; 2.7,blank in eShop: subjects.application_id,walk 01; walk 02; walk 03; walk 04; walk 05
+Component,Subject,is a kind of,one-to-one,Component.id,2.2; 2.4,exists: subjects.subject_id,walk 01
+Component,Flow,sits at an edge position in,many-to-many,ComponentFlow (component_id; flow_id),2.2,missing,walk 01; walk 02; walk 03; walk 04; walk 05
+Flow,Capability,delivers,many-to-many,association (flow_id; capability_id),0,"exists: flows.delivers, as a list in one cell",walk 01; walk 02
+Alert,Alert,is correlated with,many-to-many,"association (alert_id; alert_id), set by event correlation",2.0,maintained elsewhere: monitoring,walk 01; walk 02
+Alert,Measure,watches,many-to-one,Alert.measure_id,0; 3,exists: alerts.handle,walk 01; walk 02; walk 03
+Measure,Step,counts cases of,many-to-one,Measure.step_id,3,blank in eShop: measures.step (stage only),walk 01
+Measure,Subject,is taken on,many-to-one,Measure.subject_id,2.2; 2.4,exists: measures.subject_id,walk 01; walk 02; walk 03; walk 04; walk 05
+Measure,MeasureObservation,is observed as,one-to-many,MeasureObservation.measure_id,3; 2.4,maintained elsewhere: telemetry,walk 01; walk 02; walk 03; walk 04; walk 05
+Measure,Baseline,is judged against,one-to-zero-or-one,Baseline.measure_id,3,missing,walk 01; walk 02; walk 03
+FailureMode,Move,hits,many-to-many; serves the needs modes only: a mode that strikes at a hop reaches its moves through Hop and MoveHop,association (failure_mode_id; move_id),5; 2.3,"exists: failure-modes.moves, as a list in one cell",walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode,Component,occurs in,many-to-many,association (failure_mode_id; component_id),2.3,"exists: failure-modes.part, as a list in one cell",walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode,Remedy,points to,many-to-one,FailureMode.remedy_id,2.6; 2.A,"exists: failure-modes.remedy (FM29: RM1; FM114: RM14; blank for FM79, which cannot be restored)",walk 01; walk 02; walk 03; walk 04; walk 05
+Change,Component,changed,many-to-one,Change.component_id,2; 2.1; 2.A,"maintained elsewhere: change records, by name",walk 01; walk 02; walk 03; walk 04; walk 05
+KnownError,Component,applies to,many-to-one,KnownError.component_id,2; 2.3,"maintained elsewhere: known-error records, by name",walk 01; walk 02; walk 03; walk 04; walk 05
+Location,Component,names,many-to-one,Location.component_id,2.6,missing,walk 01; walk 02; walk 03; walk 04; walk 05
+Location,Operation,names,many-to-one,Location (component_id; operation_name),2.6,missing,walk 01; walk 02; walk 03; walk 04
+Priority,SeverityScheme,is set under,many-to-one,Priority.scheme_id,7,missing,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement,Step,counts in the unit of,many-to-one,ImpactStatement.step_id,5,missing,walk 01; walk 02; walk 03; walk 04; walk 05
+HealthQuestion,Flow,asks about,many-to-one,HealthQuestion.flow_id,0,missing: the register keeps no record of a question,walk 02
+State,Stage,lies in,many-to-zero-or-one,State.stage_id,0; 3,missing: stages.entry and stages.exit name states in prose,walk 02; walk 03
+Move,State,leaves,many-to-zero-or-one,Move.from_state,0; 5; 2.0; 2.2,exists: lifecycle.from_state,walk 02; walk 03; walk 04; walk 05
+Move,State,enters,many-to-zero-or-one,Move.to_state,0; 5; 2.0; 2.2,exists: lifecycle.to_state,walk 02; walk 03; walk 04; walk 05
+CaseEvent,State,leaves the case in,many-to-one,CaseEvent.state_after,0; 2.0,maintained elsewhere: application database (ordering.orders status),walk 02; walk 03; walk 04; walk 05
+Measure,Stage,counts cases of a whole,many-to-one,Measure.stage_id,3; 2.4,exists: measures.stage,walk 02; walk 03
+MeasureObservation,State,counts cases in,many-to-one,MeasureObservation.state_id,3; 2.2; P3,"maintained elsewhere: the group-by on ordering.orders status in M10's and M13's query, taken by hand",walk 02; walk 03
+Move,Component,is carried by,many-to-many,"MoveComponent (move_id; component_id), role carries",5; 2.1; 2.4,"exists: lifecycle.carried_by, as a list in one cell",walk 02; walk 03; walk 04; walk 05
+Move,Component,needs,many-to-many,"MoveComponent (move_id; component_id), role needs",5; 2.1; 2.4,"exists: lifecycle.needs, as a list in one cell",walk 02; walk 03; walk 04; walk 05
+Move,Hop,travels by,many-to-many,MoveHop (move_id; sequence; hop_id),5; 2.0; 2.4,"exists: lifecycle.travels_by, the hops in order in one cell, ';' separated; a hop two moves share is repeated, in the same words, in each move's cell",walk 01; walk 02; walk 03; walk 05
+FailureMode,Hop,strikes at,many-to-many,"association (failure_mode_id; hop_id), matched by Hop.target for a mode at a message and by Hop.caller_id and Hop.callee_id for a mode at a call",2.0; 2.3,"derived (ambiguous): the register holds no target per failure mode; failure-modes.moves and failure-modes.part give the moves and part, and a mode such as FM29 names several targets (in failure-modes.expected), so which hop it struck is told only by its test; blank for a needs mode",walk 02; walk 03; walk 05
+State,Flow,belongs to,many-to-zero-or-one; none only for the global state 'none',State.flow_id,0,"exists: lifecycle.flow, beside the from_state and to_state it names",walk 02
+Report,Case,names,many-to-zero-or-one,Report.case_key,0,missing: the register keeps no record of a report,walk 03
+Incident,Case,covers,many-to-many,IncidentCase (incident_id; case_key),2; 3; 5; 2.0; 2.5; P3,"missing: the register keeps no list of an incident's cases; measures count them, and tests list them by Order.Id",walk 03; walk 04; walk 05
+IncidentCase,FailureMode,is explained by,many-to-zero-or-one,IncidentCase.failure_mode_id,2.5; P3,missing,walk 03; walk 04; walk 05
+IncidentCase,IncidentCaseFinding,was found by,one-to-many,IncidentCaseFinding (incident_id; case_key; found_how),5,missing: the register keeps no list of an incident's cases,walk 03; walk 04
+BusinessCheck,CheckFinding,reports,one-to-many,CheckFinding.check_id,0,missing: the register keeps no record of a business check,walk 04
+CheckFinding,Item,names,many-to-zero-or-one; constraint: at most one of CheckFinding.item_id and CheckFinding.case_key is set,CheckFinding.item_id,0,missing,walk 04
+CheckFinding,Case,names,many-to-zero-or-one,CheckFinding.case_key,0,missing,walk 04
+OutcomeTerm,Step,judges the outcome of,many-to-one,OutcomeTerm.step_id,0,"missing: steps.right_outcome states the outcome in prose, with no terms",walk 04; walk 05
+OutcomeTerm,OutcomeComparison,is applied in,one-to-many,OutcomeComparison.term_id,3,missing,walk 04
+Case,CaseLine,has,one-to-many,CaseLine.case_key,3,"maintained elsewhere: application database, the order's lines",walk 04
+Item,CaseLine,is named on,one-to-many,CaseLine.item_id,3,"maintained elsewhere: application database, the order's lines",walk 04
+CaseLine,OutcomeComparison,is compared in,one-to-many,OutcomeComparison (case_key; item_id),3,missing,walk 04
+CheckFinding,IncidentCaseFinding,lists,one-to-many; zero or one finding per row,IncidentCaseFinding (check_id; check_sequence),5,missing,walk 04
+DependencyNotice,Component,names,many-to-many,NoticeComponent (notice_id; component_id),0; 2.2,missing: the register keeps no record of a notice,walk 05
+Hop,ComponentCall,makes,many-to-zero-or-one,Hop.caller_id; Hop.callee_id,0; 2.2; 2.3; 2.4,"exists: subjects R22, a structured call row (from_id S11, to_id S18), tied to hop 3 of L12 and L14 by its step_hint (10; 12) and operation (the paid and shipped events); lifecycle.travels_by restates it in prose",walk 05
+Subscription,Component,is received at,many-to-one,Subscription.component_id,0; 2.2; S; 2.S,"maintained elsewhere: webhooks database, the subscriptions; subjects S18 stands for every URL a subscriber registered",walk 05
+SubscriptionPost,Case,is made for,many-to-one,SubscriptionPost.case_key,3; 4; 5; P3,missing: nothing records which subscriptions were posted for an order or what each answered,walk 05
+SubscriptionPost,Subscription,is made to,many-to-one,SubscriptionPost.subscription_id,3; 4; 5; P3,missing: nothing records which subscriptions were posted for an order or what each answered,walk 05
+Incident,IncidentEntry,keeps its running record in,one-to-many,IncidentEntry.incident_id,every step (the running record),"missing: the incident record keeps free notes (Incident.notes), not one entry per step answer",stage 5 views review
+IncidentEntry,Party,is recorded by,many-to-one,IncidentEntry.by,every step (the running record),missing: nothing records the parties as one set,stage 5 views review

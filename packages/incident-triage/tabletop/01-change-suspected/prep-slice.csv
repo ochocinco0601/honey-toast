@@ -1,0 +1,30 @@
+field,which_instance,why_needed
+Component.service_name,S02 WebApp; S05 Ordering API; S06 Order Processor; S07 Catalog API; S08 Payment Processor; S09 Basket API; S12 Ordering database; S13 Catalog database; S15 Event bus,"Joins a change record, a log line or a metric to the part: change records and telemetry name the container app (webapp, ordering-api, order-processor, catalog-api, payment-processor, basket-api, postgres, eventbus)"
+Component.serves_flows,S02 WebApp; S05 Ordering API; S06 Order Processor; S07 Catalog API; S08 Payment Processor; S09 Basket API; S12 Ordering database; S13 Catalog database; S15 Event bus,Step 0 and V2a: from the part a change touched out to the steps and stage it serves
+ComponentFlow.component_id,S02 WebApp; S05 Ordering API; S06 Order Processor; S07 Catalog API; S08 Payment Processor; S09 Basket API; S12 Ordering database; S13 Catalog database; S15 Event bus (flow F1),Step 2.2 and V2b: each part's place against F1's span
+ComponentFlow.flow_id,"F1 Fulfilling a customer's order, for each part above",As above
+ComponentFlow.position,S02 WebApp; S05 Ordering API; S06 Order Processor; S07 Catalog API; S08 Payment Processor; S09 Basket API; S12 Ordering database; S13 Catalog database; S15 Event bus,"Step 2.2: upstream, within or downstream of F1's span; feeds the fault locus in the impact statement"
+ComponentFlow.run_by,S02 WebApp; S05 Ordering API; S06 Order Processor; S07 Catalog API; S08 Payment Processor; S09 Basket API; S12 Ordering database; S13 Catalog database; S15 Event bus,"Step 2.2: we or a third party (derived from Component.is_third_party, which world-facts.csv gives)"
+Move.step_id,L01; L02; L03; L04; L05; L06; L07; L08; L09; L10,"Step 0 and V2a: which step each move realises, so a case's last state and a part's moves place the signal on steps 1 to 8"
+Move.recovery,L01; L02; L03; L04; L05; L06; L07; L08; L09; L10,"Step 2 (recovered by itself?) and step 6 (will cases clear?): retried, moves on, stranded or terminal, per move"
+Hop.hop_id,"the hops of L03 to L07 (poll, outbox, message, in-process, needs)",Step 2.3 and V5: failure modes are matched to hops
+MoveHop.hop_id,"L03 to L07, each hop in sequence",As above: the order of hops in each move
+State.id,Submitted; AwaitingValidation; StockConfirmed; Paid; Cancelled; Shipped,V3 and step 2.0: where the cases stop (a case's last state)
+State.stage_id,"the states above against ST1, ST2, ST3",V3: which stage a case's last state places it in
+Stage.time_limit,ST2 Accept the order (register proposes 2 minutes),Step 1 bound and V3: cases past the stage's time limit (M13)
+Expectation.step_id,e2 (ST1) to steps 1 and 2; e3 (ST2) to steps 3 to 8,Step 1 and V2a: the expectation shown for the steps placed
+Expectation.party,e2 (ST1); e3 (ST2),"Step 1 and V2a: who counts on the expectation of the placed stage (tabletop 01, finding 7)"
+Expectation.satisfied_when,e2 (ST1); e3 (ST2),"Step 1 and V2a: when one case satisfies the expectation of the placed stage (tabletop 01, finding 7)"
+Step.impact_category,steps 1 to 9,"Step 5 and step 8: the impact statement's categories (customer, financial, operational) for the steps placed"
+Step.impact_unit,steps 1 to 9,"Step 5 and step 8: what the count is a count of, in the customer's terms"
+Measure.step_id,M01; M03; M10; M13; M23; M25; M26; M28; M29; M93; M300; M14; M108; M117; M64; M70; M71; M72; M111; M60; M62; M43; M42; M107; M50; M90; M91; M92; M80; M81,"V2b, V3 and V4: which readings attach to which step or part; the responder asks by measure"
+Baseline.measure_id,M01; M26; M25; M28; M93; M29; M300; M108; M13,Step 3 and V3: arrivals and failures against normal; world-facts.csv gives each method and rate
+FailureMode.test,"the failure modes of moves L03 to L07 and of parts S05, S06, S07, S08, S12, S13, S15 that the register does not file as 'not possible' (FM01 to FM09, FM11 to FM16, FM20, FM21, FM23, FM24, FM26, FM28, FM29, FM32, FM37, FM39, FM43); and FM74, FM79, FM81 to FM83 for L01",Step 2.3 and V5: the known tests for every step placed and every part implicated
+FailureMode.expected,as for FailureMode.test,Step 2.3: what the test shows when the mode is not the cause
+FailureMode.seen,as for FailureMode.test,Step 2.3: what the test shows when it is
+FailureMode.remedy_id,as for FailureMode.test,Step 2.6 and 2.A: the kind of mitigation a matched mode points to
+Remedy.needs_approval,the remedies the modes above name (from RM1 to RM14),Step 2.A and 2.6: whether a mitigation needs the change-approval path
+Operation.operation_kind,"the operations of S05, S07 and S08 that L01 and L03 to L07 use (POST /api/orders; GET /api/catalog/items/by; the integration-event handlers)",V2b: health at the operation level when the search reaches a part
+Operation.code_function,as for Operation.operation_kind,V2b and step 2.4: must match the function name logs and traces report
+ImpactStatement.fault_locus,computed for whichever part step 2.6 locates,"Step 8 and V7: element 4 of the impact statement (within, upstream or downstream; run by us or a third party)"
+ImpactStatement.breadth_and_trend,computed for whichever part step 2.6 locates,Step 5 and V7: how wide (which flows the part serves) and the trend over successive windows

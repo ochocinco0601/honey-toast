@@ -1,0 +1,1086 @@
+view_id,step_id,attribute,tier,ways_in,recorded_here,gap_kind
+V0,0,Incident.way_in,face,every way in (header and timeline),,no store
+V0,0,Incident.status,face,every way in (header and timeline),yes,
+V0,0,Arrival.kind,face,every way in (header and timeline),,no store
+V0,0,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,0,Priority.value,face,every way in (header and timeline),,
+V0,0,Communication.audience,face,every way in (header and timeline),,
+V0,0,Communication.sent_at,face,every way in (header and timeline),,
+V0,0,IncidentRole.role,face,every way in (header and timeline),,
+V0,0,IncidentRole.who,face,every way in (header and timeline),,
+V0,0,Party.name,face,every way in (header and timeline),,no store
+V0,0,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,0,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,0,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,0,IncidentEntry.status_after,face,every way in (header and timeline),yes,no store
+V0,0,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,0,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,0,Role.name,one click,,,no store
+V0,0,Role.duty,one click,,,no store
+V0,0,IncidentEntry.sequence,one click,,,no store
+V0,0,Incident.id,link,,,
+V0,0,Incident.opened_by,link,,,no store
+V0,0,Arrival.arrival_id,link,,,no store
+V0,0,Arrival.incident_id,link,,,no store (some walks)
+V0,0,Arrival.party_id,link,,,no store
+V0,0,IncidentEntry.incident_id,link,,,no store
+V0,1,Incident.way_in,face,every way in (header and timeline),,no store
+V0,1,Incident.status,face,every way in (header and timeline),,
+V0,1,Arrival.kind,face,every way in (header and timeline),,no store
+V0,1,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,1,Priority.value,face,every way in (header and timeline),,
+V0,1,Communication.audience,face,every way in (header and timeline),,
+V0,1,Communication.sent_at,face,every way in (header and timeline),,
+V0,1,IncidentRole.role,face,every way in (header and timeline),,
+V0,1,IncidentRole.who,face,every way in (header and timeline),,
+V0,1,Party.name,face,every way in (header and timeline),,no store
+V0,1,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,1,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,1,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,1,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,1,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,1,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,1,Role.name,one click,,,no store
+V0,1,Role.duty,one click,,,no store
+V0,1,IncidentEntry.sequence,one click,,,no store
+V0,1,IncidentEntry.incident_id,link,,,no store
+V0,2,Incident.way_in,face,every way in (header and timeline),,no store
+V0,2,Incident.status,face,every way in (header and timeline),yes,
+V0,2,Arrival.kind,face,every way in (header and timeline),,no store
+V0,2,Arrival.incident_id,face,walk 03; walk 04,,no store (some walks)
+V0,2,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,2,Arrival.party_id,face,walk 04,,no store
+V0,2,Priority.value,face,every way in (header and timeline),,
+V0,2,Communication.audience,face,every way in (header and timeline),,
+V0,2,Communication.sent_at,face,every way in (header and timeline),,
+V0,2,IncidentRole.role,face,every way in (header and timeline),,
+V0,2,IncidentRole.who,face,every way in (header and timeline),,
+V0,2,Party.name,face,every way in (header and timeline),,no store
+V0,2,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,2,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,2,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,2,IncidentEntry.status_after,face,every way in (header and timeline),yes,no store
+V0,2,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,2,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,2,Role.name,one click,,,no store
+V0,2,Role.duty,one click,,,no store
+V0,2,IncidentEntry.sequence,one click,,,no store
+V0,2,IncidentEntry.incident_id,link,,,no store
+V0,3,Incident.way_in,face,every way in (header and timeline),,no store
+V0,3,Incident.status,face,every way in (header and timeline),,
+V0,3,Arrival.kind,face,every way in (header and timeline),,no store
+V0,3,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,3,Priority.value,face,every way in (header and timeline),,
+V0,3,Communication.audience,face,every way in (header and timeline),,
+V0,3,Communication.sent_at,face,every way in (header and timeline),,
+V0,3,IncidentRole.role,face,every way in (header and timeline),,
+V0,3,IncidentRole.who,face,every way in (header and timeline),,
+V0,3,Party.name,face,every way in (header and timeline),,no store
+V0,3,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,3,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,3,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,3,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,3,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,3,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,3,Role.name,one click,,,no store
+V0,3,Role.duty,one click,,,no store
+V0,3,IncidentEntry.sequence,one click,,,no store
+V0,3,IncidentEntry.incident_id,link,,,no store
+V0,4,Incident.way_in,face,every way in (header and timeline),,no store
+V0,4,Incident.status,face,every way in (header and timeline),,
+V0,4,Arrival.kind,face,every way in (header and timeline),,no store
+V0,4,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,4,Priority.value,face,every way in (header and timeline),,
+V0,4,Communication.audience,face,every way in (header and timeline),,
+V0,4,Communication.sent_at,face,every way in (header and timeline),,
+V0,4,IncidentRole.role,face,every way in (header and timeline),,
+V0,4,IncidentRole.who,face,every way in (header and timeline),,
+V0,4,Party.name,face,every way in (header and timeline),,no store
+V0,4,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,4,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,4,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,4,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,4,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,4,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,4,Role.name,one click,,,no store
+V0,4,Role.duty,one click,,,no store
+V0,4,IncidentEntry.sequence,one click,,,no store
+V0,4,IncidentEntry.incident_id,link,,,no store
+V0,5,Incident.way_in,face,every way in (header and timeline),,no store
+V0,5,Incident.status,face,every way in (header and timeline),,
+V0,5,Arrival.kind,face,every way in (header and timeline),,no store
+V0,5,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,5,Priority.value,face,every way in (header and timeline),,
+V0,5,Communication.audience,face,every way in (header and timeline),,
+V0,5,Communication.sent_at,face,every way in (header and timeline),,
+V0,5,IncidentRole.role,face,every way in (header and timeline),,
+V0,5,IncidentRole.who,face,every way in (header and timeline),,
+V0,5,Party.name,face,every way in (header and timeline),,no store
+V0,5,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,5,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,5,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,5,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,5,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,5,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,5,Role.name,one click,,,no store
+V0,5,Role.duty,one click,,,no store
+V0,5,IncidentEntry.sequence,one click,,,no store
+V0,5,Incident.id,link,,,
+V0,5,IncidentEntry.incident_id,link,,,no store
+V0,6,Incident.way_in,face,every way in (header and timeline),,no store
+V0,6,Incident.status,face,every way in (header and timeline),,
+V0,6,Arrival.kind,face,every way in (header and timeline),,no store
+V0,6,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,6,Priority.value,face,every way in (header and timeline),,
+V0,6,Communication.audience,face,every way in (header and timeline),,
+V0,6,Communication.sent_at,face,every way in (header and timeline),,
+V0,6,IncidentRole.role,face,every way in (header and timeline),,
+V0,6,IncidentRole.who,face,every way in (header and timeline),,
+V0,6,Party.name,face,every way in (header and timeline),,no store
+V0,6,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,6,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,6,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,6,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,6,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,6,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,6,Role.name,one click,,,no store
+V0,6,Role.duty,one click,,,no store
+V0,6,IncidentEntry.sequence,one click,,,no store
+V0,6,IncidentEntry.incident_id,link,,,no store
+V0,7,Incident.way_in,face,every way in (header and timeline),,no store
+V0,7,Incident.status,face,every way in (header and timeline),,
+V0,7,Arrival.kind,face,every way in (header and timeline),,no store
+V0,7,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,7,Priority.value,face,every way in (header and timeline),,
+V0,7,Communication.audience,face,every way in (header and timeline),,
+V0,7,Communication.sent_at,face,every way in (header and timeline),,
+V0,7,IncidentRole.role,face,every way in (header and timeline),,
+V0,7,IncidentRole.who,face,every way in (header and timeline),,
+V0,7,Party.name,face,every way in (header and timeline),,no store
+V0,7,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,7,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,7,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,7,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,7,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,7,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,7,Role.name,one click,,,no store
+V0,7,Role.duty,one click,,,no store
+V0,7,IncidentEntry.sequence,one click,,,no store
+V0,7,Incident.id,link,,,
+V0,7,Priority.incident_id,link,,,
+V0,7,Priority.scheme_id,link,,,no store
+V0,7,IncidentEntry.incident_id,link,,,no store
+V0,8,Incident.way_in,face,every way in (header and timeline),,no store
+V0,8,Incident.status,face,every way in (header and timeline),,
+V0,8,Arrival.kind,face,every way in (header and timeline),,no store
+V0,8,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,8,Priority.value,face,every way in (header and timeline),,
+V0,8,Communication.audience,face,every way in (header and timeline),,
+V0,8,Communication.sent_at,face,every way in (header and timeline),,
+V0,8,IncidentRole.role,face,every way in (header and timeline),,
+V0,8,IncidentRole.who,face,every way in (header and timeline),,
+V0,8,Party.name,face,every way in (header and timeline),,no store
+V0,8,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,8,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,8,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,8,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,8,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,8,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,8,Role.name,one click,,,no store
+V0,8,Role.duty,one click,,,no store
+V0,8,Party.contact_ref,one click,,,no store
+V0,8,IncidentEntry.sequence,one click,,,no store
+V0,8,Incident.id,link,,,
+V0,8,Arrival.incident_id,link,,,no store (some walks)
+V0,8,Arrival.party_id,link,,,no store
+V0,8,Communication.incident_id,link,,,
+V0,8,Communication.statement_id,link,,,no store
+V0,8,Party.party_id,link,,,no store
+V0,8,IncidentEntry.incident_id,link,,,no store
+V0,S,Incident.way_in,face,every way in (header and timeline),,no store
+V0,S,Incident.status,face,every way in (header and timeline),,
+V0,S,Arrival.kind,face,every way in (header and timeline),,no store
+V0,S,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,S,Priority.value,face,every way in (header and timeline),,
+V0,S,Communication.audience,face,every way in (header and timeline),,
+V0,S,Communication.sent_at,face,every way in (header and timeline),,
+V0,S,IncidentRole.role,face,every way in (header and timeline),,
+V0,S,IncidentRole.who,face,every way in (header and timeline),,
+V0,S,Party.name,face,every way in (header and timeline),,no store
+V0,S,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,S,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,S,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,S,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,S,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,S,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,S,Role.name,one click,,,no store
+V0,S,Role.duty,one click,,,no store
+V0,S,IncidentEntry.sequence,one click,,,no store
+V0,S,Incident.id,link,,,
+V0,S,IncidentRole.incident_id,link,,,
+V0,S,IncidentEntry.incident_id,link,,,no store
+V0,2.0,Incident.way_in,face,every way in (header and timeline),,no store
+V0,2.0,Incident.status,face,every way in (header and timeline),,
+V0,2.0,Arrival.kind,face,every way in (header and timeline),,no store
+V0,2.0,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,2.0,Priority.value,face,every way in (header and timeline),,
+V0,2.0,Communication.audience,face,every way in (header and timeline),,
+V0,2.0,Communication.sent_at,face,every way in (header and timeline),,
+V0,2.0,IncidentRole.role,face,every way in (header and timeline),,
+V0,2.0,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.0,Party.name,face,every way in (header and timeline),,no store
+V0,2.0,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,2.0,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,2.0,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,2.0,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,2.0,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,2.0,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,2.0,Role.name,one click,,,no store
+V0,2.0,Role.duty,one click,,,no store
+V0,2.0,IncidentEntry.sequence,one click,,,no store
+V0,2.0,IncidentEntry.incident_id,link,,,no store
+V0,2.1,Incident.way_in,face,every way in (header and timeline),,no store
+V0,2.1,Incident.status,face,every way in (header and timeline),,
+V0,2.1,Arrival.kind,face,every way in (header and timeline),,no store
+V0,2.1,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,2.1,Priority.value,face,every way in (header and timeline),,
+V0,2.1,Communication.audience,face,every way in (header and timeline),,
+V0,2.1,Communication.sent_at,face,every way in (header and timeline),,
+V0,2.1,IncidentRole.role,face,every way in (header and timeline),,
+V0,2.1,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.1,Party.name,face,every way in (header and timeline),,no store
+V0,2.1,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,2.1,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,2.1,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,2.1,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,2.1,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,2.1,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,2.1,Role.name,one click,,,no store
+V0,2.1,Role.duty,one click,,,no store
+V0,2.1,IncidentEntry.sequence,one click,,,no store
+V0,2.1,IncidentEntry.incident_id,link,,,no store
+V0,2.2,Incident.way_in,face,every way in (header and timeline),,no store
+V0,2.2,Incident.status,face,every way in (header and timeline),,
+V0,2.2,Arrival.kind,face,every way in (header and timeline),,no store
+V0,2.2,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,2.2,Arrival.party_id,face,walk 04,,no store
+V0,2.2,Priority.value,face,every way in (header and timeline),,
+V0,2.2,Communication.audience,face,every way in (header and timeline),,
+V0,2.2,Communication.sent_at,face,every way in (header and timeline),,
+V0,2.2,IncidentRole.role,face,every way in (header and timeline),,
+V0,2.2,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.2,Party.name,face,every way in (header and timeline),,no store
+V0,2.2,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,2.2,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,2.2,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,2.2,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,2.2,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,2.2,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,2.2,Role.name,one click,,,no store
+V0,2.2,Role.duty,one click,,,no store
+V0,2.2,Party.kind,one click,,,no store
+V0,2.2,IncidentEntry.sequence,one click,,,no store
+V0,2.2,IncidentEntry.incident_id,link,,,no store
+V0,2.3,Incident.way_in,face,every way in (header and timeline),,no store
+V0,2.3,Incident.status,face,every way in (header and timeline),,
+V0,2.3,Arrival.kind,face,every way in (header and timeline),,no store
+V0,2.3,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,2.3,Priority.value,face,every way in (header and timeline),,
+V0,2.3,Communication.audience,face,every way in (header and timeline),,
+V0,2.3,Communication.sent_at,face,every way in (header and timeline),,
+V0,2.3,IncidentRole.role,face,every way in (header and timeline),,
+V0,2.3,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.3,Party.name,face,every way in (header and timeline),,no store
+V0,2.3,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,2.3,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,2.3,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,2.3,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,2.3,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,2.3,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,2.3,Role.name,one click,,,no store
+V0,2.3,Role.duty,one click,,,no store
+V0,2.3,IncidentEntry.sequence,one click,,,no store
+V0,2.3,IncidentEntry.incident_id,link,,,no store
+V0,2.4,Incident.way_in,face,every way in (header and timeline),,no store
+V0,2.4,Incident.status,face,every way in (header and timeline),,
+V0,2.4,Arrival.kind,face,every way in (header and timeline),,no store
+V0,2.4,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,2.4,Priority.value,face,every way in (header and timeline),,
+V0,2.4,Communication.audience,face,every way in (header and timeline),,
+V0,2.4,Communication.sent_at,face,every way in (header and timeline),,
+V0,2.4,IncidentRole.role,face,every way in (header and timeline),,
+V0,2.4,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.4,Party.name,face,every way in (header and timeline),,no store
+V0,2.4,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,2.4,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,2.4,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,2.4,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,2.4,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,2.4,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,2.4,Role.name,one click,,,no store
+V0,2.4,Role.duty,one click,,,no store
+V0,2.4,IncidentEntry.sequence,one click,,,no store
+V0,2.4,IncidentEntry.incident_id,link,,,no store
+V0,2.5,Incident.way_in,face,every way in (header and timeline),,no store
+V0,2.5,Incident.status,face,every way in (header and timeline),,
+V0,2.5,Arrival.kind,face,every way in (header and timeline),,no store
+V0,2.5,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,2.5,Priority.value,face,every way in (header and timeline),,
+V0,2.5,Communication.audience,face,every way in (header and timeline),,
+V0,2.5,Communication.sent_at,face,every way in (header and timeline),,
+V0,2.5,IncidentRole.role,face,every way in (header and timeline),,
+V0,2.5,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.5,Party.name,face,every way in (header and timeline),,no store
+V0,2.5,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,2.5,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,2.5,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,2.5,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,2.5,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,2.5,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,2.5,Incident.notes,one click,,,
+V0,2.5,Role.name,one click,,,no store
+V0,2.5,Role.duty,one click,,,no store
+V0,2.5,IncidentEntry.sequence,one click,,,no store
+V0,2.5,Incident.id,link,,,
+V0,2.5,IncidentEntry.incident_id,link,,,no store
+V0,2.6,Incident.way_in,face,every way in (header and timeline),,no store
+V0,2.6,Incident.status,face,every way in (header and timeline),,
+V0,2.6,Arrival.kind,face,every way in (header and timeline),,no store
+V0,2.6,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,2.6,Priority.value,face,every way in (header and timeline),,
+V0,2.6,Communication.audience,face,every way in (header and timeline),,
+V0,2.6,Communication.sent_at,face,every way in (header and timeline),,
+V0,2.6,IncidentRole.role,face,every way in (header and timeline),,
+V0,2.6,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.6,Party.name,face,every way in (header and timeline),,no store
+V0,2.6,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,2.6,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,2.6,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,2.6,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,2.6,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,2.6,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,2.6,Role.name,one click,,,no store
+V0,2.6,Role.duty,one click,,,no store
+V0,2.6,IncidentEntry.sequence,one click,,,no store
+V0,2.6,Incident.id,link,,,
+V0,2.6,IncidentEntry.incident_id,link,,,no store
+V0,2.7,Incident.way_in,face,every way in (header and timeline),,no store
+V0,2.7,Incident.status,face,every way in (header and timeline),,
+V0,2.7,Arrival.kind,face,every way in (header and timeline),,no store
+V0,2.7,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,2.7,Priority.value,face,every way in (header and timeline),,
+V0,2.7,Communication.audience,face,every way in (header and timeline),,
+V0,2.7,Communication.sent_at,face,every way in (header and timeline),,
+V0,2.7,IncidentRole.role,face,every way in (header and timeline),,
+V0,2.7,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.7,Party.name,face,every way in (header and timeline),,no store
+V0,2.7,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,2.7,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,2.7,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,2.7,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,2.7,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,2.7,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,2.7,Incident.notes,one click,,,
+V0,2.7,Role.name,one click,,,no store
+V0,2.7,Role.duty,one click,,,no store
+V0,2.7,IncidentEntry.sequence,one click,,,no store
+V0,2.7,Incident.id,link,,,
+V0,2.7,IncidentEntry.incident_id,link,,,no store
+V0,2.A,Incident.way_in,face,every way in (header and timeline),,no store
+V0,2.A,Incident.status,face,every way in (header and timeline),yes,
+V0,2.A,Arrival.kind,face,every way in (header and timeline),,no store
+V0,2.A,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,2.A,Arrival.party_id,face,walk 05,,no store
+V0,2.A,Priority.value,face,every way in (header and timeline),,
+V0,2.A,Communication.audience,face,every way in (header and timeline),,
+V0,2.A,Communication.sent_at,face,every way in (header and timeline),,
+V0,2.A,IncidentRole.role,face,every way in (header and timeline),,
+V0,2.A,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.A,Party.name,face,every way in (header and timeline),,no store
+V0,2.A,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,2.A,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,2.A,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,2.A,IncidentEntry.status_after,face,every way in (header and timeline),yes,no store
+V0,2.A,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,2.A,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,2.A,Role.name,one click,,,no store
+V0,2.A,Role.duty,one click,,,no store
+V0,2.A,IncidentEntry.sequence,one click,,,no store
+V0,2.A,Party.party_id,link,,,no store
+V0,2.A,IncidentEntry.incident_id,link,,,no store
+V0,2.S,Incident.way_in,face,every way in (header and timeline),,no store
+V0,2.S,Incident.status,face,every way in (header and timeline),,
+V0,2.S,Arrival.kind,face,every way in (header and timeline),,no store
+V0,2.S,Arrival.arrived_at,face,every way in (header and timeline),,no store
+V0,2.S,Arrival.party_id,face,walk 04; walk 05,,no store
+V0,2.S,Priority.value,face,every way in (header and timeline),,
+V0,2.S,Communication.audience,face,every way in (header and timeline),,
+V0,2.S,Communication.sent_at,face,every way in (header and timeline),,
+V0,2.S,IncidentRole.role,face,every way in (header and timeline),,
+V0,2.S,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.S,Party.name,face,every way in (header and timeline),,no store
+V0,2.S,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
+V0,2.S,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
+V0,2.S,IncidentEntry.says,face,every way in (header and timeline),yes,no store
+V0,2.S,IncidentEntry.status_after,face,every way in (header and timeline),,no store
+V0,2.S,IncidentEntry.at,face,every way in (header and timeline),yes,no store
+V0,2.S,IncidentEntry.by,face,every way in (header and timeline),yes,no store
+V0,2.S,Role.name,one click,,,no store
+V0,2.S,Role.duty,one click,,,no store
+V0,2.S,Party.kind,one click,,,no store
+V0,2.S,Party.contact_ref,one click,,,no store
+V0,2.S,Party.maintained_where,one click,,,no store
+V0,2.S,IncidentEntry.sequence,one click,,,no store
+V0,2.S,Incident.id,link,,,
+V0,2.S,IncidentRole.incident_id,link,,,
+V0,2.S,Party.party_id,link,,,no store
+V0,2.S,IncidentEntry.incident_id,link,,,no store
+V1,0,Incident.way_in,face,walk 01; walk 03; walk 04; walk 05,,no store
+V1,0,Incident.opened_by,face,every way in (recorded here),yes,no store
+V1,0,Arrival.incident_id,face,walk 01; walk 04; walk 05,yes,no store (some walks)
+V1,0,Arrival.arrived_at,face,walk 02; walk 03; walk 04; walk 05,,no store
+V1,0,Arrival.party_id,face,walk 02; walk 03; walk 04; walk 05,,no store
+V1,0,Alert.measure_id,face,walk 01,,
+V1,0,Alert.service_name,face,walk 01,,
+V1,0,Alert.code_function,face,walk 01,,no store
+V1,0,Component.id,face,walk 01; walk 05,,
+V1,0,Component.service_name,face,walk 01,,no store
+V1,0,Component.ci_id,face,walk 01,,not stated
+V1,0,Component.environment,face,walk 01,,no store
+V1,0,Component.serves_flows,face,walk 01; walk 05,,no store (some walks)
+V1,0,Case.case_key,face,walk 03,,no store
+V1,0,Case.id,face,walk 03,,
+V1,0,Case.flow_id,face,walk 03,,
+V1,0,Case.last_state,face,walk 03,,
+V1,0,HealthQuestion.arrival_id,face,walk 02,,no store
+V1,0,HealthQuestion.flow_id,face,walk 02,,no store
+V1,0,Report.arrival_id,face,walk 03,,no store
+V1,0,Report.words,face,walk 03,,no store
+V1,0,Report.case_key,face,walk 03,,no store
+V1,0,Report.on_behalf_of,face,walk 03,,no store
+V1,0,Item.id,face,walk 04,,
+V1,0,BusinessCheck.arrival_id,face,walk 04,,no store
+V1,0,BusinessCheck.what_compared,face,walk 04,,no store
+V1,0,CheckFinding.names,face,walk 04,,no store
+V1,0,CheckFinding.item_id,face,walk 04,,no store
+V1,0,CheckFinding.case_key,face,walk 04,,no store
+V1,0,DependencyNotice.arrival_id,face,walk 05,,no store
+V1,0,DependencyNotice.words,face,walk 05,,no store
+V1,0,DependencyNotice.sender_reference,face,walk 05,,no store
+V1,0,NoticeComponent.notice_id,face,walk 05,,no store
+V1,0,NoticeComponent.component_id,face,walk 05,,no store
+V1,0,Subscription.id,face,walk 05,,
+V1,0,Subscription.component_id,face,walk 05,,
+V1,0,Subscription.event_type,face,walk 05,,
+V1,0,Subscription.is_third_party,face,walk 05,,no store
+V1,0,Arrival.kind,one click,,,no store
+V1,0,Party.name,one click,,,no store
+V1,0,Incident.id,link,,,
+V1,0,Arrival.arrival_id,link,,,no store
+V1,0,Alert.arrival_id,link,,,
+V1,0,CI.id,link,,,
+V2a,0,Component.id,face,walk 01; walk 05,,
+V2a,0,Component.service_name,face,walk 01,,no store
+V2a,0,Component.ci_id,face,walk 01,,not stated
+V2a,0,Component.environment,face,walk 01,,no store
+V2a,0,Component.serves_flows,face,walk 01; walk 05,,no store (some walks)
+V2a,0,Capability.id,face,walk 01; walk 02,,
+V2a,0,Operation.operation_name,face,walk 01,,
+V2a,0,Operation.http_route,face,walk 01,,
+V2a,0,Operation.code_function,face,walk 01,,no store
+V2a,0,OperationStep.step_id,face,walk 01; walk 04,,
+V2a,0,Step.id,face,all five walks,,
+V2a,0,Step.stage_id,face,all five walks,,
+V2a,0,Step.right_outcome,face,walk 04,,proposed only
+V2a,0,Stage.id,face,walk 02; walk 03; walk 04; walk 05,,
+V2a,0,Stage.flow_id,face,all five walks,,
+V2a,0,Flow.id,face,all five walks,,
+V2a,0,Flow.starts_at,face,walk 02,,
+V2a,0,Flow.ends_at,face,walk 02,,
+V2a,0,ComponentCall.caller_id,face,walk 05,,
+V2a,0,ComponentCall.callee_id,face,walk 05,,
+V2a,0,Move.id,face,all five walks,,
+V2a,0,Move.step_id,face,all five walks,,no store
+V2a,0,Move.from_state,face,walk 02; walk 03,,
+V2a,0,Hop.hop_id,face,walk 05,,no store
+V2a,0,Hop.kind,face,walk 05,,
+V2a,0,Hop.target,face,walk 05,,
+V2a,0,Hop.caller_id,face,walk 05,,
+V2a,0,Hop.callee_id,face,walk 05,,
+V2a,0,MoveHop.sequence,face,walk 05,,
+V2a,0,MoveHop.hop_id,face,walk 05,,no store
+V2a,0,MoveComponent.component_id,face,walk 05,,
+V2a,0,MoveComponent.role,face,walk 05,,
+V2a,0,State.flow_id,face,walk 02,,
+V2a,0,State.name,face,walk 02; walk 03,,
+V2a,0,State.stage_id,face,walk 02; walk 03,,no store
+V2a,0,BusinessCheck.arrival_id,face,walk 04,,no store
+V2a,0,BusinessCheck.what_compared,face,walk 04,,no store
+V2a,0,OutcomeTerm.step_id,face,walk 04,,no store
+V2a,0,OutcomeTerm.compares,face,walk 04,,no store
+V2a,0,NoticeComponent.notice_id,face,walk 05,,no store
+V2a,0,NoticeComponent.component_id,face,walk 05,,no store
+V2a,0,Subscription.id,face,walk 05,,
+V2a,0,Subscription.component_id,face,walk 05,,
+V2a,0,Subscription.event_type,face,walk 05,,
+V2a,0,Subscription.is_third_party,face,walk 05,,no store
+V2a,0,Party.name,one click,,,no store
+V2a,0,CI.id,link,,,
+V2a,0,Operation.component_id,link,,,
+V2a,0,OperationStep.component_id,link,,,
+V2a,0,OperationStep.operation_name,link,,,
+V2a,0,Move.to_state,link,,,
+V2a,0,Measure.id,link,,,
+V2a,0,State.id,link,,,no store
+V2a,1,Step.right_outcome,face,walk 04; walk 05,,proposed only
+V2a,1,Stage.time_limit,face,walk 02; walk 03; walk 04; walk 05,,not stated (some walks); proposed only (some walks)
+V2a,1,Expectation.stage_id,face,all five walks,,
+V2a,1,Expectation.step_id,face,walk 04; walk 05,,no store
+V2a,1,Expectation.party,face,all five walks,,proposed only
+V2a,1,Expectation.satisfied_when,face,all five walks,,proposed only
+V2a,1,Expectation.objective,face,all five walks,,not stated
+V2a,1,Stage.id,link,,,
+V2a,1,Expectation.id,link,,,
+V2b,2.2,Component.is_third_party,face,walk 01; walk 03; walk 04,,no store
+V2b,2.2,Flow.starts_at,face,all five walks,,
+V2b,2.2,Flow.ends_at,face,walk 01; walk 03; walk 04; walk 05,,
+V2b,2.2,ComponentFlow.flow_id,face,all five walks,,no store
+V2b,2.2,ComponentFlow.position,face,all five walks,,no store
+V2b,2.2,ComponentFlow.run_by,face,all five walks,,no store
+V2b,2.2,Move.from_state,face,walk 02; walk 03,,
+V2b,2.2,Hop.kind,face,walk 05,,
+V2b,2.2,Hop.caller_id,face,walk 05,,
+V2b,2.2,Hop.callee_id,face,walk 05,,
+V2b,2.2,Measure.subject_id,face,walk 01; walk 05,,
+V2b,2.2,MeasureObservation.state_id,face,walk 02,,
+V2b,2.2,MeasureObservation.value,face,walk 01; walk 02; walk 03; walk 05,,
+V2b,2.2,ImpactStatement.fault_locus,face,walk 05,,no store
+V2b,2.2,BusinessCheck.what_compared,face,walk 04,,no store
+V2b,2.2,Subscription.is_third_party,face,walk 05,,no store
+V2b,2.2,Subject.kind,one click,,,
+V2b,2.2,MeasureObservation.window_start,one click,,,
+V2b,2.2,Party.kind,one click,,,no store
+V2b,2.2,Subject.id,link,,,
+V2b,2.2,Component.id,link,,,
+V2b,2.2,Flow.id,link,,,
+V2b,2.2,ComponentFlow.component_id,link,,,no store
+V2b,2.2,Move.to_state,link,,,
+V2b,2.2,Measure.id,link,,,
+V2b,2.2,MeasureObservation.measure_id,link,,,
+V2b,2.2,State.id,link,,,no store
+V2b,2.4,Operation.operation_name,face,walk 01; walk 02; walk 03; walk 04,,
+V2b,2.4,Operation.operation_kind,face,walk 02,,no store
+V2b,2.4,Operation.code_function,face,walk 01,,no store
+V2b,2.4,OperationStep.step_id,face,walk 01; walk 02; walk 04,,
+V2b,2.4,Step.stage_id,face,all five walks,,
+V2b,2.4,Stage.flow_id,face,walk 02; walk 03; walk 04; walk 05,,
+V2b,2.4,ComponentCall.caller_id,face,walk 01; walk 02; walk 03; walk 04,,
+V2b,2.4,Case.last_state,face,walk 01; walk 03,,
+V2b,2.4,Move.step_id,face,all five walks,,no store
+V2b,2.4,Hop.kind,face,walk 01; walk 02; walk 03,,
+V2b,2.4,Hop.target,face,walk 01; walk 02; walk 03; walk 05,,
+V2b,2.4,Hop.caller_id,face,walk 05,,
+V2b,2.4,MoveHop.hop_id,face,walk 01; walk 02; walk 03; walk 05,,no store
+V2b,2.4,MoveComponent.component_id,face,walk 02; walk 03; walk 04; walk 05,,
+V2b,2.4,MoveComponent.role,face,walk 02; walk 03; walk 04; walk 05,,
+V2b,2.4,Measure.subject_id,face,all five walks,,
+V2b,2.4,Measure.layer,face,walk 01,,
+V2b,2.4,Measure.stage_id,face,walk 02; walk 03,,
+V2b,2.4,MeasureObservation.value,face,all five walks,,
+V2b,2.4,Subject.kind,one click,,,
+V2b,2.4,MoveHop.sequence,one click,,,
+V2b,2.4,MeasureObservation.window_start,one click,,,
+V2b,2.4,Subject.id,link,,,
+V2b,2.4,Component.id,link,,,
+V2b,2.4,Operation.component_id,link,,,
+V2b,2.4,OperationStep.component_id,link,,,
+V2b,2.4,OperationStep.operation_name,link,,,
+V2b,2.4,Step.id,link,,,
+V2b,2.4,Stage.id,link,,,
+V2b,2.4,ComponentCall.callee_id,link,,,
+V2b,2.4,Case.case_key,link,,,no store
+V2b,2.4,Move.id,link,,,
+V2b,2.4,Hop.hop_id,link,,,no store
+V2b,2.4,Hop.callee_id,link,,,
+V2b,2.4,MoveHop.move_id,link,,,
+V2b,2.4,MoveComponent.move_id,link,,,
+V2b,2.4,Measure.id,link,,,
+V2b,2.4,MeasureObservation.measure_id,link,,,
+V3,0,Incident.way_in,face,walk 03; walk 04,,no store
+V3,0,Step.id,face,walk 03; walk 04,,
+V3,0,Step.stage_id,face,walk 03; walk 04,,
+V3,0,Step.right_outcome,face,walk 04,,proposed only
+V3,0,Stage.id,face,walk 03; walk 04,,
+V3,0,Stage.flow_id,face,walk 03; walk 04,,
+V3,0,Flow.id,face,walk 03; walk 04,,
+V3,0,Case.case_key,face,walk 03,,no store
+V3,0,Case.id,face,walk 03,,
+V3,0,Case.flow_id,face,walk 03,,
+V3,0,Case.last_state,face,walk 03,,
+V3,0,CaseEvent.state_after,face,walk 03,,
+V3,0,Move.id,face,walk 03; walk 04,,
+V3,0,Move.step_id,face,walk 03; walk 04,,no store
+V3,0,Move.from_state,face,walk 03,,
+V3,0,State.name,face,walk 03,,
+V3,0,State.stage_id,face,walk 03,,no store
+V3,0,Item.id,face,walk 04,,
+V3,0,BusinessCheck.arrival_id,face,walk 04,,no store
+V3,0,BusinessCheck.what_compared,face,walk 04,,no store
+V3,0,CheckFinding.names,face,walk 04,,no store
+V3,0,CheckFinding.item_id,face,walk 04,,no store
+V3,0,CheckFinding.case_key,face,walk 04,,no store
+V3,0,OutcomeTerm.step_id,face,walk 04,,no store
+V3,0,OutcomeTerm.compares,face,walk 04,,no store
+V3,0,Alert.service_name,one click,,,
+V3,0,Alert.code_function,one click,,,no store
+V3,0,Component.service_name,one click,,,no store
+V3,0,Component.environment,one click,,,no store
+V3,0,Component.serves_flows,one click,,,no store (some walks)
+V3,0,Flow.starts_at,one click,,,
+V3,0,Flow.ends_at,one click,,,
+V3,0,Hop.kind,one click,,,
+V3,0,Hop.target,one click,,,
+V3,0,MoveHop.sequence,one click,,,
+V3,0,MoveComponent.role,one click,,,
+V3,0,DependencyNotice.words,one click,,,no store
+V3,0,DependencyNotice.sender_reference,one click,,,no store
+V3,0,Subscription.event_type,one click,,,
+V3,0,Subscription.is_third_party,one click,,,no store
+V3,0,Incident.id,link,,,
+V3,0,Incident.opened_by,link,,,no store
+V3,0,Alert.arrival_id,link,,,
+V3,0,Alert.measure_id,link,,,
+V3,0,Component.id,link,,,
+V3,0,Component.ci_id,link,,,not stated
+V3,0,ComponentCall.caller_id,link,,,
+V3,0,ComponentCall.callee_id,link,,,
+V3,0,Move.to_state,link,,,
+V3,0,Hop.hop_id,link,,,no store
+V3,0,Hop.caller_id,link,,,
+V3,0,Hop.callee_id,link,,,
+V3,0,MoveHop.hop_id,link,,,no store
+V3,0,MoveComponent.component_id,link,,,
+V3,0,Measure.id,link,,,
+V3,0,State.id,link,,,no store
+V3,0,State.flow_id,link,,,
+V3,0,DependencyNotice.arrival_id,link,,,no store
+V3,0,Subscription.id,link,,,
+V3,0,Subscription.component_id,link,,,
+V3,2,Component.ci_id,face,walk 01,,not stated
+V3,2,Case.correlation_id,face,walk 01,,
+V3,2,Case.last_state,face,walk 03,,
+V3,2,CaseEvent.outcome,face,walk 01,,
+V3,2,Move.if_not,face,walk 01; walk 03; walk 04; walk 05,,
+V3,2,Move.recovery,face,walk 03; walk 04; walk 05,,not stated (some walks)
+V3,2,Expectation.objective,face,walk 01; walk 03; walk 04; walk 05,,not stated
+V3,2,MeasureObservation.value,face,walk 05,,
+V3,2,Remedy.action,face,walk 04,,
+V3,2,IncidentCase.case_key,face,walk 03; walk 04,,no store
+V3,2,CheckFinding.found,face,walk 04,,no store
+V3,2,DependencyNotice.words,face,walk 05,,no store
+V3,2,DependencyNotice.says_from,face,walk 05,,no store
+V3,2,CaseEvent.time,one click,,,
+V3,2,Component.id,link,,,
+V3,2,Case.case_key,link,,,no store
+V3,2,CaseEvent.case_key,link,,,
+V3,2,CaseEvent.move_id,link,,,no store
+V3,2,Move.id,link,,,
+V3,2,Expectation.id,link,,,
+V3,2,IncidentCase.incident_id,link,,,no store
+V3,3,Alert.measure_id,face,walk 01; walk 02; walk 03,,
+V3,3,Step.right_outcome,face,walk 01; walk 05,,proposed only
+V3,3,Stage.expected_arrivals,face,walk 01; walk 02,,not stated
+V3,3,Stage.period,face,walk 01; walk 02,,not stated
+V3,3,Stage.time_limit,face,walk 02; walk 03,,not stated (some walks); proposed only (some walks)
+V3,3,Case.case_key,face,walk 01,,no store
+V3,3,Case.id,face,walk 04; walk 05,,
+V3,3,Case.last_state,face,walk 02; walk 03; walk 04; walk 05,,
+V3,3,Case.waiting_since,face,walk 03,,
+V3,3,CaseEvent.move_id,face,walk 01,,no store
+V3,3,CaseEvent.time,face,walk 05,,
+V3,3,CaseEvent.outcome,face,walk 01,,
+V3,3,Expectation.stage_id,face,walk 02; walk 03,,
+V3,3,Expectation.step_id,face,walk 01,,no store
+V3,3,Expectation.satisfied_when,face,all five walks,,proposed only
+V3,3,Expectation.objective,face,all five walks,,not stated
+V3,3,Baseline.measure_id,face,walk 01; walk 02; walk 03,,no store
+V3,3,Baseline.method,face,walk 01,,no store
+V3,3,Baseline.normal_failure_rate,face,walk 01,,no store
+V3,3,Measure.id,face,all five walks,,
+V3,3,Measure.subject_id,face,walk 05,,
+V3,3,Measure.step_id,face,walk 01; walk 04; walk 05,,not stated (some walks)
+V3,3,Measure.layer,face,walk 04; walk 05,,
+V3,3,Measure.stage_id,face,walk 02; walk 03,,
+V3,3,Measure.form,face,walk 02; walk 03,,
+V3,3,Measure.watched,face,walk 02; walk 03; walk 04; walk 05,,
+V3,3,Measure.counted_how,face,walk 02; walk 03; walk 04; walk 05,,
+V3,3,Measure.kept_for,face,walk 04; walk 05,,
+V3,3,MeasureObservation.state_id,face,walk 02; walk 03,,
+V3,3,MeasureObservation.value,face,all five walks,,
+V3,3,State.stage_id,face,walk 02,,no store
+V3,3,IncidentCase.case_key,face,walk 05,,no store
+V3,3,IncidentCase.harm,face,walk 03; walk 04; walk 05,yes,no store
+V3,3,IncidentCase.harm_as_of,face,walk 03; walk 04; walk 05,yes,no store
+V3,3,CheckFinding.recorded,face,walk 04,,no store
+V3,3,CheckFinding.found,face,walk 04,,no store
+V3,3,OutcomeTerm.step_id,face,walk 05,,no store
+V3,3,OutcomeTerm.expected_from,face,walk 04,,no store
+V3,3,OutcomeTerm.actual_from,face,walk 04; walk 05,,no store
+V3,3,CaseLine.units,face,walk 04,,
+V3,3,OutcomeComparison.expected,face,walk 04,,no store
+V3,3,OutcomeComparison.actual,face,walk 04,,no store
+V3,3,OutcomeComparison.actual_as_of,face,walk 04,,no store
+V3,3,OutcomeComparison.right,face,walk 04,,no store
+V3,3,Subscription.event_type,face,walk 05,,
+V3,3,SubscriptionPost.case_key,face,walk 05,,no store
+V3,3,SubscriptionPost.subscription_id,face,walk 05,,no store
+V3,3,SubscriptionPost.outcome,face,walk 05,,no store
+V3,3,MeasureObservation.window_start,one click,,,
+V3,3,Alert.arrival_id,link,,,
+V3,3,Step.id,link,,,
+V3,3,Stage.id,link,,,
+V3,3,CaseEvent.case_key,link,,,
+V3,3,Move.id,link,,,
+V3,3,Expectation.id,link,,,
+V3,3,MeasureObservation.measure_id,link,,,
+V3,3,State.id,link,,,no store
+V3,3,IncidentCase.incident_id,link,,,no store
+V3,3,Item.id,link,,,
+V3,3,CaseLine.case_key,link,,,
+V3,3,CaseLine.item_id,link,,,
+V3,3,Subscription.id,link,,,
+V3,4,Alert.start_time,face,walk 01,,
+V3,4,Stage.time_limit,face,walk 02; walk 03,,not stated (some walks); proposed only (some walks)
+V3,4,Case.case_key,face,walk 01,,no store
+V3,4,Case.id,face,walk 02; walk 03,,
+V3,4,Case.correlation_id,face,walk 01,,
+V3,4,Case.waiting_since,face,walk 03,,
+V3,4,CaseEvent.time,face,all five walks,,
+V3,4,CaseEvent.state_after,face,walk 02; walk 03,,
+V3,4,Move.if_not,face,walk 04; walk 05,,
+V3,4,MeasureObservation.window_start,face,all five walks,,
+V3,4,MeasureObservation.window_end,face,walk 01,,
+V3,4,MeasureObservation.value,face,all five walks,,
+V3,4,ImpactStatement.window_start,face,all five walks,yes,no store
+V3,4,ImpactStatement.window_end,face,all five walks,yes,no store
+V3,4,BusinessCheck.covers_from,face,walk 04,,no store
+V3,4,BusinessCheck.covers_to,face,walk 04,,no store
+V3,4,OutcomeComparison.actual_as_of,face,walk 04,,no store
+V3,4,DependencyNotice.says_from,face,walk 05,,no store
+V3,4,SubscriptionPost.answered_at,face,walk 05,,no store
+V3,4,Alert.arrival_id,link,,,
+V3,4,CaseEvent.case_key,link,,,
+V3,4,CaseEvent.move_id,link,,,no store
+V3,4,MeasureObservation.measure_id,link,,,
+V3,4,ImpactStatement.id,link,,,no store
+V3,4,State.id,link,,,no store
+V3,4,SubscriptionPost.case_key,link,,,no store
+V3,4,SubscriptionPost.subscription_id,link,,,no store
+V3,5,Component.serves_flows,face,walk 01; walk 05,,no store (some walks)
+V3,5,Step.impact_unit,face,all five walks,,no store (some walks)
+V3,5,Step.impact_category,face,all five walks,,no store (some walks)
+V3,5,Stage.expected_arrivals,face,walk 01,,not stated
+V3,5,Flow.case_type,face,walk 01,,
+V3,5,Flow.case_key_field,face,walk 01,,
+V3,5,Case.case_key,face,walk 01,,no store
+V3,5,Case.id,face,walk 01; walk 02; walk 03; walk 04,,
+V3,5,Case.flow_id,face,walk 01,,
+V3,5,Case.correlation_id,face,walk 01,,
+V3,5,Case.id_in_telemetry,face,walk 01,,no store
+V3,5,Case.value,face,all five walks,,
+V3,5,Case.who,face,all five walks,,
+V3,5,Case.channel,face,walk 01; walk 02; walk 03,,no store
+V3,5,Move.id,face,walk 02,,
+V3,5,Move.from_state,face,walk 02,,
+V3,5,Hop.kind,face,walk 01,,
+V3,5,Hop.target,face,walk 01,,
+V3,5,MoveHop.hop_id,face,walk 01,,no store
+V3,5,MoveComponent.component_id,face,walk 03; walk 04; walk 05,,
+V3,5,MeasureObservation.value,face,walk 01,,
+V3,5,ImpactStatement.id,face,all five walks,,no store
+V3,5,ImpactStatement.step_id,face,all five walks,,no store
+V3,5,ImpactStatement.impacted,face,all five walks,yes,no store
+V3,5,ImpactStatement.affected,face,all five walks,yes,no store
+V3,5,ImpactStatement.missing_volume,face,walk 01,,no store
+V3,5,ImpactStatement.figure_basis,face,all five walks,yes,no store
+V3,5,ImpactStatement.not_affected,face,all five walks,yes,no store
+V3,5,ImpactStatement.breadth_and_trend,face,all five walks,,no store
+V3,5,IncidentCase.case_key,face,walk 03; walk 04; walk 05,,no store
+V3,5,IncidentCase.harm,face,walk 03; walk 04; walk 05,,no store
+V3,5,IncidentCase.harm_as_of,face,walk 03; walk 04,,no store
+V3,5,IncidentCaseFinding.found_how,face,walk 03; walk 04,yes,no store
+V3,5,CheckFinding.recorded,face,walk 04,,no store
+V3,5,CheckFinding.found,face,walk 04,,no store
+V3,5,Subscription.id,face,walk 05,,
+V3,5,SubscriptionPost.case_key,face,walk 05,,no store
+V3,5,SubscriptionPost.outcome,face,walk 05,,no store
+V3,5,MoveHop.sequence,one click,,,
+V3,5,MeasureObservation.window_start,one click,,,
+V3,5,Incident.id,link,,,
+V3,5,Component.id,link,,,
+V3,5,Step.id,link,,,
+V3,5,Stage.id,link,,,
+V3,5,Flow.id,link,,,
+V3,5,Move.to_state,link,,,
+V3,5,Hop.hop_id,link,,,no store
+V3,5,MoveHop.move_id,link,,,
+V3,5,MoveComponent.move_id,link,,,
+V3,5,MeasureObservation.measure_id,link,,,
+V3,5,ImpactStatement.incident_id,link,,,no store
+V3,5,State.id,link,,,no store
+V3,5,IncidentCase.incident_id,link,,,no store
+V3,5,IncidentCaseFinding.incident_id,link,,,no store
+V3,5,IncidentCaseFinding.case_key,link,,,no store
+V3,5,IncidentCaseFinding.check_id,link,,,no store
+V3,5,IncidentCaseFinding.check_sequence,link,,,no store
+V3,5,SubscriptionPost.subscription_id,link,,,no store
+V3,6,Stage.time_limit,face,walk 02; walk 03; walk 04; walk 05,,not stated (some walks); proposed only (some walks)
+V3,6,Move.if_not,face,all five walks,,
+V3,6,Move.recovery,face,all five walks,,not stated (some walks)
+V3,6,Expectation.objective,face,all five walks,,not stated
+V3,6,Remedy.action,face,walk 04; walk 05,,
+V3,6,Move.id,link,,,
+V3,6,Expectation.id,link,,,
+V3,2.0,Alert.arrival_id,face,walk 01; walk 02,,
+V3,2.0,Alert.exception_type,face,walk 01,,no store
+V3,2.0,Step.right_outcome,face,walk 05,,proposed only
+V3,2.0,ComponentCall.caller_id,face,walk 01,,
+V3,2.0,Case.id,face,walk 02; walk 03,,
+V3,2.0,Case.channel,face,walk 01; walk 02; walk 03,,no store
+V3,2.0,Case.last_state,face,all five walks,,
+V3,2.0,Case.waiting_since,face,walk 03,,
+V3,2.0,CaseEvent.move_id,face,walk 02; walk 03; walk 04,,no store
+V3,2.0,CaseEvent.state_after,face,all five walks,,
+V3,2.0,Move.id,face,all five walks,,
+V3,2.0,Move.from_state,face,walk 02; walk 03; walk 04; walk 05,,
+V3,2.0,Hop.hop_id,face,walk 02; walk 03,,no store
+V3,2.0,Hop.kind,face,walk 02; walk 03,,
+V3,2.0,Hop.target,face,walk 02; walk 03,,
+V3,2.0,MoveHop.hop_id,face,walk 02; walk 03,,no store
+V3,2.0,Measure.layer,face,walk 01; walk 02,,
+V3,2.0,MeasureObservation.value,face,walk 04; walk 05,,
+V3,2.0,State.name,face,walk 04; walk 05,,
+V3,2.0,IncidentCase.case_key,face,walk 03,,no store
+V3,2.0,CheckFinding.names,face,walk 04,,no store
+V3,2.0,CheckFinding.recorded,face,walk 04,,no store
+V3,2.0,CheckFinding.found,face,walk 04,,no store
+V3,2.0,OutcomeComparison.expected,face,walk 04,,no store
+V3,2.0,OutcomeComparison.actual,face,walk 04,,no store
+V3,2.0,OutcomeComparison.right,face,walk 04,,no store
+V3,2.0,DependencyNotice.words,face,walk 05,,no store
+V3,2.0,CaseEvent.time,one click,,,
+V3,2.0,MoveHop.sequence,one click,,,
+V3,2.0,Component.id,link,,,
+V3,2.0,ComponentCall.callee_id,link,,,
+V3,2.0,Case.case_key,link,,,no store
+V3,2.0,CaseEvent.case_key,link,,,
+V3,2.0,Move.to_state,link,,,
+V3,2.0,MoveHop.move_id,link,,,
+V3,2.0,Measure.id,link,,,
+V3,2.0,State.id,link,,,no store
+V3,2.0,IncidentCase.incident_id,link,,,no store
+V4,0,Incident.way_in,one click,,,no store
+V4,0,Component.service_name,one click,,,no store
+V4,0,Component.environment,one click,,,no store
+V4,0,Component.serves_flows,one click,,,no store (some walks)
+V4,0,MoveComponent.role,one click,,,
+V4,0,CheckFinding.names,one click,,,no store
+V4,0,DependencyNotice.words,one click,,,no store
+V4,0,DependencyNotice.sender_reference,one click,,,no store
+V4,0,Incident.id,link,,,
+V4,0,Incident.opened_by,link,,,no store
+V4,0,Component.id,link,,,
+V4,0,Component.ci_id,link,,,not stated
+V4,0,CI.id,link,,,
+V4,0,ComponentCall.caller_id,link,,,
+V4,0,ComponentCall.callee_id,link,,,
+V4,0,Move.id,link,,,
+V4,0,Move.step_id,link,,,no store
+V4,0,Move.from_state,link,,,
+V4,0,Move.to_state,link,,,
+V4,0,MoveComponent.component_id,link,,,
+V4,0,CheckFinding.item_id,link,,,no store
+V4,0,CheckFinding.case_key,link,,,no store
+V4,0,DependencyNotice.arrival_id,link,,,no store
+V4,2,Component.ci_id,face,walk 01,,not stated
+V4,2,Move.if_not,face,walk 01; walk 03; walk 04; walk 05,,
+V4,2,Move.recovery,face,walk 03; walk 04; walk 05,,not stated (some walks)
+V4,2,Expectation.objective,face,walk 01; walk 03; walk 04; walk 05,,not stated
+V4,2,Remedy.action,face,walk 04,,
+V4,2,Change.component_id,face,walk 01; walk 03; walk 04; walk 05,,
+V4,2,Change.time,face,walk 01; walk 03; walk 04; walk 05,,
+V4,2,KnownError.component_id,face,walk 01; walk 03; walk 04; walk 05,,
+V4,2,KnownError.diagnosis,face,walk 01; walk 03; walk 04; walk 05,,
+V4,2,CheckFinding.found,face,walk 04,,no store
+V4,2,DependencyNotice.words,face,walk 05,,no store
+V4,2,DependencyNotice.says_from,face,walk 05,,no store
+V4,2,MeasureObservation.value,face,walk 05,,
+V4,2,Component.id,link,,,
+V4,2,CI.id,link,,,
+V4,2,Move.id,link,,,
+V4,2,Expectation.id,link,,,
+V4,2,Change.id,link,,,
+V4,2,KnownError.id,link,,,
+V4,2.1,Component.ci_id,face,walk 01,,not stated
+V4,2.1,Component.version,face,all five walks,,no store
+V4,2.1,ComponentCall.caller_id,face,walk 01,,
+V4,2.1,MoveComponent.component_id,face,walk 02; walk 03; walk 04; walk 05,,
+V4,2.1,MoveComponent.role,face,walk 02; walk 03; walk 04; walk 05,,
+V4,2.1,Change.component_id,face,all five walks,,
+V4,2.1,Change.time,face,all five walks,,
+V4,2.1,Change.kind,face,all five walks,,
+V4,2.1,DependencyNotice.words,face,walk 05,,no store
+V4,2.1,MeasureObservation.value,face,all five walks,,
+V4,2.1,Stage.expected_arrivals,face,all five walks,,not stated
+V4,2.1,Baseline.method,face,all five walks,,no store
+V4,2.1,Component.id,link,,,
+V4,2.1,CI.id,link,,,
+V4,2.1,ComponentCall.callee_id,link,,,
+V4,2.1,MoveComponent.move_id,link,,,
+V4,2.1,Change.id,link,,,
+V5,2.3,Component.id,face,all five walks,,
+V5,2.3,Move.id,face,all five walks,,
+V5,2.3,Hop.hop_id,face,walk 02; walk 03; walk 05,,no store
+V5,2.3,Hop.caller_id,face,walk 05,,
+V5,2.3,Hop.callee_id,face,walk 05,,
+V5,2.3,Measure.id,face,walk 04,,
+V5,2.3,FailureMode.id,face,all five walks,,
+V5,2.3,FailureMode.test,face,all five walks,,not stated (some walks)
+V5,2.3,FailureMode.expected,face,walk 04; walk 05,,not stated (some walks)
+V5,2.3,FailureMode.seen,face,walk 04; walk 05,,not stated (some walks)
+V5,2.3,FailureMode.hop,face,walk 02; walk 03,,
+V5,2.3,KnownError.component_id,face,all five walks,,
+V5,2.3,KnownError.diagnosis,face,all five walks,,
+V5,2.3,Hop.target,one click,,,
+V5,2.3,KnownError.id,link,,,
+V5,2.5,Incident.notes,face,all five walks,yes,
+V5,2.5,Component.owner,face,walk 03,,not stated (some walks); proposed only (some walks)
+V5,2.5,Measure.counted_how,face,walk 04; walk 05,,
+V5,2.5,MeasureObservation.value,face,walk 04; walk 05,,
+V5,2.5,FailureMode.id,face,walk 04; walk 05,,
+V5,2.5,FailureMode.test,face,walk 01; walk 02; walk 03,,not stated (some walks)
+V5,2.5,FailureMode.expected,face,all five walks,,not stated (some walks)
+V5,2.5,FailureMode.seen,face,all five walks,,not stated (some walks)
+V5,2.5,IncidentCase.case_key,face,walk 03; walk 04,,no store
+V5,2.5,IncidentCase.harm,face,walk 03; walk 04; walk 05,,no store
+V5,2.5,IncidentCase.harm_as_of,face,walk 03; walk 04,,no store
+V5,2.5,IncidentCase.failure_mode_id,face,walk 03; walk 04; walk 05,yes,no store
+V5,2.5,OutcomeComparison.actual,face,walk 04,,no store
+V5,2.5,SubscriptionPost.outcome,face,walk 05,,no store
+V5,2.5,Incident.id,link,,,
+V5,2.5,IncidentCase.incident_id,link,,,no store
+V5,2.5,SubscriptionPost.case_key,link,,,no store
+V5,2.5,SubscriptionPost.subscription_id,link,,,no store
+V5,2.6,FailureMode.remedy_id,face,all five walks,,not stated (some walks)
+V5,2.6,Remedy.kind,face,walk 05,,
+V5,2.6,ImpactStatement.fault_locus,face,all five walks,,no store
+V5,2.6,Location.incident_id,face,all five walks,,no store
+V5,2.6,Location.component_id,face,all five walks,yes,no store
+V5,2.6,Location.operation_name,face,every way in (recorded here),yes,no store
+V5,2.6,Location.code_ref,face,all five walks,yes,no store
+V5,2.6,Location.mitigation_kind,face,all five walks,yes,no store
+V5,2.6,Operation.operation_name,one click,,,
+V5,2.6,Incident.id,link,,,
+V5,2.6,Component.id,link,,,
+V5,2.6,Operation.component_id,link,,,
+V5,2.6,FailureMode.id,link,,,
+V5,2.6,Remedy.id,link,,,
+V5,2.6,ImpactStatement.id,link,,,no store
+V5,2.7,Incident.notes,face,all five walks,,
+V5,2.7,Component.ci_id,face,all five walks,,not stated
+V5,2.7,Problem.id,face,every way in (recorded here),yes,
+V5,2.7,Problem.ci_id,face,all five walks,yes,
+V5,2.7,IncidentProblem.problem_id,face,all five walks,yes,
+V5,2.7,OutcomeTerm.actual_from,face,walk 04,,no store
+V5,2.7,Incident.id,link,,,
+V5,2.7,Component.id,link,,,
+V5,2.7,CI.id,link,,,
+V5,2.7,IncidentProblem.incident_id,link,,,
+V5,2.A,Component.owner,face,walk 03; walk 04; walk 05,,not stated (some walks); proposed only (some walks)
+V5,2.A,Component.version,face,walk 01,,no store
+V5,2.A,FailureMode.remedy_id,face,all five walks,,not stated (some walks)
+V5,2.A,Remedy.action,face,all five walks,,
+V5,2.A,Remedy.kind,face,all five walks,,
+V5,2.A,Remedy.needs_approval,face,all five walks,,not stated (some walks)
+V5,2.A,Change.component_id,face,walk 01; walk 02,,
+V5,2.A,Change.time,face,walk 01,,
+V5,2.A,Item.id,face,walk 04,,
+V5,2.A,CheckFinding.found,face,walk 04,,no store
+V5,2.A,Component.id,link,,,
+V5,2.A,FailureMode.id,link,,,
+V5,2.A,Remedy.id,link,,,
+V5,2.A,Change.id,link,,,
+V5,2.A,Party.party_id,link,,,no store
+V6,7,Component.criticality,face,all five walks,,no store
+V6,7,Priority.incident_id,face,all five walks,,
+V6,7,Priority.value,face,all five walks,yes,
+V6,7,Priority.scheme_id,face,all five walks,yes,no store
+V6,7,SeverityScheme.id,face,all five walks,,no store
+V6,7,ImpactStatement.level,face,all five walks,,no store
+V6,7,Role.name,one click,,,no store
+V6,7,Role.duty,one click,,,no store
+V6,7,Incident.id,link,,,
+V6,7,Component.id,link,,,
+V6,7,ImpactStatement.id,link,,,no store
+V6,S,Component.owner,face,walk 05,,not stated (some walks); proposed only (some walks)
+V6,S,Component.on_call,face,all five walks,,not stated (some walks); proposed only (some walks)
+V6,S,FailureMode.customer_told,face,walk 01; walk 02; walk 03; walk 04,,no store
+V6,S,SeverityScheme.id,face,all five walks,,no store
+V6,S,SeverityScheme.major_threshold,face,all five walks,,
+V6,S,IncidentRole.role,face,all five walks,yes,
+V6,S,IncidentRole.who,face,all five walks,yes,
+V6,S,State.visible_to_customer,face,walk 03; walk 04; walk 05,,no store
+V6,S,Subscription.is_third_party,face,walk 05,,no store
+V6,S,Role.name,one click,,,no store
+V6,S,Role.duty,one click,,,no store
+V6,S,Incident.id,link,,,
+V6,S,Component.id,link,,,
+V6,S,FailureMode.id,link,,,
+V6,S,IncidentRole.incident_id,link,,,
+V6,2.S,Component.owner,face,all five walks,,not stated (some walks); proposed only (some walks)
+V6,2.S,Component.on_call,face,all five walks,,not stated (some walks); proposed only (some walks)
+V6,2.S,Component.is_third_party,face,walk 01; walk 02; walk 03; walk 04,,no store
+V6,2.S,SeverityScheme.major_threshold,face,walk 01,,
+V6,2.S,IncidentRole.role,face,all five walks,yes,
+V6,2.S,IncidentRole.who,face,walk 01,yes,
+V6,2.S,Subscription.is_third_party,face,walk 05,,no store
+V6,2.S,Party.name,one click,,,no store
+V6,2.S,Party.kind,one click,,,no store
+V6,2.S,Party.contact_ref,one click,,,no store
+V6,2.S,Party.maintained_where,one click,,,no store
+V6,2.S,Role.name,one click,,,no store
+V6,2.S,Role.duty,one click,,,no store
+V6,2.S,Incident.id,link,,,
+V6,2.S,Component.id,link,,,
+V6,2.S,SeverityScheme.id,link,,,no store
+V6,2.S,IncidentRole.incident_id,link,,,
+V6,2.S,Party.party_id,link,,,no store
+V7,8,Arrival.incident_id,face,walk 02; walk 03,,no store (some walks)
+V7,8,Arrival.party_id,face,walk 02; walk 03; walk 04; walk 05,,no store
+V7,8,Component.owner,face,every way in (owner of the part located),,not stated (some walks); proposed only (some walks)
+V7,8,Case.who,face,walk 04; walk 05,,
+V7,8,Case.last_state,face,walk 03,,
+V7,8,Case.waiting_since,face,walk 03,,
+V7,8,Expectation.step_id,face,walk 04,,no store
+V7,8,Expectation.party,face,all five walks,,proposed only
+V7,8,FailureMode.customer_told,face,walk 03; walk 04,,no store
+V7,8,ImpactStatement.impacted,face,every way in (the statement),,no store
+V7,8,ImpactStatement.window_start,face,every way in (the statement),,no store
+V7,8,ImpactStatement.fault_locus,face,every way in (the statement),,no store
+V7,8,Communication.audience,face,all five walks,yes,
+V7,8,Communication.sent_at,face,walk 01,yes,
+V7,8,Communication.statement_id,face,every way in (the statement),yes,no store
+V7,8,HealthQuestion.answer,face,walk 02,yes,no store
+V7,8,HealthQuestion.reason,face,walk 02,yes,no store
+V7,8,State.visible_to_customer,face,walk 03; walk 04,,no store
+V7,8,Report.answer,face,walk 03,yes,no store
+V7,8,Report.answered_at,face,walk 03,yes,no store
+V7,8,DependencyNotice.sender_reference,face,walk 05,,no store
+V7,8,Party.name,one click,,,no store
+V7,8,Party.contact_ref,one click,,,no store
+V7,8,Incident.id,link,,,
+V7,8,Component.id,link,,,
+V7,8,Expectation.id,link,,,
+V7,8,ImpactStatement.id,link,,,no store
+V7,8,Communication.incident_id,link,,,
+V7,8,Party.party_id,link,,,no store

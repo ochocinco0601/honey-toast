@@ -1,0 +1,707 @@
+entity_attribute,scenario,where_it_lives,status,eshop_value,found_by
+Incident.id,walk 01,maintained elsewhere: incident record,maintained elsewhere,-,walk 01
+Incident.way_in,walk 01,not derivable: Incident.opened_by and Arrival.kind not held (the incident record holds a way in entered by hand),missing,a monitor reports it,walk 01; walk 03; walk 04; walk 05; stage 3 close
+Incident.way_in,walk 03,not derivable: Incident.opened_by and Arrival.kind not held (the incident record holds a way in entered by hand),missing,an affected party reports it,walk 01; walk 03; walk 04; walk 05; stage 3 close
+Incident.way_in,walk 04,not derivable: Incident.opened_by and Arrival.kind not held (the incident record holds a way in entered by hand),missing,a business check finds mismatches after the fact,walk 01; walk 03; walk 04; walk 05; stage 3 close
+Incident.way_in,walk 05,not derivable: Incident.opened_by and Arrival.kind not held (the incident record holds a way in entered by hand),missing,"a supplier, partner or dependency gives notice",walk 01; walk 03; walk 04; walk 05; stage 3 close
+Incident.notes,walk 01,maintained elsewhere: incident record,maintained elsewhere,FM79 tested and ruled in on the window (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+Incident.notes,walk 02,maintained elsewhere: incident record,maintained elsewhere,FM29 ruled in on the 211; the other runnable tests of L04 ruled out (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+Incident.notes,walk 03,maintained elsewhere: incident record,maintained elsewhere,"FM121 ruled out for 4931; FM114 left open for all 37, as its test needs whoever ships and the model names no one (inv). If someone in fulfilment answers (inv): FM114 ruled in for 15 of the 37",walk 01; walk 02; walk 03; walk 04; walk 05
+Incident.notes,walk 04,maintained elsewhere: incident record,maintained elsewhere,"FM140 ruled out (items 17 and 23 are in the catalogue); FM139 left open, as M32's lines for the period are not there (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+Incident.notes,walk 05,maintained elsewhere: incident record,maintained elsewhere,"FM141 ruled out (no error span in M119 or M120); FM142 ruled in at S18 for posts, no case named; FM143 ruled out on M79's durations (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+Alert.arrival_id,walk 01,maintained elsewhere: monitoring,maintained elsewhere,-,walk 01; stage 3 close
+Arrival.incident_id,walk 01,maintained elsewhere: monitoring and incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05; stage 3 close
+Alert.measure_id,walk 01,alerts.handle,exists,"M300 (guards e2, counts L01)",walk 01; walk 02; walk 03
+Alert.measure_id,walk 02,alerts.handle,exists,"M13 (guards e3; its alert is designed, but nothing collects M13, so it could not fire)",walk 01; walk 02; walk 03
+Alert.measure_id,walk 03,alerts.handle,exists,"M14 (guards e4; its alert is designed, but nothing collects M14, so it could not fire)",walk 01; walk 02; walk 03
+Alert.service_name,walk 01,maintained elsewhere: telemetry (the log record's resource attributes),maintained elsewhere,ordering-api,walk 01
+Alert.code_function,walk 01,none: nothing is logged for the exception (failure-modes FM79),not emitted (FM79),none: the handler's exception is swallowed into false,walk 01
+Alert.exception_type,walk 01,none: nothing is logged for the exception (failure-modes FM79),not emitted (FM79),none,walk 01
+Alert.start_time,walk 01,maintained elsewhere: monitoring,maintained elsewhere,10:02 (inv),walk 01
+Subject.id,walk 01,subjects.subject_id,exists,S01 Order (the case); S05 Ordering API (a part),walk 01
+Subject.kind,walk 01,subjects.part_kind,exists,case (S01); API service (S05),walk 01
+Component.id,walk 01,subjects.subject_id,exists,S05 Ordering API,walk 01; walk 05
+Component.id,walk 05,subjects.subject_id,exists,"S18 Webhook subscriber endpoint, level 'external dependency'",walk 01; walk 05
+Component.service_name,walk 01,"nothing holds it: example-eshop has no identifiers.csv and REGISTER.md does not define one (identity.py does, joined by deployable)",missing,ordering-api matched to S05 by eye,walk 01
+Component.ci_id,walk 01,subjects.application_id,blank in eShop,blank; no CMDB,walk 01; walk 02; walk 03; walk 04; walk 05
+Component.ci_id,walk 02,subjects.application_id,blank in eShop,blank; no CMDB,walk 01; walk 02; walk 03; walk 04; walk 05
+Component.ci_id,walk 03,subjects.application_id,blank in eShop,blank; no CMDB,walk 01; walk 02; walk 03; walk 04; walk 05
+Component.ci_id,walk 04,subjects.application_id,blank in eShop,blank; no CMDB,walk 01; walk 02; walk 03; walk 04; walk 05
+Component.ci_id,walk 05,subjects.application_id,blank in eShop,blank; no CMDB,walk 01; walk 02; walk 03; walk 04; walk 05
+Component.owner,walk 01,subjects.owner; subjects.owner_as_of,exists (proposed),proposed: the team that deploys the eShop AppHost; no source names a team (2026-08-28),walk 01; walk 02; walk 03; walk 04; walk 05
+Component.owner,walk 02,subjects.owner; subjects.owner_as_of,exists (proposed),"S15, S07: proposed: the team that deploys the eShop AppHost; no source names a team (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
+Component.owner,walk 03,subjects.owner; subjects.owner_as_of,blank in eShop,"S17: blank, not even proposed; S05: proposed: the team that deploys the eShop AppHost (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
+Component.owner,walk 04,subjects.owner; subjects.owner_as_of,exists (proposed),S07 and S13: proposed: the team that deploys the eShop AppHost; no source names a team (2026-08-28),walk 01; walk 02; walk 03; walk 04; walk 05
+Component.owner,walk 05,subjects.owner; subjects.owner_as_of,exists (proposed),S18: proposed: each subscriber; no source names one (2026-08-28). S11: proposed: the team that deploys the eShop AppHost,walk 01; walk 02; walk 03; walk 04; walk 05
+Component.on_call,walk 01,subjects.responder; subjects.responder_as_of,exists (proposed),proposed: that team's on-call; no source names one (2026-08-28),walk 01; walk 02; walk 03; walk 04; walk 05
+Component.on_call,walk 02,subjects.responder; subjects.responder_as_of,exists (proposed),"S15, S07: proposed: that team's on-call; no source names one (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
+Component.on_call,walk 03,subjects.responder; subjects.responder_as_of,blank in eShop,"S17: blank, not even proposed; S05: proposed: that team's on-call (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
+Component.on_call,walk 04,subjects.responder; subjects.responder_as_of,exists (proposed),S07 and S13: proposed: that team's on-call; no source names one (2026-08-28),walk 01; walk 02; walk 03; walk 04; walk 05
+Component.on_call,walk 05,subjects.responder; subjects.responder_as_of,exists (proposed),S18: proposed: each subscriber (2026-08-28),walk 01; walk 02; walk 03; walk 04; walk 05
+Component.version,walk 01,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Component.version,walk 02,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Component.version,walk 03,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Component.version,walk 04,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Component.version,walk 05,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Component.environment,walk 01,nothing holds it (listed in otel-attributes; no table holds it),missing,-,walk 01
+Component.criticality,walk 01,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Component.criticality,walk 02,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Component.criticality,walk 03,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Component.criticality,walk 04,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Component.criticality,walk 05,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Component.is_third_party,walk 01,"nothing holds it (subjects.level says whether code can be had, not who runs it)",missing,-,walk 01; walk 02; walk 03; walk 04
+Component.is_third_party,walk 02,"nothing holds it (subjects.level says whether code can be had, not who runs it)",missing,-,walk 01; walk 02; walk 03; walk 04
+Component.is_third_party,walk 03,"nothing holds it (subjects.level says whether code can be had, not who runs it)",missing,S17: not recorded whether the shop's own staff or another party ships,walk 01; walk 02; walk 03; walk 04
+Component.is_third_party,walk 04,"nothing holds it (subjects.level says whether code can be had, not who runs it)",missing,S07: not recorded; the shelf is no part,walk 01; walk 02; walk 03; walk 04
+Component.serves_flows,walk 01,"derived from participation.step, steps.stage and stages.flow",derived,"F1 (S05 performs 12 of its steps); F2-F4 have no stages, so cannot be derived",walk 01; walk 05
+Component.serves_flows,walk 05,"missing (derivable once Move.step_id is held): from lifecycle.needs, the move cited in steps.source, steps.stage and stages.flow",missing,"F1, read by hand through L12 and L14 (steps 10 and 12); participation.csv lists S18 as 'supports' with no operation, so the route through OperationStep finds nothing",walk 01; walk 05
+CI.id,walk 01,maintained elsewhere: CMDB,maintained elsewhere,none: eShop has no CMDB,walk 01
+Capability.id,walk 01,capabilities.capability_id,exists,C2; C3; C10,walk 01
+Operation.component_id,walk 01,participation.subject_id,exists,S05,walk 01; walk 02; walk 04
+Operation.component_id,walk 02,participation.subject_id,exists,S07; S05,walk 01; walk 02; walk 04
+Operation.component_id,walk 04,participation.subject_id,exists,S07; S05,walk 01; walk 02; walk 04
+Operation.operation_name,walk 01,"participation.operation; some cells hold several, ';' separated; blank where a part offers no named operation (S06's poll at step 3)",exists,POST /api/orders,walk 01; walk 02; walk 03; walk 04
+Operation.operation_name,walk 02,"participation.operation; some cells hold several, ';' separated; blank where a part offers no named operation (S06's poll at step 3)",exists,S07: OrderStatusChangedToAwaitingValidationIntegrationEvent; S05: GracePeriodConfirmedIntegrationEvent; OrderStockConfirmedIntegrationEvent (two in one cell),walk 01; walk 02; walk 03; walk 04
+Operation.operation_name,walk 03,"participation.operation; some cells hold several, ';' separated; blank where a part offers no named operation (S06's poll at step 3)",exists,S17: none (participation names no operation for it); S05: PUT /api/orders/ship,walk 01; walk 02; walk 03; walk 04
+Operation.operation_name,walk 04,"participation.operation; some cells hold several, ';' separated",exists,S07: OrderStatusChangedToPaidIntegrationEvent; S05: OrderPaymentSucceededIntegrationEvent,walk 01; walk 02; walk 03; walk 04
+Operation.operation_kind,walk 02,nothing holds it as a column: read from the form of participation.operation; gRPC methods (S09) and gateway routes (S04) take the kind call,missing,message,walk 02
+Operation.http_route,walk 01,"participation.operation, in its route form (method and path)",exists,POST /api/orders,walk 01
+Operation.code_function,walk 01,nothing holds it (only in participation citation text),missing,"CreateOrderCommandHandler, in citation text only",walk 01
+OperationStep.component_id,walk 01,participation.subject_id,exists,S05,walk 01; walk 02; walk 04
+OperationStep.component_id,walk 02,participation.subject_id,exists,S07; S05,walk 01; walk 02; walk 04
+OperationStep.component_id,walk 04,participation.subject_id,exists,S07; S05,walk 01; walk 02; walk 04
+OperationStep.operation_name,walk 01,participation.operation,exists,POST /api/orders,walk 01; walk 02; walk 04
+OperationStep.operation_name,walk 02,participation.operation,exists,S07: OrderStatusChangedToAwaitingValidationIntegrationEvent; S05: GracePeriodConfirmedIntegrationEvent; OrderStockConfirmedIntegrationEvent,walk 01; walk 02; walk 04
+OperationStep.operation_name,walk 04,participation.operation,exists,S07: OrderStatusChangedToPaidIntegrationEvent; S05: OrderPaymentSucceededIntegrationEvent,walk 01; walk 02; walk 04
+OperationStep.step_id,walk 01,participation.step,exists,1 (and 2),walk 01; walk 02; walk 04
+OperationStep.step_id,walk 02,participation.step,exists,4,walk 01; walk 02; walk 04
+OperationStep.step_id,walk 04,participation.step,exists,9,walk 01; walk 02; walk 04
+Step.id,walk 01,steps.step,exists,1 The order is placed; 2 The customer's basket is emptied,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.id,walk 02,steps.step,exists,4 Stock is confirmed for every item of the order,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.id,walk 03,steps.step,exists,11 The order is shipped,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.id,walk 04,steps.step,exists,9 Stock is reduced by the order's units,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.id,walk 05,steps.step,exists,10 Webhook subscribers are told the order is paid; 12 Webhook subscribers are told the order is shipped,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.stage_id,walk 01,steps.stage,exists,ST1,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.stage_id,walk 02,steps.stage,exists,ST2,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.stage_id,walk 03,steps.stage,exists,ST3,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.stage_id,walk 04,steps.stage,exists,ST3,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.stage_id,walk 05,steps.stage,exists,ST3 (10); ST4 (12),walk 01; walk 02; walk 03; walk 04; walk 05
+Step.right_outcome,walk 01,steps.right_outcome,exists (proposed),"an ordering.orders row in Submitted with its items, address, buyer and payment method",walk 01; walk 04; walk 05
+Step.right_outcome,walk 04,steps.right_outcome,exists (proposed),each item's AvailableStock reduced by its units,walk 01; walk 04; walk 05
+Step.right_outcome,walk 05,steps.right_outcome,exists (proposed),"10: one post to each OrderPaid subscription, carrying the order's id and items; 12: one post to each OrderShipped subscription",walk 01; walk 04; walk 05
+Step.impact_unit,walk 01,step-impact.unit,exists,checkouts that emptied the basket and created no order,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.impact_unit,walk 02,step-impact.unit,exists,orders stranded in AwaitingValidation,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.impact_unit,walk 03,step-impact.unit,exists,paid orders waiting to ship,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.impact_unit,walk 04,step-impact.unit,exists,paid orders whose stock was not reduced,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.impact_unit,walk 05,step-impact.unit; no row for step 12,missing,10: paid orders whose subscribers were not told; 12: none,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.impact_category,walk 01,step-impact.impact_category,exists,customer,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.impact_category,walk 02,step-impact.impact_category,exists,customer,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.impact_category,walk 03,step-impact.impact_category,exists,customer,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.impact_category,walk 04,step-impact.impact_category,exists,operational-efficiency,walk 01; walk 02; walk 03; walk 04; walk 05
+Step.impact_category,walk 05,step-impact.impact_category; no row for step 12,missing,10: customer; 12: none,walk 01; walk 02; walk 03; walk 04; walk 05
+Stage.id,walk 01,stages.stage,exists,ST1 Place the order,walk 01; walk 02; walk 03; walk 04; walk 05
+Stage.id,walk 02,stages.stage,exists,ST2 Accept the order,walk 01; walk 02; walk 03; walk 04; walk 05
+Stage.id,walk 03,stages.stage,exists,ST3 Ship the order,walk 01; walk 02; walk 03; walk 04; walk 05
+Stage.id,walk 04,stages.stage,exists,ST3 Ship the order,walk 01; walk 02; walk 03; walk 04; walk 05
+Stage.id,walk 05,stages.stage,exists,ST3; ST4,walk 01; walk 02; walk 03; walk 04; walk 05
+Stage.flow_id,walk 01,stages.flow,exists,F1 (F2-F4 have no stages),walk 01; walk 02; walk 03; walk 04; walk 05
+Stage.flow_id,walk 02,stages.flow,exists,F1,walk 01; walk 02; walk 03; walk 04; walk 05
+Stage.flow_id,walk 03,stages.flow,exists,F1,walk 01; walk 02; walk 03; walk 04; walk 05
+Stage.flow_id,walk 04,stages.flow,exists,F1,walk 01; walk 02; walk 03; walk 04; walk 05
+Stage.flow_id,walk 05,stages.flow,exists,F1,walk 01; walk 02; walk 03; walk 04; walk 05
+Stage.expected_arrivals,walk 01,stages.arrivals_per_period,blank in eShop,'not stated: measured by the operators',walk 01; walk 02
+Stage.expected_arrivals,walk 02,stages.arrivals_per_period,blank in eShop,'not stated: measured by the operators',walk 01; walk 02
+Stage.period,walk 01,stages.arrivals_per_period (one cell holds count and period),blank in eShop,-,walk 01; walk 02
+Stage.period,walk 02,stages.arrivals_per_period (one cell holds count and period),blank in eShop,-,walk 01; walk 02
+Stage.time_limit,walk 02,stages.bound_in_code,exists (proposed),"ST2: 2 minutes from entering Submitted (proposed, from the code's timing); ST1, ST3, ST4 blank",walk 02; walk 03; walk 04; walk 05
+Stage.time_limit,walk 03,stages.bound_in_code,blank in eShop,"ST3: blank; M14's alert leaves the bound to the operators' dispatch target, not set",walk 02; walk 03; walk 04; walk 05
+Stage.time_limit,walk 04,stages.bound_in_code,blank in eShop,ST3: blank,walk 02; walk 03; walk 04; walk 05
+Stage.time_limit,walk 05,stages.bound_in_code,blank in eShop,ST3 and ST4: blank,walk 02; walk 03; walk 04; walk 05
+Flow.id,walk 01,flows.flow_id,exists,F1,walk 01; walk 02; walk 03; walk 04; walk 05
+Flow.id,walk 02,flows.flow_id,exists,F1,walk 01; walk 02; walk 03; walk 04; walk 05
+Flow.id,walk 03,flows.flow_id,exists,F1,walk 01; walk 02; walk 03; walk 04; walk 05
+Flow.id,walk 04,flows.flow_id,exists,F1,walk 01; walk 02; walk 03; walk 04; walk 05
+Flow.id,walk 05,flows.flow_id,exists,F1,walk 01; walk 02; walk 03; walk 04; walk 05
+Flow.case_type,walk 01,flows.case,exists,one order: a row of ordering.orders,walk 01
+Flow.case_key_field,walk 01,flows.case_identifier,exists,Order.Id; does not exist before L01 completes,walk 01
+Flow.starts_at,walk 01,flows.starts_at,exists,"the order record written in Submitted (prose, not a step id)",walk 01; walk 02; walk 03; walk 04; walk 05
+Flow.starts_at,walk 02,flows.starts_at,exists,"the order record written in Submitted (prose, not a step id)",walk 01; walk 02; walk 03; walk 04; walk 05
+Flow.starts_at,walk 03,flows.starts_at,exists,"the order record written in Submitted (prose, not a step id)",walk 01; walk 02; walk 03; walk 04; walk 05
+Flow.starts_at,walk 04,flows.starts_at,exists,the order record written in Submitted (prose),walk 01; walk 02; walk 03; walk 04; walk 05
+Flow.starts_at,walk 05,flows.starts_at,exists,the order's record written in Submitted,walk 01; walk 02; walk 03; walk 04; walk 05
+Flow.ends_at,walk 01,flows.ends_at,exists,"delivered, or Cancelled (prose)",walk 01; walk 02; walk 03; walk 04; walk 05
+Flow.ends_at,walk 02,flows.ends_at,exists,"delivered, or Cancelled (prose)",walk 01; walk 02; walk 03; walk 04; walk 05
+Flow.ends_at,walk 03,flows.ends_at,exists,"delivered, or Cancelled (prose)",walk 01; walk 02; walk 03; walk 04; walk 05
+Flow.ends_at,walk 04,flows.ends_at,exists,"delivered, or Cancelled (prose); the shelf is in neither",walk 01; walk 02; walk 03; walk 04; walk 05
+Flow.ends_at,walk 05,flows.ends_at,exists,"the order delivered, or Cancelled",walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.component_id,walk 01,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.component_id,walk 02,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.component_id,walk 03,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.component_id,walk 04,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.component_id,walk 05,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.flow_id,walk 01,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.flow_id,walk 02,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.flow_id,walk 03,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.flow_id,walk 04,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.flow_id,walk 05,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.position,walk 01,nothing holds it,missing,"within, read by a person: S05 performs step 1, which writes the record that starts F1",walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.run_by,walk 01,missing (derivable once Component.is_third_party is held),missing,"we, read by a person: the shop runs S05",walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.position,walk 02,nothing holds it,missing,"within, read by a person: orders still reach AwaitingValidation",walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.run_by,walk 02,missing (derivable once Component.is_third_party is held),missing,"we, read by a person: every part L04 uses is run by the shop",walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.position,walk 03,nothing holds it,missing,"within, read by a person: S17 is on L13, an F1 move",walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.run_by,walk 03,missing (derivable once Component.is_third_party is held),missing,not known for S17: who does the shipping is not recorded,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.position,walk 04,nothing holds it,missing,"within, if S07; the shelf is no part",walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.run_by,walk 04,missing (derivable once Component.is_third_party is held),missing,S07: not recorded; the shelf is no part,walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.position,walk 05,nothing holds it,missing,"within, read by a person: S18 serves steps 10 and 12, between F1's start (the order written) and its end (delivered)",walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentFlow.run_by,walk 05,missing (derivable once Subscription.is_third_party is held),missing,"both, by subscription: the notifying partner's is a third party's (inv); a receiver the AppHost runs would be ours (set-aside.csv)",walk 01; walk 02; walk 03; walk 04; walk 05
+Case.case_key,walk 01,"nothing holds it: ordering.requests holds the request id and ordering.orders the Order.Id, with no link between them",missing,x-requestid serves until the order exists; it cannot be followed to Order.Id,walk 01; walk 03
+Case.case_key,walk 03,nothing holds it: a created order is named by Order.Id (Case.id); no other case key is kept,missing,"none needed here: the customer gave the order number, which names a created order",walk 01; walk 03
+Case.id,walk 01,maintained elsewhere: application database (ordering.orders Id); named in flows.case_identifier,maintained elsewhere,none: no order row exists for the 97 (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+Case.id,walk 02,maintained elsewhere: application database (ordering.orders Id); named in flows.case_identifier,maintained elsewhere,an Order.Id for each of the 211 (inv); order 4812 (inv) followed at 2.0,walk 01; walk 02; walk 03; walk 04; walk 05
+Case.id,walk 03,maintained elsewhere: application database (ordering.orders Id); named in flows.case_identifier,maintained elsewhere,"4931, the order number the customer gave (inv); an Order.Id for each of the 37 in Paid (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+Case.id,walk 04,maintained elsewhere: application database (ordering.orders Id); named in flows.case_identifier,maintained elsewhere,5207 and 18 others (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+Case.id,walk 05,maintained elsewhere: application database (ordering.orders Id); named in flows.case_identifier,maintained elsewhere,the 35 orders (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+Case.flow_id,walk 01,flows.case (one kind of case per flow),exists,F1,walk 01; walk 03
+Case.flow_id,walk 03,flows.case (one kind of case per flow),exists,F1: one order,walk 01; walk 03
+Case.correlation_id,walk 01,maintained elsewhere: application database (ordering.requests); no link to Order.Id,maintained elsewhere,"x-requestid, for each of the 97 (inv)",walk 01
+Case.id_in_telemetry,walk 01,nothing holds it,missing,-,walk 01
+Case.value,walk 01,maintained elsewhere: application database (ordering.orders); named in case-attributes.csv,maintained elsewhere,order total; no value before the order row is written,walk 01; walk 02; walk 03; walk 04; walk 05
+Case.value,walk 02,maintained elsewhere: application database (ordering.orders); named in case-attributes.csv,maintained elsewhere,"order totals: 18,400 over the 211 (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+Case.value,walk 03,maintained elsewhere: application database (ordering.orders); named in case-attributes.csv,maintained elsewhere,"the 37 orders' totals are held, not summed: what the harmed cases are worth is not stated while harm is unknown. If someone in fulfilment answers (inv): 2,960 over the 15 impacted",walk 01; walk 02; walk 03; walk 04; walk 05
+Case.value,walk 04,maintained elsewhere: application database (ordering.orders); named in case-attributes.csv,maintained elsewhere,"the 19 order totals are held, but they are not what this harm costs: the cost is in stock units",walk 01; walk 02; walk 03; walk 04; walk 05
+Case.value,walk 05,maintained elsewhere: application database (ordering.orders); named in case-attributes.csv,maintained elsewhere,the order totals are held; not what a missed post costs,walk 01; walk 02; walk 03; walk 04; walk 05
+Case.who,walk 01,maintained elsewhere: application database (ordering.orders buyer); named in case-attributes.csv,maintained elsewhere,buyer IdentityGuid; no buyer row before L01 completes,walk 01; walk 02; walk 03; walk 04; walk 05
+Case.who,walk 02,maintained elsewhere: application database (ordering.orders buyer); named in case-attributes.csv,maintained elsewhere,buyer: 198 buyers (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+Case.who,walk 03,maintained elsewhere: application database (ordering.orders buyer); named in case-attributes.csv,maintained elsewhere,the buyers of the 37 (inv); the reporter is the buyer of 4931. If someone in fulfilment answers (inv): 15 buyers,walk 01; walk 02; walk 03; walk 04; walk 05
+Case.who,walk 04,maintained elsewhere: application database (ordering.orders buyer); named in case-attributes.csv,maintained elsewhere,the 19 buyers (inv); none is known to be harmed,walk 01; walk 02; walk 03; walk 04; walk 05
+Case.who,walk 05,maintained elsewhere: application database (ordering.orders buyer); named in case-attributes.csv,maintained elsewhere,the 35 buyers (inv); none affected,walk 01; walk 02; walk 03; walk 04; walk 05
+Case.channel,walk 01,nothing holds it,missing,web front end or app; not held,walk 01; walk 02; walk 03
+Case.channel,walk 02,nothing holds it,missing,not held,walk 01; walk 02; walk 03
+Case.channel,walk 03,nothing holds it,missing,not held,walk 01; walk 02; walk 03
+Case.last_state,walk 01,derived from CaseEvent,derived,none: the case was never created,walk 01; walk 02; walk 03; walk 04; walk 05
+Case.last_state,walk 02,derived from CaseEvent,derived,"AwaitingValidation, for all 211 (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+Case.last_state,walk 03,derived from CaseEvent; eShop keeps it on the case's own record (ordering.orders status),derived,"Paid, for 4931 and the 36 others (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+Case.last_state,walk 04,derived from CaseEvent; eShop keeps it on the case's own record (ordering.orders status),derived,Paid or Shipped for the 19; 5207 Paid (inv). Does not tell a harmed case: L11 leaves Paid and returns to Paid,walk 01; walk 02; walk 03; walk 04; walk 05
+Case.last_state,walk 05,derived from CaseEvent; eShop keeps it on the case's own record (ordering.orders status),derived,Paid or Shipped (inv). Does not tell a harmed case: L12 and L14 return the order to the state it left,walk 01; walk 02; walk 03; walk 04; walk 05
+Case.waiting_since,walk 03,"derived from CaseEvent; eShop's CaseEvent.state_after holds only the case's current status (ordering.orders status), so the age is read from an outbox event type: OrderStatusChangedToPaid for a Paid order (M14's counted_how); L05 (Cancelled) writes no outbox row, so a Cancelled order cannot be aged this way",derived,4931: 11 Dec 09:14 (inv); the oldest of the 37: 4 Dec (inv),walk 03
+CaseEvent.case_key,walk 01,"maintained elsewhere: telemetry (ordering-api log, by request id); outbox rows carry Order.Id (Case.id), not the case key",maintained elsewhere,"x-requestid (Case.correlation_id), as no case key is held",walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent.case_key,walk 02,"maintained elsewhere: telemetry (ordering-api log, by request id); outbox rows carry Order.Id (Case.id), not the case key",maintained elsewhere,"Order.Id (Case.id) in the outbox rows' content, as no case key is held",walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent.case_key,walk 03,"maintained elsewhere: telemetry (ordering-api log, by request id); outbox rows carry Order.Id (Case.id), not the case key",maintained elsewhere,"Order.Id (Case.id) in the outbox rows' content, as no case key is held",walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent.case_key,walk 04,"maintained elsewhere: telemetry (ordering-api log, by request id); outbox rows carry Order.Id (Case.id), not the case key",maintained elsewhere,Order.Id (Case.id) in the outbox rows' content,walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent.case_key,walk 05,"maintained elsewhere: telemetry (ordering-api log, by request id); outbox rows carry Order.Id (Case.id), not the case key",maintained elsewhere,Order.Id (Case.id) in the outbox rows' content,walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent.move_id,walk 01,"nothing holds it: log lines are not keyed to a move; outbox rows name an event type, which only lifecycle.travels_by text ties to a move",missing,"L01, read from 'CreateOrderCommand' in the line",walk 01; walk 02; walk 03; walk 04
+CaseEvent.move_id,walk 02,"nothing holds it: log lines are not keyed to a move; outbox rows name an event type, which only lifecycle.travels_by text ties to a move",missing,"none: the outbox row names OrderStatusChangedToAwaitingValidationIntegrationEvent, which lifecycle.travels_by ties to both L04 and L05",walk 01; walk 02; walk 03; walk 04
+CaseEvent.move_id,walk 03,"nothing holds it: log lines are not keyed to a move; outbox rows name an event type, which only lifecycle.travels_by text ties to a move",missing,"none: the outbox row names OrderStatusChangedToPaidIntegrationEvent, which lifecycle.travels_by ties to L11 and L12; L13 has written nothing for 4931",walk 01; walk 02; walk 03; walk 04
+CaseEvent.move_id,walk 04,"nothing holds it: log lines are not keyed to a move; outbox rows name an event type, which only lifecycle.travels_by text ties to a move",missing,none for L11's result: the Paid outbox row starts L11 and L12; Catalog API writes nothing per order when it reduces stock,walk 01; walk 02; walk 03; walk 04
+CaseEvent.time,walk 01,"maintained elsewhere: telemetry (log timestamp); for moves after L01: application database (outbox rows' CreationTime, Order.Id in the row's content)",maintained elsewhere,first failed line at 10:02 (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent.time,walk 02,"maintained elsewhere: telemetry (log timestamp); for moves after L01: application database (outbox rows' CreationTime, Order.Id in the row's content)",maintained elsewhere,"oldest order created 11:40, its request published 11:41 (outbox CreationTime, inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent.time,walk 03,"maintained elsewhere: telemetry (log timestamp); for moves after L01: application database (outbox rows' CreationTime, Order.Id in the row's content)",maintained elsewhere,4931: Paid outbox row CreationTime 11 Dec 09:14 (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent.time,walk 04,"maintained elsewhere: telemetry (log timestamp); for moves after L01: application database (outbox rows' CreationTime, Order.Id in the row's content)",maintained elsewhere,"the 19 Paid rows' CreationTime, 9 Dec 11:20 to 16 Dec 15:40 (inv); 5207: 12 Dec 14:02 (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent.time,walk 05,"maintained elsewhere: telemetry (log timestamp); for moves after L01: application database (outbox rows' CreationTime, Order.Id in the row's content)",maintained elsewhere,"the 35 Paid and Shipped rows' CreationTime, 13:02 to 13:38 (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent.outcome,walk 01,maintained elsewhere: telemetry ('CreateOrderCommand succeeded/failed - RequestId:' lines; L01 only),maintained elsewhere,"failed, for 97 request ids (inv)",walk 01
+CaseEvent.state_after,walk 01,maintained elsewhere: application database (ordering.orders status); no row for a case not created,maintained elsewhere,none,walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent.state_after,walk 02,maintained elsewhere: application database (ordering.orders status); no row for a case not created,maintained elsewhere,AwaitingValidation (ordering.orders status),walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent.state_after,walk 03,maintained elsewhere: application database (ordering.orders status); no row for a case not created,maintained elsewhere,Paid (ordering.orders status),walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent.state_after,walk 04,maintained elsewhere: application database (ordering.orders status),maintained elsewhere,Paid or Shipped,walk 01; walk 02; walk 03; walk 04; walk 05
+CaseEvent.state_after,walk 05,maintained elsewhere: application database (ordering.orders status),maintained elsewhere,Paid or Shipped,walk 01; walk 02; walk 03; walk 04; walk 05
+Move.id,walk 01,lifecycle.move_id,exists,L01,walk 01; walk 02; walk 03; walk 04; walk 05
+Move.id,walk 02,lifecycle.move_id,exists,L04 (L05 and L09 also leave AwaitingValidation),walk 01; walk 02; walk 03; walk 04; walk 05
+Move.id,walk 03,lifecycle.move_id,exists,"L13 (L11 and L12 also leave Paid, back to Paid)",walk 01; walk 02; walk 03; walk 04; walk 05
+Move.id,walk 04,lifecycle.move_id,exists,L11,walk 01; walk 02; walk 03; walk 04; walk 05
+Move.id,walk 05,lifecycle.move_id,exists,L12; L14,walk 01; walk 02; walk 03; walk 04; walk 05
+Move.step_id,walk 01,nothing holds it (steps.source cites L01 in text only),missing,"step 1, read from steps.source",walk 01; walk 02; walk 03; walk 04; walk 05
+Move.step_id,walk 02,nothing holds it (steps.source cites the move in text only),missing,"step 4 for L04, read from steps.source",walk 01; walk 02; walk 03; walk 04; walk 05
+Move.step_id,walk 03,nothing holds it (steps.source cites the move in text only),missing,"step 11 for L13, read from steps.source",walk 01; walk 02; walk 03; walk 04; walk 05
+Move.step_id,walk 04,nothing holds it (steps.source cites the move in text only),missing,"step 9 for L11, read from steps.source",walk 01; walk 02; walk 03; walk 04; walk 05
+Move.step_id,walk 05,nothing holds it (steps.source cites the move in text only),missing,"step 10 for L12 and step 12 for L14, read from steps.source",walk 01; walk 02; walk 03; walk 04; walk 05
+Move.if_not,walk 01,lifecycle.if_not,exists,no order record; no retry; the customer must notice and order again,walk 01; walk 02; walk 03; walk 04; walk 05
+Move.if_not,walk 02,lifecycle.if_not,exists,the order stays in AwaitingValidation with nothing to move it; the poll re-sends only for Submitted,walk 01; walk 02; walk 03; walk 04; walk 05
+Move.if_not,walk 03,lifecycle.if_not,exists,the order stays in Paid: nothing calls the ship endpoint and no timer watches Paid orders,walk 01; walk 02; walk 03; walk 04; walk 05
+Move.if_not,walk 04,lifecycle.if_not,exists,stock is not reduced and the next stock check confirms against the old figure; the failed message is acknowledged and gone; the order itself is unaffected,walk 01; walk 02; walk 03; walk 04; walk 05
+Move.if_not,walk 05,lifecycle.if_not,exists,"subscribers are not told; each post retried up to 3 times on a transient failure, its response not read",walk 01; walk 02; walk 03; walk 04; walk 05
+Move.recovery,walk 01,lifecycle.recovery,exists,not created,walk 01; walk 02; walk 03; walk 04; walk 05
+Move.recovery,walk 02,lifecycle.recovery,exists,stranded,walk 01; walk 02; walk 03; walk 04; walk 05
+Move.recovery,walk 03,lifecycle.recovery,exists,stranded,walk 01; walk 02; walk 03; walk 04; walk 05
+Move.recovery,walk 04,lifecycle.recovery,blank in eShop,L11: blank,walk 01; walk 02; walk 03; walk 04; walk 05
+Move.recovery,walk 05,lifecycle.recovery,blank in eShop,L12 and L14: blank,walk 01; walk 02; walk 03; walk 04; walk 05
+Move.from_state,walk 02,lifecycle.from_state,exists,L04: AwaitingValidation,walk 02; walk 03; walk 04; walk 05
+Move.from_state,walk 03,lifecycle.from_state,exists,"Paid, for L11, L12 and L13",walk 02; walk 03; walk 04; walk 05
+Move.from_state,walk 04,lifecycle.from_state,exists,Paid,walk 02; walk 03; walk 04; walk 05
+Move.from_state,walk 05,lifecycle.from_state,exists,Paid (L12); Shipped (L14),walk 02; walk 03; walk 04; walk 05
+Move.to_state,walk 02,lifecycle.to_state,exists,L04: StockConfirmed,walk 02; walk 03; walk 04; walk 05
+Move.to_state,walk 03,lifecycle.to_state,exists,"L13: Shipped; L11, L12: Paid",walk 02; walk 03; walk 04; walk 05
+Move.to_state,walk 04,lifecycle.to_state,exists,Paid (L11 is a park move),walk 02; walk 03; walk 04; walk 05
+Move.to_state,walk 05,lifecycle.to_state,exists,Paid (L12); Shipped (L14),walk 02; walk 03; walk 04; walk 05
+Hop.hop_id,walk 01,"nothing holds it: a hop is an item in one move's lifecycle.travels_by cell, with no id of its own",missing,"none held; L01's items are its own, shared with no other move",walk 01; walk 02; walk 03; walk 05
+Hop.hop_id,walk 02,"nothing holds it: a hop is an item in one move's lifecycle.travels_by cell, with no id of its own",missing,"none held; L04's items 1-3 have the same words as L05's, so they are read as the same three hops: nine Hop rows for the two moves",walk 01; walk 02; walk 03; walk 05
+Hop.hop_id,walk 03,"nothing holds it: a hop is an item in one move's lifecycle.travels_by cell, with no id of its own",missing,"none held; L13's three items are shared with no other move, so three Hop rows",walk 01; walk 02; walk 03; walk 05
+Hop.hop_id,walk 05,"nothing holds it: a hop is an item in one move's lifecycle.travels_by cell, with no id of its own",missing,"none held; item 2, the message to queue Webhooks, has the same words in L12 and L14, so it is read as one shared hop: five Hop rows",walk 01; walk 02; walk 03; walk 05
+Hop.kind,walk 01,lifecycle.travels_by: the word that opens each ';'-separated item,exists,1 call; 2 call; 3 in-process,walk 01; walk 02; walk 03; walk 05
+Hop.kind,walk 02,lifecycle.travels_by: the word that opens each ';'-separated item,exists,1 outbox; 2 message; 3 in-process; 4 outbox; 5 message; 6 in-process,walk 01; walk 02; walk 03; walk 05
+Hop.kind,walk 03,lifecycle.travels_by: the word that opens each ';'-separated item,exists,1 person; 2 call; 3 in-process,walk 01; walk 02; walk 03; walk 05
+Hop.kind,walk 05,lifecycle.travels_by: the word that opens each ';'-separated item,exists,"1 outbox; 2 message; 3 call, for each",walk 01; walk 02; walk 03; walk 05
+Hop.target,walk 01,"lifecycle.travels_by: named in each item's text, not a field of its own",exists,"none: no hop of L01 travels to a queue or topic (hops 1 and 2 are calls, to Basket API and Catalog API, and to Ordering API; hop 3 is in-process)",walk 01; walk 02; walk 03; walk 05
+Hop.target,walk 02,"lifecycle.travels_by: named in each item's text, not a field of its own",exists,2 queue Catalog; 5 queue Ordering; none for 1 and 4 (outbox) or 3 and 6 (in-process),walk 01; walk 02; walk 03; walk 05
+Hop.target,walk 03,"lifecycle.travels_by: named in each item's text, not a field of its own",exists,"none: L13 travels by person, call and in-process",walk 01; walk 02; walk 03; walk 05
+Hop.target,walk 05,"lifecycle.travels_by: named in each item's text, not a field of its own",exists,"2 queue Webhooks; none for 1 (outbox) or 3 (a call, named by its call)",walk 01; walk 02; walk 03; walk 05
+MoveHop.move_id,walk 01,lifecycle.move_id,exists,L01,walk 01; walk 02; walk 03; walk 05
+MoveHop.move_id,walk 02,lifecycle.move_id,exists,L04; L05,walk 01; walk 02; walk 03; walk 05
+MoveHop.move_id,walk 03,lifecycle.move_id,exists,L13,walk 01; walk 02; walk 03; walk 05
+MoveHop.move_id,walk 05,lifecycle.move_id,exists,L12; L14,walk 01; walk 02; walk 03; walk 05
+MoveHop.sequence,walk 01,lifecycle.travels_by: the hop's place in the ';'-separated list,exists,1-3 as the register numbers its items; 1-4 once item 1 is split into its two calls,walk 01; walk 02; walk 03; walk 05
+MoveHop.sequence,walk 02,lifecycle.travels_by: the hop's place in the ';'-separated list,exists,1-6 for each,walk 01; walk 02; walk 03; walk 05
+MoveHop.sequence,walk 03,lifecycle.travels_by: the hop's place in the ';'-separated list,exists,1-3,walk 01; walk 02; walk 03; walk 05
+MoveHop.sequence,walk 05,lifecycle.travels_by: the hop's place in the ';'-separated list,exists,1-3 for each; S18 at 3,walk 01; walk 02; walk 03; walk 05
+MoveHop.hop_id,walk 01,nothing holds it: the register has no hop id,missing,-,walk 01; walk 02; walk 03; walk 05
+MoveHop.hop_id,walk 02,nothing holds it: the register has no hop id,missing,-,walk 01; walk 02; walk 03; walk 05
+MoveHop.hop_id,walk 03,nothing holds it: the register has no hop id,missing,-,walk 01; walk 02; walk 03; walk 05
+MoveHop.hop_id,walk 05,nothing holds it: the register has no hop id,missing,-,walk 01; walk 02; walk 03; walk 05
+MoveComponent.move_id,walk 02,lifecycle.move_id,exists,L04,walk 02; walk 03; walk 04; walk 05
+MoveComponent.move_id,walk 03,lifecycle.move_id,exists,L13,walk 02; walk 03; walk 04; walk 05
+MoveComponent.move_id,walk 04,lifecycle.move_id,exists,L11,walk 02; walk 03; walk 04; walk 05
+MoveComponent.move_id,walk 05,lifecycle.move_id,exists,L12; L14,walk 02; walk 03; walk 04; walk 05
+MoveComponent.component_id,walk 02,"lifecycle.carried_by; lifecycle.needs, each a list in one cell",exists,"S05, S07 (carry); S12, S13, S15 (needed)",walk 02; walk 03; walk 04; walk 05
+MoveComponent.component_id,walk 03,"lifecycle.carried_by; lifecycle.needs, each a list in one cell",exists,"S17, S05 (carry); S12, S10 (needed)",walk 02; walk 03; walk 04; walk 05
+MoveComponent.component_id,walk 04,"lifecycle.carried_by; lifecycle.needs, each a list in one cell",exists,"S05, S07 (carry); S12, S13, S15 (needed)",walk 02; walk 03; walk 04; walk 05
+MoveComponent.component_id,walk 05,"lifecycle.carried_by; lifecycle.needs, each a list in one cell",exists,"S05, S11 (carry); S14, S15, S18 (needed), for each",walk 02; walk 03; walk 04; walk 05
+MoveComponent.role,walk 02,which of lifecycle.carried_by and lifecycle.needs lists the part,exists,carries; needs,walk 02; walk 03; walk 04; walk 05
+MoveComponent.role,walk 03,which of lifecycle.carried_by and lifecycle.needs lists the part,exists,carries; needs,walk 02; walk 03; walk 04; walk 05
+MoveComponent.role,walk 04,which of lifecycle.carried_by and lifecycle.needs lists the part,exists,carries; needs,walk 02; walk 03; walk 04; walk 05
+MoveComponent.role,walk 05,which of lifecycle.carried_by and lifecycle.needs lists the part,exists,"needs, for S18",walk 02; walk 03; walk 04; walk 05
+Expectation.id,walk 01,expectations.expectation_id,exists,e2,walk 01
+Expectation.stage_id,walk 01,expectations.stage,exists,ST1,walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.stage_id,walk 02,expectations.stage,exists,ST2 (e3),walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.stage_id,walk 03,expectations.stage,exists,ST3 (e4),walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.stage_id,walk 04,expectations.stage,exists,ST3 (e4),walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.stage_id,walk 05,expectations.stage,exists,ST3 (e4); ST4 (e5),walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.step_id,walk 01,nothing holds it,missing,-,walk 01; walk 04; walk 05
+Expectation.step_id,walk 04,nothing holds it,missing,none: no expectation names step 9 or stock,walk 01; walk 04; walk 05
+Expectation.step_id,walk 05,nothing holds it,missing,none: no expectation names step 10 or 12,walk 01; walk 04; walk 05
+Expectation.party,walk 01,expectations.party,exists (proposed),the customer who placed the order,walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.party,walk 02,expectations.party,exists (proposed),the customer who placed the order,walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.party,walk 03,expectations.party,exists (proposed),the customer who placed the order,walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.party,walk 04,expectations.party,exists (proposed),e4: the customer who placed the order; no party for step 9,walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.party,walk 05,expectations.party,exists (proposed),"e4 and e5: the customer who placed the order; no party for steps 10 and 12; e8, the subscriber, is F4's",walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.satisfied_when,walk 01,expectations.satisfied_when,exists (proposed),one order row in Submitted for the checkout (L01),walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.satisfied_when,walk 02,expectations.satisfied_when,exists (proposed),"the order in Paid (L06), or Cancelled for lack of stock or the customer's request (L05, L08-L10)",walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.satisfied_when,walk 03,expectations.satisfied_when,exists (proposed),the order in Shipped (L13),walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.satisfied_when,walk 04,expectations.satisfied_when,exists (proposed),"e4: the order in Shipped (L13), which step 9 does not affect",walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.satisfied_when,walk 05,expectations.satisfied_when,exists (proposed),e4: the order in Shipped; e5: delivered; steps 10 and 12 affect neither,walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.objective,walk 01,expectations.objective,blank in eShop,blank,walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.objective,walk 02,expectations.objective,blank in eShop,blank,walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.objective,walk 03,expectations.objective,blank in eShop,blank,walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.objective,walk 04,expectations.objective,blank in eShop,blank,walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.objective,walk 05,expectations.objective,blank in eShop,blank,walk 01; walk 02; walk 03; walk 04; walk 05
+Baseline.measure_id,walk 01,nothing holds it,missing,-,walk 01; walk 02; walk 03
+Baseline.measure_id,walk 02,nothing holds it,missing,-,walk 01; walk 02; walk 03
+Baseline.measure_id,walk 03,nothing holds it,missing,-,walk 01; walk 02; walk 03
+Baseline.method,walk 01,nothing holds it: the register has no column for it,missing,-,walk 01
+Baseline.normal_failure_rate,walk 01,nothing holds it,missing,-,walk 01
+Measure.id,walk 01,measures.handle,exists,M300,walk 01; walk 02; walk 03; walk 04; walk 05
+Measure.id,walk 02,measures.handle,exists,"M10, M11, M13 (taken by hand); M60, M61 (Catalog API failures)",walk 01; walk 02; walk 03; walk 04; walk 05
+Measure.id,walk 03,measures.handle,exists,M14 (taken by hand); M7A (time through ST3) not taken,walk 01; walk 02; walk 03; walk 04; walk 05
+Measure.id,walk 04,measures.handle,exists,M32 (step 9); M26 gives the Paid rows the 19 are found from,walk 01; walk 02; walk 03; walk 04; walk 05
+Measure.id,walk 05,measures.handle,exists,"M79 (S18, posts by status); M119 (step 10); M120 (step 12)",walk 01; walk 02; walk 03; walk 04; walk 05
+Measure.subject_id,walk 01,measures.subject_id,exists,"S01, the Order (the case)",walk 01; walk 02; walk 03; walk 04; walk 05
+Measure.subject_id,walk 02,measures.subject_id,exists,"S01, the Order (the case), for M10, M11 and M13",walk 01; walk 02; walk 03; walk 04; walk 05
+Measure.subject_id,walk 03,measures.subject_id,exists,"S01, the Order (the case), for M14; no measure is taken on S17",walk 01; walk 02; walk 03; walk 04; walk 05
+Measure.subject_id,walk 04,measures.subject_id,exists,"S01, the Order, for M32",walk 01; walk 02; walk 03; walk 04; walk 05
+Measure.subject_id,walk 05,measures.subject_id,exists,M79: S18; M119 and M120: S01,walk 01; walk 02; walk 03; walk 04; walk 05
+Measure.step_id,walk 01,measures.step,blank in eShop,blank (stage ST1 only),walk 01; walk 04; walk 05
+Measure.step_id,walk 04,measures.step,exists,9 for M32,walk 01; walk 04; walk 05
+Measure.step_id,walk 05,measures.step,exists,"M119: 10; M120: 12; M79: blank, taken on a part",walk 01; walk 04; walk 05
+Measure.layer,walk 01,measures.layer,exists,business impact,walk 01; walk 02; walk 04; walk 05
+Measure.layer,walk 02,measures.layer,exists,"business health (M10, M11); business impact (M13)",walk 01; walk 02; walk 04; walk 05
+Measure.layer,walk 04,measures.layer,exists,business impact (M32),walk 01; walk 02; walk 04; walk 05
+Measure.layer,walk 05,measures.layer,exists,M79: application; M119 and M120: business impact,walk 01; walk 02; walk 04; walk 05
+Measure.stage_id,walk 02,measures.stage,exists,"ST2 for M10, M11, M12, M13, M93",walk 02; walk 03
+Measure.stage_id,walk 03,measures.stage,exists,ST3 for M14 and M7A,walk 02; walk 03
+Measure.form,walk 02,measures.form,exists,"backlog (M10, M11, M13); cycle time (M12)",walk 02; walk 03
+Measure.form,walk 03,measures.form,exists,backlog (M14),walk 02; walk 03
+Measure.watched,walk 02,measures.watched,exists,"M10, M11, M13: no (nothing reads the orders table); M60, M61, M93: yes",walk 02; walk 03; walk 04; walk 05
+Measure.watched,walk 03,measures.watched,exists,M14: no (nothing reads the orders table),walk 02; walk 03; walk 04; walk 05
+Measure.watched,walk 04,measures.watched,exists,"M32: yes, by log lines sent to the Aspire dashboard, which keeps them in memory",walk 02; walk 03; walk 04; walk 05
+Measure.watched,walk 05,measures.watched,exists,"yes for all three, by OTLP to the Aspire dashboard, kept in memory",walk 02; walk 03; walk 04; walk 05
+Measure.counted_how,walk 02,measures.counted_how,exists,M13: a count by status of orders in ST2 older than 2 minutes,walk 02; walk 03; walk 04; walk 05
+Measure.counted_how,walk 03,measures.counted_how,exists,"M14: rows in 'Paid', aged from each order's OrderStatusChangedToPaid outbox row",walk 02; walk 03; walk 04; walk 05
+Measure.counted_how,walk 04,measures.counted_how,exists,M32: Paid orders with a catalog-api 'Error Processing message' line for their OrderStatusChangedToPaid event,walk 02; walk 03; walk 04; walk 05
+Measure.counted_how,walk 05,measures.counted_how,exists,"M79: http.client.request.duration by status; M119 and M120: per order, an error or missing receive span; a refused post is not seen",walk 02; walk 03; walk 04; walk 05
+Measure.kept_for,walk 04,measures.watched_source,exists,M32: the dashboard 'keeps what it receives in memory' (framework behaviour); no period is stated,walk 04; walk 05
+Measure.kept_for,walk 05,measures.watched_source,exists,"M79, M119, M120: 'in memory'; today's window can still be read (inv)",walk 04; walk 05
+MeasureObservation.measure_id,walk 01,maintained elsewhere: telemetry,maintained elsewhere,M300,walk 01; walk 02; walk 03; walk 04; walk 05
+MeasureObservation.measure_id,walk 02,maintained elsewhere: telemetry,maintained elsewhere,M13,walk 01; walk 02; walk 03; walk 04; walk 05
+MeasureObservation.measure_id,walk 03,maintained elsewhere: telemetry,maintained elsewhere,M14,walk 01; walk 02; walk 03; walk 04; walk 05
+MeasureObservation.measure_id,walk 04,maintained elsewhere: telemetry,maintained elsewhere,M32,walk 01; walk 02; walk 03; walk 04; walk 05
+MeasureObservation.measure_id,walk 05,maintained elsewhere: telemetry,maintained elsewhere,M79; M119; M120,walk 01; walk 02; walk 03; walk 04; walk 05
+MeasureObservation.window_start,walk 01,maintained elsewhere: telemetry,maintained elsewhere,10:02 (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+MeasureObservation.window_start,walk 02,maintained elsewhere: telemetry,maintained elsewhere,"15:00, and again 15:10 (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+MeasureObservation.window_start,walk 03,maintained elsewhere: telemetry,maintained elsewhere,16:20 (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+MeasureObservation.window_start,walk 04,maintained elsewhere: telemetry,maintained elsewhere,"9 Dec (inv), not there to read",walk 01; walk 02; walk 03; walk 04; walk 05
+MeasureObservation.window_start,walk 05,maintained elsewhere: telemetry,maintained elsewhere,13:00 (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+MeasureObservation.state_id,walk 02,"maintained elsewhere: the group-by on ordering.orders status in M10's and M13's query, taken by hand",maintained elsewhere,"AwaitingValidation; Submitted; StockConfirmed (M10, M13); none, the global state, for M60 and M61, which are taken on a part",walk 02; walk 03
+MeasureObservation.state_id,walk 03,"maintained elsewhere: the filter on ordering.orders status in M14's query, taken by hand",maintained elsewhere,Paid,walk 02; walk 03
+MeasureObservation.window_end,walk 01,maintained elsewhere: telemetry,maintained elsewhere,-,walk 01
+MeasureObservation.value,walk 01,"maintained elsewhere: telemetry (ordering-api log, counted by request id); for M10-M13: the application database (ordering.orders), taken by hand, as nothing collects them",maintained elsewhere,97 failed of 380 (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+MeasureObservation.value,walk 02,"maintained elsewhere: telemetry (ordering-api log, counted by request id); for M10-M13: the application database (ordering.orders), taken by hand, as nothing collects them",maintained elsewhere,"M13 at 15:00: AwaitingValidation 211, Submitted 3, StockConfirmed 0; at 15:10: 219 (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+MeasureObservation.value,walk 03,"maintained elsewhere: telemetry; for M14: the application database (ordering.orders), taken by hand, as nothing collects it",maintained elsewhere,"M14 at 16:20: 37 in Paid, the oldest since 4 Dec (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+MeasureObservation.value,walk 04,"maintained elsewhere: telemetry; for M32: catalog-api log lines in the Aspire dashboard, kept in memory",maintained elsewhere,"M32 from 9 to 16 Dec: not there to read (inv). If the dashboard still holds the lines (inv): 1, order 5207",walk 01; walk 02; walk 03; walk 04; walk 05
+MeasureObservation.value,walk 05,"maintained elsewhere: telemetry, in the Aspire dashboard, kept in memory",maintained elsewhere,"M79: 7 server-error answers from 13:06 (inv), durations under 10 seconds (inv); M119 and M120: 0 of 35 (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.id,walk 01,failure-modes.mode_id,exists,FM79 (FM74 for the answer the API gives),walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.id,walk 02,failure-modes.mode_id,exists,FM29 (16 runnable modes list L04),walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.id,walk 03,failure-modes.mode_id,exists,"FM114, FM121 (9 runnable modes list L13; 8 not possible)",walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.id,walk 04,failure-modes.mode_id,exists,"22 list L11 (FM131-FM140, FM146-FM157), all 'not possible' against M14; FM139 and FM140 describe step 9's wrong outcome. 'Not possible' is false for FM139, whose harm the design does not rule out (a register defect)",walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.id,walk 05,failure-modes.mode_id,exists,"8 name S18 on L12 and L14 (FM141-FM143, FM145, FM162-FM165), all 'not possible' against M14 and M301, each describing steps 10 and 12's wrong outcome (a register defect)",walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.test,walk 01,failure-modes.test,exists,search the ordering-api log for 'CreateOrderCommand failed - RequestId:' and the lines before each,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.test,walk 02,failure-modes.test,exists,"FM29: rabbitmqctl list_bindings source_name destination_name routing_key in the eventbus container, rows whose source is eshop_event_bus",walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.test,walk 03,failure-modes.test,exists,FM114: list the Paid orders in orderingdb and ask whoever ships which have left; FM121: search the ordering-api log for 'Sending command:' lines naming the order,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.test,walk 04,failure-modes.test,blank in eShop,blank for all 22,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.test,walk 05,failure-modes.test,blank in eShop,blank for all 8,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.expected,walk 01,failure-modes.expected,exists,FM79: no 'CreateOrderCommand failed' line,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.expected,walk 02,failure-modes.expected,exists,"FM29: Catalog bound for OrderStatusChangedToAwaitingValidationIntegrationEvent, and the other five bindings",walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.expected,walk 03,failure-modes.expected,exists,"FM114: every listed order is still being prepared for dispatch; FM121: no ship command for the order, or one handled with response true",walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.expected,walk 04,failure-modes.expected,blank in eShop,blank for all 22,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.expected,walk 05,failure-modes.expected,blank in eShop,blank for all 8,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.seen,walk 01,failure-modes.seen,exists,"FM79: the failed line, after a validation error or a handler that did not finish",walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.seen,walk 02,failure-modes.seen,exists,FM29: one of those bindings missing,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.seen,walk 03,failure-modes.seen,exists,"FM114: an order whose goods have left but which is still Paid, or one nobody is preparing; FM121: a ship command with no 'handled' line, or response false",walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.seen,walk 04,failure-modes.seen,blank in eShop,blank for all 22,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.seen,walk 05,failure-modes.seen,blank in eShop,blank for all 8,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.remedy_id,walk 01,failure-modes.remedy,blank in eShop,FM79: blank; ending 'cannot restore',walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.remedy_id,walk 02,failure-modes.remedy,exists,FM29: RM1,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.remedy_id,walk 03,failure-modes.remedy,exists,FM114: RM14,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.remedy_id,walk 04,failure-modes.remedy,blank in eShop,blank for all 22,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.remedy_id,walk 05,failure-modes.remedy,blank in eShop,blank for all 8,walk 01; walk 02; walk 03; walk 04; walk 05
+FailureMode.customer_told,walk 01,nothing holds it (prose in failure-modes.failure),missing,"no: the WebApp ignores the 200, empties the basket and shows the orders page (FM74)",walk 01; walk 02; walk 03; walk 04
+FailureMode.customer_told,walk 02,nothing holds it (prose in failure-modes.failure),missing,not held: whether the customer sees the stuck order,walk 01; walk 02; walk 03; walk 04
+FailureMode.customer_told,walk 03,nothing holds it (prose in failure-modes.failure),missing,"not held. FM114's 'no one is told an order is waiting' speaks of staff (no caller in WebApp, ClientApp or any worker), not of the customer; what the customer sees is not recorded",walk 01; walk 02; walk 03; walk 04
+FailureMode.customer_told,walk 04,nothing holds it (prose in failure-modes.failure),missing,not held,walk 01; walk 02; walk 03; walk 04
+FailureMode.hop,walk 02,derived from Hop.kind of the hops it strikes at; eShop keeps it as failure-modes.hop,derived,FM29: message,walk 02; walk 03
+FailureMode.hop,walk 03,derived from Hop.kind of the hops it strikes at; eShop keeps it as failure-modes.hop,derived,FM114: person; FM121: in-process,walk 02; walk 03
+Remedy.id,walk 01,remedies.remedy,exists,RM1-RM14; none for L01,walk 01
+Remedy.action,walk 01,remedies.action,exists,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Remedy.action,walk 02,remedies.action,exists,"RM1: reset the held orders to Submitted so the poll sends them again, after the cause is cleared; RM3: restart catalog-api",walk 01; walk 02; walk 03; walk 04; walk 05
+Remedy.action,walk 03,remedies.action,exists,"RM14: clear the cause (its owner engaged), then have whoever ships confirm which Paid orders have left and record each by PUT /api/orders/ship",walk 01; walk 02; walk 03; walk 04; walk 05
+Remedy.action,walk 04,remedies.action,exists,RM10: do not look for failed messages to replay; no remedy corrects a stock figure,walk 01; walk 02; walk 03; walk 04; walk 05
+Remedy.action,walk 05,remedies.action,exists,RM10: do not look for failed messages to replay; no remedy resends a post,walk 01; walk 02; walk 03; walk 04; walk 05
+Remedy.kind,walk 01,remedies.kind,exists,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Remedy.kind,walk 02,remedies.kind,exists,RM1 re-drive; RM3 restore,walk 01; walk 02; walk 03; walk 04; walk 05
+Remedy.kind,walk 03,remedies.kind,exists,RM14 re-drive,walk 01; walk 02; walk 03; walk 04; walk 05
+Remedy.kind,walk 04,remedies.kind,exists,"re-drive, restore, roll back, do not: none corrects a record",walk 01; walk 02; walk 03; walk 04; walk 05
+Remedy.kind,walk 05,remedies.kind,exists,"re-drive, restore, roll back, do not: none for L12 or L14",walk 01; walk 02; walk 03; walk 04; walk 05
+Remedy.needs_approval,walk 01,remedies.needs_approval,exists,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Remedy.needs_approval,walk 02,remedies.needs_approval,exists,RM1 yes; RM3 blank,walk 01; walk 02; walk 03; walk 04; walk 05
+Remedy.needs_approval,walk 03,remedies.needs_approval,blank in eShop,RM14: blank,walk 01; walk 02; walk 03; walk 04; walk 05
+Remedy.needs_approval,walk 04,remedies.needs_approval,blank in eShop,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Remedy.needs_approval,walk 05,remedies.needs_approval,blank in eShop,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Change.id,walk 01,maintained elsewhere: change records,maintained elsewhere,-,walk 01
+Change.component_id,walk 01,"maintained elsewhere: change records; keyed by name, not CI",maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Change.component_id,walk 02,"maintained elsewhere: change records; keyed by name, not CI",maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Change.component_id,walk 03,"maintained elsewhere: change records; keyed by name, not CI",maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Change.component_id,walk 04,"maintained elsewhere: change records; keyed by name, not CI",maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Change.component_id,walk 05,"maintained elsewhere: change records; keyed by name, not CI",maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Change.time,walk 01,maintained elsewhere: change records,maintained elsewhere,no change found (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+Change.time,walk 02,maintained elsewhere: change records,maintained elsewhere,no change found (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+Change.time,walk 03,maintained elsewhere: change records,maintained elsewhere,"no change found on S05, S12 or S10 (inv); none recorded for S17",walk 01; walk 02; walk 03; walk 04; walk 05
+Change.time,walk 04,maintained elsewhere: change records,maintained elsewhere,"no change found on S05, S07, S12, S13 or S15 from 9 to 16 Dec (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+Change.time,walk 05,maintained elsewhere: change records,maintained elsewhere,"no change found on S05, S11, S14 or S15 since noon (inv); S18's are the partner's",walk 01; walk 02; walk 03; walk 04; walk 05
+Change.kind,walk 01,maintained elsewhere: change records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Change.kind,walk 02,maintained elsewhere: change records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Change.kind,walk 03,maintained elsewhere: change records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Change.kind,walk 04,maintained elsewhere: change records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Change.kind,walk 05,maintained elsewhere: change records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+KnownError.id,walk 01,maintained elsewhere: known-error records,maintained elsewhere,-,walk 01
+KnownError.component_id,walk 01,"maintained elsewhere: known-error records; keyed by name, not CI",maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+KnownError.component_id,walk 02,"maintained elsewhere: known-error records; keyed by name, not CI",maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+KnownError.component_id,walk 03,"maintained elsewhere: known-error records; keyed by name, not CI",maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+KnownError.component_id,walk 04,"maintained elsewhere: known-error records; keyed by name, not CI",maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+KnownError.component_id,walk 05,"maintained elsewhere: known-error records; keyed by name, not CI",maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+KnownError.diagnosis,walk 01,maintained elsewhere: known-error records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+KnownError.diagnosis,walk 02,maintained elsewhere: known-error records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+KnownError.diagnosis,walk 03,maintained elsewhere: known-error records,maintained elsewhere,none found by name for S17 or S05 (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+KnownError.diagnosis,walk 04,maintained elsewhere: known-error records,maintained elsewhere,"none found by name for S07, S13 or S15 (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+KnownError.diagnosis,walk 05,maintained elsewhere: known-error records,maintained elsewhere,none found by name for S18 (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+Priority.incident_id,walk 01,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Priority.incident_id,walk 02,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Priority.incident_id,walk 03,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Priority.incident_id,walk 04,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Priority.incident_id,walk 05,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Priority.value,walk 01,maintained elsewhere: incident record,maintained elsewhere,none derivable; fallback 'treat as high',walk 01; walk 02; walk 03; walk 04; walk 05
+Priority.value,walk 02,maintained elsewhere: incident record,maintained elsewhere,none derivable; fallback 'treat as high',walk 01; walk 02; walk 03; walk 04; walk 05
+Priority.value,walk 03,maintained elsewhere: incident record,maintained elsewhere,none derivable; fallback 'treat as high',walk 01; walk 02; walk 03; walk 04; walk 05
+Priority.value,walk 04,maintained elsewhere: incident record,maintained elsewhere,none derivable; fallback 'treat as high',walk 01; walk 02; walk 03; walk 04; walk 05
+Priority.value,walk 05,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Priority.scheme_id,walk 01,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Priority.scheme_id,walk 02,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Priority.scheme_id,walk 03,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Priority.scheme_id,walk 04,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Priority.scheme_id,walk 05,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+SeverityScheme.id,walk 01,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+SeverityScheme.id,walk 02,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+SeverityScheme.id,walk 03,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+SeverityScheme.id,walk 04,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+SeverityScheme.id,walk 05,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+SeverityScheme.major_threshold,walk 01,maintained elsewhere: the organisation's severity scheme,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+SeverityScheme.major_threshold,walk 02,maintained elsewhere: the organisation's severity scheme,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+SeverityScheme.major_threshold,walk 03,maintained elsewhere: the organisation's severity scheme,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+SeverityScheme.major_threshold,walk 04,maintained elsewhere: the organisation's severity scheme,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+SeverityScheme.major_threshold,walk 05,maintained elsewhere: the organisation's severity scheme,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.id,walk 01,nothing holds it (the statement has no store),missing,-,walk 01
+ImpactStatement.incident_id,walk 01,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.incident_id,walk 02,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.incident_id,walk 03,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.incident_id,walk 04,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.incident_id,walk 05,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.step_id,walk 01,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.step_id,walk 02,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.step_id,walk 03,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.step_id,walk 04,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.step_id,walk 05,nothing holds it,missing,10; 12,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.impacted,walk 01,nothing holds it,missing,97 (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.impacted,walk 02,nothing holds it,missing,211 (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.impacted,walk 03,nothing holds it,missing,not stated: harm unknown; 4931 is harmed on its reporter's word only. If someone in fulfilment answers (inv): 15 after 2.5,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.impacted,walk 04,nothing holds it,missing,"not stated: harm unknown for every case. If the lines are held (inv): 1, order 5207",walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.impacted,walk 05,nothing holds it,missing,"up to 7, none named (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.affected,walk 01,nothing holds it,missing,380 (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.affected,walk 02,nothing holds it,missing,214 (inv): every order that entered ST2 since 11:40,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.affected,walk 03,nothing holds it,missing,37 (inv): every order in Paid at 16:20,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.affected,walk 04,nothing holds it,missing,19 (inv): the orders that reached Paid in the check's period with a line for item 17 or 23,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.affected,walk 05,nothing holds it,missing,"35: 31 paid, 4 shipped (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.missing_volume,walk 01,missing (derivable once Stage.expected_arrivals is held),missing,cannot be worked out,walk 01
+ImpactStatement.figure_basis,walk 01,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.figure_basis,walk 02,nothing holds it,missing,measured: M13 taken by hand (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.figure_basis,walk 03,nothing holds it,missing,measured: M14 taken by hand (inv); harm not measured. If someone in fulfilment answers (inv): FM114's test,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.figure_basis,walk 04,nothing holds it,missing,"the 3 units: the check's word, not measured here; the 19: listed from the ordering database (inv); harm: not measured. If the lines are held (inv): 5207 impacted, measured by M32's line; the 18 not affected, inferred: 5207's lines (17 by 2, 23 by 1) account for all 3 units, and no test was run per order",walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.figure_basis,walk 05,nothing holds it,missing,"the 35: listed from the ordering database (inv); the 7: estimated from M79's refused posts, an upper bound, not tied to orders",walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.window_start,walk 01,nothing holds it,missing,10:02 (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.window_start,walk 02,nothing holds it,missing,11:42 (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.window_start,walk 03,nothing holds it,missing,"not stated: with no bound, no case can be said to have failed e4; the oldest in Paid since 4 Dec (inv). If someone in fulfilment answers (inv): the oldest order nobody is preparing, Paid since 8 Dec",walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.window_start,walk 04,nothing holds it,missing,"not stated: after 9 Dec (inv), the last count",walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.window_start,walk 05,nothing holds it,missing,13:00 on the sender's word; 13:06 on M79 (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.window_end,walk 01,nothing holds it,missing,blank: ongoing (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.window_end,walk 02,nothing holds it,missing,blank: ongoing (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.window_end,walk 03,nothing holds it,missing,blank: ongoing (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.window_end,walk 04,nothing holds it,missing,"blank: the figures stand until corrected, and the condition can recur",walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.window_end,walk 05,nothing holds it,missing,blank: ongoing,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.not_affected,walk 01,nothing holds it,missing,orders already Submitted,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.not_affected,walk 02,nothing holds it,missing,placing orders (ST1); orders already Paid,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.not_affected,walk 03,nothing holds it,missing,ST1 and ST2; none of the 37 can be ruled out. If someone in fulfilment answers (inv): the 22 Paid orders being prepared,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.not_affected,walk 04,nothing holds it,missing,"the 19 orders' own status; every counted item but 17 and 23 (inv). If the lines are held (inv): also the other 18 orders, by inference (figure_basis)",walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.not_affected,walk 05,nothing holds it,missing,"every order's status; steps 1 to 9, 11 and 13",walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.breadth_and_trend,walk 01,missing (derivable once Location is held),missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.breadth_and_trend,walk 02,missing (derivable once Location is held),missing,"rising: M13 211 at 15:00, 219 at 15:10 (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.breadth_and_trend,walk 03,missing (derivable once Location is held),missing,rising: each order that reaches Paid joins (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.breadth_and_trend,walk 04,missing (derivable once Location is held),missing,every order reaching Paid passes L11; later orders for 17 and 23 are confirmed against 3 units not on the shelf,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.breadth_and_trend,walk 05,missing (derivable once Location and Move.step_id are held),missing,"L12 and L14 only, in F1; steady since 13:06 (inv)",walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.level,walk 01,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.level,walk 02,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.level,walk 03,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.level,walk 04,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.level,walk 05,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.fault_locus,walk 01,missing (derivable once ComponentFlow and Location are held),missing,"inside, read by a person",walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.fault_locus,walk 02,missing (derivable once ComponentFlow and Location are held),missing,"inside, read by a person",walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.fault_locus,walk 03,missing (derivable once ComponentFlow and Location are held),missing,not yet known (2.2),walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.fault_locus,walk 04,missing (derivable once ComponentFlow and Location are held),missing,not yet known (2.2),walk 01; walk 02; walk 03; walk 04; walk 05
+ImpactStatement.fault_locus,walk 05,missing (derivable once ComponentFlow and Location are held),missing,"a third party's part within, read by a person: within F1's span, run by a third party",walk 01; walk 02; walk 03; walk 04; walk 05
+Location.incident_id,walk 01,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Location.incident_id,walk 02,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Location.incident_id,walk 03,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Location.incident_id,walk 04,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Location.incident_id,walk 05,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Location.component_id,walk 01,nothing holds it,missing,S05,walk 01; walk 02; walk 03; walk 04; walk 05
+Location.component_id,walk 02,nothing holds it,missing,S15,walk 01; walk 02; walk 03; walk 04; walk 05
+Location.component_id,walk 03,nothing holds it,missing,S17,walk 01; walk 02; walk 03; walk 04; walk 05
+Location.component_id,walk 04,nothing holds it,missing,"S07, unconfirmed",walk 01; walk 02; walk 03; walk 04; walk 05
+Location.component_id,walk 05,nothing holds it,missing,S18,walk 01; walk 02; walk 03; walk 04; walk 05
+Location.operation_name,walk 01,nothing holds it,missing,POST /api/orders,walk 01; walk 02; walk 03; walk 04
+Location.operation_name,walk 02,nothing holds it,missing,blank: the binding on S15 is not an operation,walk 01; walk 02; walk 03; walk 04
+Location.operation_name,walk 03,nothing holds it,missing,blank: S17 offers no operation; it should call S05's PUT /api/orders/ship,walk 01; walk 02; walk 03; walk 04
+Location.operation_name,walk 04,nothing holds it,missing,"OrderStatusChangedToPaidIntegrationEvent, unconfirmed",walk 01; walk 02; walk 03; walk 04
+Location.code_ref,walk 01,nothing holds it (location stops at the component),missing,"create-order validator or handler, told apart by FM79's test",walk 01; walk 02; walk 03; walk 04; walk 05
+Location.code_ref,walk 02,nothing holds it (location stops at the component),missing,queue Catalog not bound for OrderStatusChangedToAwaitingValidationIntegrationEvent (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+Location.code_ref,walk 03,nothing holds it (location stops at the component),missing,"none below the part: a person's act, recording the shipment",walk 01; walk 02; walk 03; walk 04; walk 05
+Location.code_ref,walk 04,nothing holds it (location stops at the component),missing,"the code FM139 cites, in its prose only",walk 01; walk 02; walk 03; walk 04; walk 05
+Location.code_ref,walk 05,nothing holds it (location stops at the component),missing,none below the part: the partner's endpoint,walk 01; walk 02; walk 03; walk 04; walk 05
+Location.mitigation_kind,walk 01,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Location.mitigation_kind,walk 02,nothing holds it,missing,"re-drive (FM29 > RM1), after RM3 restores the binding",walk 01; walk 02; walk 03; walk 04; walk 05
+Location.mitigation_kind,walk 03,nothing holds it,missing,re-drive (FM114 > RM14),walk 01; walk 02; walk 03; walk 04; walk 05
+Location.mitigation_kind,walk 04,nothing holds it,missing,correct the record: none of the register's remedy kinds,walk 01; walk 02; walk 03; walk 04; walk 05
+Location.mitigation_kind,walk 05,nothing holds it,missing,"act through the third party, then resend: no remedy in the register",walk 01; walk 02; walk 03; walk 04; walk 05
+Communication.incident_id,walk 01,maintained elsewhere: incident communications,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Communication.incident_id,walk 02,maintained elsewhere: incident communications,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Communication.incident_id,walk 03,maintained elsewhere: incident communications,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Communication.incident_id,walk 04,maintained elsewhere: incident communications,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Communication.incident_id,walk 05,maintained elsewhere: incident communications,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Communication.audience,walk 01,maintained elsewhere: incident communications,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Communication.audience,walk 02,maintained elsewhere: incident communications,maintained elsewhere,the manager who asked (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+Communication.audience,walk 03,maintained elsewhere: incident communications,maintained elsewhere,"the reporter of 4931; the buyers of the other 36 in Paid not told (inv). If someone in fulfilment answers (inv): 14 of them impacted, not told",walk 01; walk 02; walk 03; walk 04; walk 05
+Communication.audience,walk 04,maintained elsewhere: incident communications,maintained elsewhere,"the count's sender, not named; the incident's leads; no business owner of stock named",walk 01; walk 02; walk 03; walk 04; walk 05
+Communication.audience,walk 05,maintained elsewhere: incident communications,maintained elsewhere,the partner that gave notice (inv); the incident's leads,walk 01; walk 02; walk 03; walk 04; walk 05
+Communication.sent_at,walk 01,maintained elsewhere: incident communications,maintained elsewhere,-,walk 01; walk 02
+Communication.sent_at,walk 02,maintained elsewhere: incident communications,maintained elsewhere,-,walk 01; walk 02
+Communication.statement_id,walk 01,nothing holds it (the statement has no store),missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Communication.statement_id,walk 02,nothing holds it (the statement has no store),missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Communication.statement_id,walk 03,nothing holds it (the statement has no store),missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Communication.statement_id,walk 04,nothing holds it (the statement has no store),missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Communication.statement_id,walk 05,nothing holds it (the statement has no store),missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Problem.id,walk 01,maintained elsewhere: problem records,maintained elsewhere,-,walk 01
+Problem.ci_id,walk 01,maintained elsewhere: problem records,maintained elsewhere,no CI to raise it against,walk 01; walk 02; walk 03; walk 04; walk 05
+Problem.ci_id,walk 02,maintained elsewhere: problem records,maintained elsewhere,no CI to raise it against,walk 01; walk 02; walk 03; walk 04; walk 05
+Problem.ci_id,walk 03,maintained elsewhere: problem records,maintained elsewhere,no CI to raise it against,walk 01; walk 02; walk 03; walk 04; walk 05
+Problem.ci_id,walk 04,maintained elsewhere: problem records,maintained elsewhere,no CI to raise it against,walk 01; walk 02; walk 03; walk 04; walk 05
+Problem.ci_id,walk 05,maintained elsewhere: problem records,maintained elsewhere,no CI to raise it against,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentProblem.incident_id,walk 01,maintained elsewhere: problem records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentProblem.incident_id,walk 02,maintained elsewhere: problem records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentProblem.incident_id,walk 03,maintained elsewhere: problem records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentProblem.incident_id,walk 04,maintained elsewhere: problem records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentProblem.incident_id,walk 05,maintained elsewhere: problem records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentProblem.problem_id,walk 01,maintained elsewhere: problem records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentProblem.problem_id,walk 02,maintained elsewhere: problem records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentProblem.problem_id,walk 03,maintained elsewhere: problem records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentProblem.problem_id,walk 04,maintained elsewhere: problem records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentProblem.problem_id,walk 05,maintained elsewhere: problem records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+Role.name,walk 01,"nothing holds it: the method defines no roles (THINKING.md section 8, known gaps)",missing,-,walk 01
+Role.duty,walk 01,nothing holds it,missing,-,walk 01
+IncidentRole.incident_id,walk 01,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.incident_id,walk 02,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.incident_id,walk 03,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.incident_id,walk 04,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.incident_id,walk 05,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.role,walk 01,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.role,walk 02,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.role,walk 03,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.role,walk 04,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.role,walk 05,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.who,walk 01,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.who,walk 02,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.who,walk 03,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.who,walk 04,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.who,walk 05,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+HealthQuestion.arrival_id,walk 02,nothing holds it: the register keeps no record of a question,missing,-,walk 02; stage 3 close
+HealthQuestion.flow_id,walk 02,nothing holds it,missing,F1,walk 02
+Arrival.party_id,walk 02,nothing holds it,missing,a manager (inv),walk 02; walk 03; walk 04; walk 05; stage 3 close
+Arrival.arrived_at,walk 02,nothing holds it,missing,15:00 (inv),walk 02; walk 03; walk 04; walk 05; stage 3 close
+HealthQuestion.answer,walk 02,nothing holds it,missing,not OK,walk 02
+HealthQuestion.reason,walk 02,nothing holds it,missing,211 orders stuck in AwaitingValidation since 11:40 (inv),walk 02
+Arrival.incident_id,walk 02,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05; stage 3 close
+State.id,walk 02,"nothing holds a state id: lifecycle.csv names each state within its flow, the alternate key (flow_id; name)",missing,-,walk 02
+State.flow_id,walk 02,"lifecycle.flow, beside the states each row names",exists,F1,walk 02
+State.name,walk 02,lifecycle.from_state; lifecycle.to_state,exists,Submitted; AwaitingValidation; StockConfirmed; Paid; Shipped; Cancelled,walk 02; walk 03; walk 04; walk 05
+State.name,walk 03,lifecycle.from_state; lifecycle.to_state,exists,Paid; Shipped,walk 02; walk 03; walk 04; walk 05
+State.name,walk 04,lifecycle.from_state; lifecycle.to_state,exists,Paid; Shipped,walk 02; walk 03; walk 04; walk 05
+State.name,walk 05,lifecycle.from_state; lifecycle.to_state,exists,Paid; Shipped,walk 02; walk 03; walk 04; walk 05
+State.stage_id,walk 02,nothing holds it as a column: stages.entry and stages.exit name states in prose; M10's query lists ST2's three,missing,"ST2: Submitted, AwaitingValidation, StockConfirmed (read from M10)",walk 02; walk 03
+State.stage_id,walk 03,nothing holds it as a column: stages.entry and stages.exit name states in prose,missing,"Paid in ST3, read from stages.entry",walk 02; walk 03
+State.visible_to_customer,walk 03,"nothing holds it: the register says a buyer's orders are listed by OrderNumber (flows.csv source), not what either front end shows; deferred: one per state and channel",missing,"not known for Paid in WebApp (S02) or ClientApp (S03), nor whether either shows that a Paid order is late",walk 03; walk 04; walk 05
+State.visible_to_customer,walk 04,nothing holds it; deferred: one per state and channel,missing,not known; step 9 does not change the state,walk 03; walk 04; walk 05
+State.visible_to_customer,walk 05,nothing holds it; deferred: one per state and channel,missing,not known; steps 10 and 12 do not change the state,walk 03; walk 04; walk 05
+Report.arrival_id,walk 03,nothing holds it: the register keeps no record of a report,missing,-,walk 03; stage 3 close
+Arrival.party_id,walk 03,nothing holds it,missing,the customer who placed order 4931,walk 02; walk 03; walk 04; walk 05; stage 3 close
+Arrival.arrived_at,walk 03,nothing holds it,missing,16:10 (inv),walk 02; walk 03; walk 04; walk 05; stage 3 close
+Report.words,walk 03,nothing holds it,missing,"'I paid but my order never shipped', order number 4931 (inv)",walk 03
+Report.case_key,walk 03,nothing holds it,missing,"4931, found by its order number (Case.id). The correlation-id route is missing in eShop: the x-requestid is kept in ordering.requests with no link to the order (flows.csv case_identifier)",walk 03
+Arrival.incident_id,walk 03,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05; stage 3 close
+Report.answer,walk 03,nothing holds it,missing,'Your order is paid and has waited since 11 Dec for someone to ship it' (inv); no ship date can be given,walk 03
+Report.answered_at,walk 03,nothing holds it,missing,-,walk 03
+IncidentCase.incident_id,walk 03,nothing holds it: the register keeps no list of an incident's cases,missing,-,walk 03; walk 04; walk 05
+IncidentCase.incident_id,walk 04,nothing holds it: the register keeps no list of an incident's cases,missing,-,walk 03; walk 04; walk 05
+IncidentCase.incident_id,walk 05,nothing holds it: the register keeps no list of an incident's cases,missing,-,walk 03; walk 04; walk 05
+IncidentCase.case_key,walk 03,nothing holds it: the register keeps no list of an incident's cases,missing,-,walk 03; walk 04; walk 05
+IncidentCase.case_key,walk 04,nothing holds it: the register keeps no list of an incident's cases,missing,-,walk 03; walk 04; walk 05
+IncidentCase.case_key,walk 05,nothing holds it: the register keeps no list of an incident's cases,missing,-,walk 03; walk 04; walk 05
+IncidentCase.harm,walk 03,nothing holds it,missing,"all 37: affected, harm unknown, as no one can be asked (2.5); 4931's harm rests on its reporter's word (Report.words), not on its record. If someone in fulfilment answers (inv): 15 impacted, 22 not affected",walk 03; walk 04; walk 05
+IncidentCase.harm,walk 04,nothing holds it,missing,"all 19: affected, harm unknown. If the lines are held (inv): 5207 impacted, on its failure line with FM139 ruled in; the other 18 not affected, by inference: 5207's lines account for all 3 units the check found (ImpactStatement.figure_basis)",walk 03; walk 04; walk 05
+IncidentCase.harm,walk 05,nothing holds it,missing,"no rows: none of the 35 can be named as harmed or cleared; up to 7 estimated. If the partner lists the ids it never received (inv): 3 impacted, on its word",walk 03; walk 04; walk 05
+IncidentCase.harm_as_of,walk 03,nothing holds it,missing,"16:20 (inv), when M14 was taken",walk 03; walk 04; walk 05
+IncidentCase.harm_as_of,walk 04,nothing holds it,missing,17 Dec 10:05 (inv),walk 03; walk 04; walk 05
+IncidentCase.harm_as_of,walk 05,nothing holds it,missing,13:55 (inv),walk 03; walk 04; walk 05
+IncidentCase.failure_mode_id,walk 03,nothing holds it,missing,"blank for all 37: FM114's test needs an answer from someone the model cannot name. If someone in fulfilment answers (inv): FM114 for the 15, in the incident's notes only",walk 03; walk 04; walk 05
+IncidentCase.failure_mode_id,walk 04,nothing holds it,missing,blank for all 19: FM139 left open. If the lines are held (inv): FM139 for 5207,walk 03; walk 04; walk 05
+IncidentCase.failure_mode_id,walk 05,nothing holds it,missing,-,walk 03; walk 04; walk 05
+IncidentCaseFinding.incident_id,walk 03,nothing holds it: the register keeps no list of an incident's cases,missing,-,walk 03; walk 04
+IncidentCaseFinding.incident_id,walk 04,nothing holds it: the register keeps no list of an incident's cases,missing,-,walk 03; walk 04
+IncidentCaseFinding.case_key,walk 03,nothing holds it: the register keeps no list of an incident's cases,missing,-,walk 03; walk 04
+IncidentCaseFinding.case_key,walk 04,nothing holds it: the register keeps no list of an incident's cases,missing,-,walk 03; walk 04
+IncidentCaseFinding.found_how,walk 03,nothing holds it,missing,"4931: reported, and counted by M14; the other 36: counted by M14 (inv). If someone in fulfilment answers (inv): 15 also listed by FM114's test, 4931 among them",walk 03; walk 04
+IncidentCaseFinding.found_how,walk 04,nothing holds it,missing,all 19: listed from the items the check named,walk 03; walk 04
+IncidentCaseFinding.check_id,walk 04,nothing holds it,missing,"the stock count to 16 Dec (inv), for all 19",walk 04
+IncidentCaseFinding.check_sequence,walk 04,nothing holds it,missing,"1 (item 17) for orders with a line for item 17, 5207 among them; 2 (item 23) for the rest (inv)",walk 04
+Item.id,walk 04,"maintained elsewhere: catalog database (catalogdb ""Catalog"" rows); the register names items only inside measures' counting text (M24)",maintained elsewhere,items 17 and 23 (inv),walk 04
+BusinessCheck.arrival_id,walk 04,nothing holds it: the register keeps no record of a business check,missing,the stock count to 16 Dec (inv),walk 04; stage 3 close
+BusinessCheck.what_compared,walk 04,nothing holds it,missing,the catalogue's stock figures (AvailableStock) against the units on the shelf (inv),walk 04
+Arrival.party_id,walk 04,nothing holds it,missing,not named: who counts stock is not in the register,walk 02; walk 03; walk 04; walk 05; stage 3 close
+Arrival.arrived_at,walk 04,nothing holds it,missing,17 Dec 09:30 (inv),walk 02; walk 03; walk 04; walk 05; stage 3 close
+BusinessCheck.covers_from,walk 04,nothing holds it,missing,"9 Dec, the last count (inv)",walk 04
+BusinessCheck.covers_to,walk 04,nothing holds it,missing,16 Dec 18:00 (inv),walk 04
+Arrival.incident_id,walk 04,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05; stage 3 close
+CheckFinding.check_id,walk 04,nothing holds it,missing,-,walk 04
+CheckFinding.sequence,walk 04,nothing holds it,missing,1; 2 (inv),walk 04
+CheckFinding.names,walk 04,nothing holds it,missing,'item 17'; 'item 23' (inv),walk 04
+CheckFinding.item_id,walk 04,nothing holds it,missing,17; 23 (inv),walk 04
+CheckFinding.case_key,walk 04,nothing holds it,missing,"blank: the findings name items, not orders",walk 04
+CheckFinding.recorded,walk 04,nothing holds it,missing,item 17: 14; item 23: 6 (inv),walk 04
+CheckFinding.found,walk 04,nothing holds it,missing,item 17: 12; item 23: 5 (inv),walk 04
+OutcomeTerm.id,walk 04,nothing holds it: steps.right_outcome states the outcome in prose,missing,one term for step 9,walk 04
+OutcomeTerm.step_id,walk 04,nothing holds it,missing,9,walk 04; walk 05
+OutcomeTerm.step_id,walk 05,nothing holds it,missing,10; 12: none held,walk 04; walk 05
+OutcomeTerm.compares,walk 04,nothing holds it as a term; steps.right_outcome states it in prose,missing,each item's AvailableStock reduced by its units,walk 04
+OutcomeTerm.expected_from,walk 04,nothing holds it; case-attributes.csv names the order's items and units,missing,"the order's lines (CaseLine): ordering.""orderItems"" ProductId and Units",walk 04
+OutcomeTerm.actual_from,walk 04,"nothing holds it: the handler keeps no record of the quantity it applied (measure-gaps.csv, step 9, 'was its outcome right': no record)",missing,"blank; M32 records only an outright failure, as a log line",walk 04; walk 05
+OutcomeTerm.actual_from,walk 05,"nothing holds it: nothing records which subscriptions were posted for an order or what each answered (measure-gaps.csv, step 10, 'was its outcome right': no record)",missing,blank; M119 and M120 record only a handler that failed outright,walk 04; walk 05
+CaseLine.case_key,walk 04,"maintained elsewhere: application database (ordering.""orderItems""); named in case-attributes.csv",maintained elsewhere,"5207 (inv), and each of the other 18",walk 04
+CaseLine.item_id,walk 04,"maintained elsewhere: application database (ordering.""orderItems""); named in case-attributes.csv",maintained elsewhere,"5207: items 17, 23 and 8 (inv)",walk 04
+CaseLine.units,walk 04,"maintained elsewhere: application database (ordering.""orderItems""); named in case-attributes.csv",maintained elsewhere,"5207: 2, 1 and 1 (inv)",walk 04
+OutcomeComparison.case_key,walk 04,nothing holds it,missing,"5207 (inv), and each of the other 18",walk 04
+OutcomeComparison.term_id,walk 04,nothing holds it,missing,-,walk 04
+OutcomeComparison.item_id,walk 04,nothing holds it,missing,"5207: items 17, 23 and 8 (inv)",walk 04
+OutcomeComparison.expected,walk 04,"missing (derivable once OutcomeTerm.expected_from is held): from the order's lines in the application database (ordering.""orderItems"")",missing,5207: 17 down by 2; 23 down by 1; 8 down by 1 (inv),walk 04
+OutcomeComparison.actual,walk 04,nothing holds it,missing,"blank for all 19: not recorded. If the dashboard still holds M32's lines (inv): still blank, as 5207's failure line says its reduction failed, not how many units were applied",walk 04
+OutcomeComparison.actual_as_of,walk 04,nothing holds it,missing,-,walk 04
+OutcomeComparison.right,walk 04,missing (derivable once OutcomeComparison.actual is held),missing,"unknown for all 19, on both paths: actual is blank",walk 04
+DependencyNotice.arrival_id,walk 05,nothing holds it: the register keeps no record of a notice,missing,-,walk 05; stage 3 close
+Arrival.party_id,walk 05,nothing holds it,missing,the partner that receives the posts (inv); the register names no subscriber,walk 02; walk 03; walk 04; walk 05; stage 3 close
+Arrival.arrived_at,walk 05,nothing holds it,missing,"13:40, 17 Dec (inv)",walk 02; walk 03; walk 04; walk 05; stage 3 close
+DependencyNotice.words,walk 05,nothing holds it,missing,'degraded service from 13:00' (inv),walk 05
+DependencyNotice.says_from,walk 05,nothing holds it,missing,13:00 (inv),walk 05
+DependencyNotice.sender_reference,walk 05,nothing holds it,missing,"the partner's own incident reference, if its notice gives one (inv: none given)",walk 05
+Arrival.incident_id,walk 05,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05; stage 3 close
+Hop.caller_id,walk 05,"subjects.from_id of R22, tied to the hop by R22's step_hint and operation",exists,S11 for hop 3 of L12 and of L14,walk 05
+Hop.callee_id,walk 05,"subjects.to_id of R22, tied to the hop by R22's step_hint and operation",exists,S18 for hop 3 of L12 and of L14,walk 05
+ComponentCall.caller_id,walk 05,subjects.from_id (R22),exists,S11,walk 05
+ComponentCall.callee_id,walk 05,subjects.to_id (R22),exists,S18,walk 05
+NoticeComponent.notice_id,walk 05,nothing holds it: the register keeps no record of a notice,missing,-,walk 05
+NoticeComponent.component_id,walk 05,nothing holds it,missing,"S18, matched by the responder from the sender (inv); the notice names one part",walk 05
+Subscription.id,walk 05,maintained elsewhere: webhooks database,maintained elsewhere,not read for the walk; the notifying partner's is one (inv),walk 05
+Subscription.component_id,walk 05,maintained elsewhere: webhooks database; subjects S18 stands for every URL a subscriber registered,maintained elsewhere,"S18, for every subscription",walk 05
+Subscription.event_type,walk 05,maintained elsewhere: webhooks database,maintained elsewhere,OrderPaid or OrderShipped: every subscription of a type receives every order (L12 if_not),walk 05
+Subscription.is_third_party,walk 05,"nothing holds it: the webhooks database keeps the URL a subscriber registered, not who runs it",missing,"the notifying partner's: a third party (inv); set-aside.csv says the AppHost runs a receiver of its own, so a subscriber can be ours",walk 05
+SubscriptionPost.case_key,walk 05,"nothing holds it: nothing records which subscriptions were posted for an order or what each answered (measure-gaps.csv, step 10, 'was its outcome right': no record)",missing,-,walk 05
+SubscriptionPost.subscription_id,walk 05,"nothing holds it: nothing records which subscriptions were posted for an order or what each answered (measure-gaps.csv, step 10, 'was its outcome right': no record)",missing,-,walk 05
+SubscriptionPost.outcome,walk 05,"nothing holds it: nothing records which subscriptions were posted for an order or what each answered (measure-gaps.csv, step 10, 'was its outcome right': no record)",missing,"unknown for every post of the 35; M79 counts attempts, retries included, across all subscribers: 7 server errors and no client errors (inv), tied to no post",walk 05
+SubscriptionPost.answered_at,walk 05,"nothing holds it: nothing records which subscriptions were posted for an order or what each answered (measure-gaps.csv, step 10, 'was its outcome right': no record)",missing,-,walk 05
+Arrival.arrival_id,stage 3 close,nothing holds arrivals as one set; monitoring holds alerts only,missing,-,stage 3 close
+Arrival.kind,stage 3 close,"nothing holds it for arrivals; the incident record holds the incident's way in, entered by hand",missing,-,stage 3 close
+Arrival.incident_id,stage 3 close,"monitoring and the incident record, for alerts only; nothing holds it for a question, report, check or notice",missing,-,walk 01; walk 02; walk 03; walk 04; walk 05; stage 3 close
+Arrival.arrived_at,stage 3 close,"nothing in the register holds it: alerts.csv holds alert definitions, not firings; nothing holds it for a question, report, check or notice",missing,-,walk 02; walk 03; walk 04; walk 05; stage 3 close
+Arrival.party_id,stage 3 close,"nothing holds it: arrivals other than alerts are not recorded, and no register of parties exists",missing,-,walk 02; walk 03; walk 04; walk 05; stage 3 close
+Party.party_id,stage 3 close,"nothing holds parties as one set. Customers are held elsewhere as buyers in the ordering store (case-attributes.csv F1, Buyer); a webhook subscriber only as the URL it registered, in the webhooks database (subjects.csv S18); teams are proposed, not named (subjects.csv owner column)",missing,-,stage 3 close
+Party.name,stage 3 close,as for Party.party_id: no one record; the register names no subscriber and no team,missing,"the customer who placed order 4931 (walk 03); the partner that receives the posts (inv, walk 05); the team that deploys the eShop AppHost (proposed)",stage 3 close
+Party.kind,stage 3 close,nothing holds it,missing,"customer; partner (webhook subscriber); our own staff (the team that deploys the eShop AppHost, proposed; fulfilment staff, subjects.csv S17)",stage 3 close
+Party.contact_ref,stage 3 close,"nothing holds it: subjects.csv says 'no source names one' for the subscriber (S18) and for the on-call (S10); a customer's sign-in identity is in the identity store, set aside as out of scope (set-aside.csv), and whether it holds a usable contact was not read",missing,-,stage 3 close
+Party.maintained_where,stage 3 close,nothing holds it,missing,-,stage 3 close
+Alert.arrival_id,stage 3 close,monitoring (the alert's own id); nothing holds it as an arrival,maintained elsewhere,-,walk 01; stage 3 close
+HealthQuestion.arrival_id,stage 3 close,nothing holds it: the register keeps no record of a question,missing,-,walk 02; stage 3 close
+Report.arrival_id,stage 3 close,nothing holds it: the register keeps no record of a report,missing,-,walk 03; stage 3 close
+Report.on_behalf_of,tabletop 01,nothing holds it: the register keeps no record of a report,missing,"the customers calling and chatting to customer service, relayed by its team lead on shift (inv)",tabletop 01
+BusinessCheck.arrival_id,stage 3 close,nothing holds it: the register keeps no record of a business check,missing,-,walk 04; stage 3 close
+DependencyNotice.arrival_id,stage 3 close,nothing holds it: the register keeps no record of a notice,missing,-,walk 05; stage 3 close
+Incident.way_in,stage 3 close,not derivable: Incident.opened_by and Arrival.kind not held (the incident record holds a way in entered by hand),missing,-,walk 01; walk 03; walk 04; walk 05; stage 3 close
+Incident.opened_by,stage 3 close,"nothing holds it: the incident record holds the way in as a word, not which arrival opened it; arrivals other than alerts are not recorded",missing,-,stage 3 close
+Incident.status,stage 5 views review,"maintained elsewhere: incident record (in that tool's own status values, which need not include 'closed as an event')",maintained elsewhere,-,stage 5 views review
+IncidentEntry.incident_id,stage 5 views review,"nothing holds it: the incident record keeps free notes (Incident.notes), not one entry per step answer",missing,-,stage 5 views review
+IncidentEntry.sequence,stage 5 views review,"nothing holds it: the incident record keeps free notes (Incident.notes), not one entry per step answer",missing,-,stage 5 views review
+IncidentEntry.kind,stage 5 views review,"nothing holds it: the incident record keeps free notes (Incident.notes), not one entry per step answer",missing,-,stage 5 views review
+IncidentEntry.method_step,stage 5 views review,"nothing holds it: the incident record keeps free notes (Incident.notes), not one entry per step answer",missing,-,stage 5 views review
+IncidentEntry.says,stage 5 views review,"nothing holds it: the incident record keeps free notes (Incident.notes), not one entry per step answer",missing,-,stage 5 views review
+IncidentEntry.status_after,stage 5 views review,"nothing holds it: the incident record keeps free notes (Incident.notes), not one entry per step answer",missing,-,stage 5 views review
+IncidentEntry.at,stage 5 views review,"nothing holds it: the incident record keeps free notes (Incident.notes), not one entry per step answer",missing,-,stage 5 views review
+IncidentEntry.by,stage 5 views review,"nothing holds it: the incident record keeps free notes (Incident.notes), not one entry per step answer",missing,-,stage 5 views review

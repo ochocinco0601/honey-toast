@@ -1,0 +1,20 @@
+step,factor,why,if_missing
+2.0,Counting in cases,"Where the affected cases stop (their last state) points to the step that did not complete, and slices are read from the cases","Use part 1's placement and the alert's own signal, marked as not read from cases; where cases stop stays unknown"
+2.0,Expectation,The symptom is written as expected against actual,"Write actual only; the expectation stays as part 1 left it (unstated, or put to a subject-matter expert)"
+2.0,Health of the parts,"The shape over time (step, spike, slope) and the start are read from the parts' signals",Use part 1's window; shape marked unknown
+2.1,Changes and known issues,Changes are in the change records,"Ask whoever owns the placed part what changed; mark ""changes not checked"" and keep 2.1 open as a hypothesis"
+2.1,Meaning,"To know which dependencies' changes count, the parts the placed step relies on must be known",Check changes to the placed part only; say that its dependencies were not checked
+2.2,Meaning,"The flow's edges, and the dependencies each placed step relies on, own and third parties'",Treat the edge as unknown; ask the sender of the cases whether what they sent matches what arrived
+2.2,Counting in cases,"To compare what was sent with what arrived, and to see whether the cases that arrived were handled as expected","Ask the sender for its count; without either count, where the part sits stays undetermined"
+2.2,Vantage,"A fault before our first step, or at a part a third party runs, is seen only from where the users or senders are","Note that such a fault can look like ""everything healthy"" on our side; ask the sender or the third party"
+2.2,Ownership and stakeholders,"To reach the sender, the supplier or the partner, and the owner of each dependency",Escalate to the incident's leads to find the contact; record the gap
+2.3,Known failure modes and their tests,The known failure modes and their tests for the steps placed and the parts implicated,"Skip to 2.4 and record ""no known tests for this step or part"" as a gap for 2.7"
+2.3,Changes and known issues,Known errors with a diagnosis are in the known-error records,Ask the owner of the placed part whether this has been seen before; mark unverified
+2.4,Meaning,"The map of levels (stage, step, component) and dependencies gives the search its structure","Search from what can be read: a service map, the code's calls, or the alert's own text; say the search had no map and may have missed a branch"
+2.4,Health of the parts,"Each level is judged healthy or not from the parts' signals (errors, latency, traffic, saturation)","Use where cases stop (counting in cases) to pick the step; if neither is there, escalate to the owner of the placed part with the search so far"
+2.4,Counting in cases,"Where cases stop narrows the search to a step, including failures the parts' health does not show (the request succeeded, the case failed)",Search on the parts' health only; say that a failure invisible to health checks may be missed
+2.5,Health of the parts,Most tests are read from the parts' signals,"Use tests that can be run on what is reachable (logs, code, a sender's count); mark each untested hypothesis open"
+2.7,Ownership and stakeholders,To know where problem management takes requests,Hand it to the incident's leads to raise
+2.A,Changes and known issues,A change that lines up is the commonest thing to roll back,"Do not roll back blind. A generic mitigation that does not depend on knowing the cause (route traffic away, drain, shed load) may still be handed to part 3"
+2.S,Ownership and stakeholders,"Ownership and on-call, including third parties, to know whom to escalate to",Escalate to whoever reported it and to the incident's leads
+2.S,Severity scheme,The major-incident threshold,As part 1: declare early

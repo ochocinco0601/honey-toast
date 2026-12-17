@@ -1,0 +1,8 @@
+way_in,walk,arrival_held_as,opens_on,moves_to,how,beside_every_step
+A monitor reports it,walk 01,Alert,V1,V2a,every step the alert's part serves (up from the part),V0
+An affected party reports it,walk 03,Report,V1,V3; V2a,"V3 places the case named (its state and stage), then out to the others in its state; V2a marks its step",V0
+Technical staff notice,none (untested),Arrival only: no subtype holds what they looked at,V1,V2a,"from what they looked at, up to the step",V0
+"A supplier, partner or dependency gives notice",walk 05,DependencyNotice,V1,V2a,"at the part it is matched to, and every step that part serves (out from the dependency)",V0
+A change is suspected,none (untested),Arrival only: no subtype holds the change named,V1,V3; V2a,"the symptom first: V3 places the cases the arrival describes (their state and stage), V2a marks their steps; the change named is one hypothesis for 2.1 (V4), not the placement",V0
+A business check finds mismatches after the fact,walk 04,BusinessCheck,V1,V3; V2a,V3 on the items and cases the findings name; V2a marks their steps,V0
+Someone asks for the health of a flow,walk 02,HealthQuestion,V1,V2a,"on the flow named (down from the flow); its stages' health is read on V2b, from step 2.4",V0

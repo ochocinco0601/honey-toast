@@ -1,0 +1,32 @@
+field,value,invented
+Change.id,CHG-4462; CHG-4468; CHG-4471; CHG-4473,yes
+Change.component_id,CHG-4462: S15 Event bus (eventbus). CHG-4468: S02 WebApp (webapp). CHG-4471: S07 Catalog API (catalog-api). CHG-4473: S08 Payment Processor (payment-processor),yes
+Change.time,CHG-4462: yesterday 16:20. CHG-4468: today 09:15. CHG-4471: today 13:30:10 to 13:32:05 (revision r23 active 13:32:05). CHG-4473: today 13:52:10 to 13:52:31 (revision r15 active 13:52:31),yes
+Change.kind,"CHG-4462: maintenance (RabbitMQ container restarted for patching). CHG-4468: release (styling of the orders page). CHG-4471: release ('Catalogue content release: new product descriptions and images; no change to stock or price logic'). CHG-4473: configuration, standard pre-approved ('Align payment-processor app settings with the shared settings file; no code change'; 6 keys touched, list not attached)",yes
+KnownError.id,KE-031,yes
+KnownError.component_id,KE-031: S07 Catalog API,yes
+KnownError.diagnosis,"KE-031: during a catalog-api revision swap, GET /api/catalog/items/by may answer 503 for up to 2 minutes, so a checkout can fail in front of the customer, who can retry. Workaround: none needed. No known errors are recorded for any other part of the flow",yes
+CI.id,"CI-1101 webapp; CI-1104 ordering-api; CI-1105 order-processor; CI-1106 catalog-api; CI-1107 payment-processor; CI-1108 basket-api; CI-1112 postgres (orderingdb, catalogdb); CI-1115 eventbus",yes
+Component.ci_id,S02 CI-1101; S05 CI-1104; S06 CI-1105; S07 CI-1106; S08 CI-1107; S09 CI-1108; S12 and S13 CI-1112; S15 CI-1115,yes
+Component.owner,"S05 Ordering API, S06 Order Processor, S08 Payment Processor: order platform team. S07 Catalog API: catalog team. S02 WebApp, S09 Basket API: storefront team. S12/S13 postgres, S15 Event bus: platform operations. (The register proposes one team that deploys the AppHost for all; this split is the scenario's)",yes
+Component.on_call,Order platform team on-call; catalog team on-call; storefront team on-call; platform operations on-call. Each reached through the paging tool by team name,yes
+Component.criticality,"S05, S08, S12, S15: critical (order acceptance stops or fails without them). S06, S07, S02: critical. S09: high. S13: critical",yes
+Component.is_third_party,None of the parts in play: S02 to S16 are all run by us. (S18 Webhook subscriber endpoint is not in play),yes
+Expectation.objective,"e3 (ST2 Accept the order): 99% of orders leave acceptance within 2 minutes of OrderDate, as Paid or as a legitimate cancellation (lack of stock or the customer's request); payment-failed cancellations below 1% of orders entering acceptance in any hour. e2 (ST1): no checkout that reaches Ordering API ends with no order",yes
+Stage.expected_arrivals,"ST1 and ST2: about 58 orders an hour on a weekday afternoon (13:00 to 17:00), 50 to 62 by hour",yes
+Stage.period,one hour,yes
+Baseline.method,"Same weekday last week, same clock hour, for arrivals (M01) and payments (M26). Trailing 28 days for M28/M93 (payment-failed cancellations), M25 (lack of stock) and M29 (customer request)",yes
+Baseline.normal_failure_rate,M28/M93 payment failed: 0 an hour (0 in 28 days). M25 lack of stock: 1 to 2 an hour (about 2% of orders). M29 customer request: 0. M300 checkouts with no order: 0. M108 catalog items route: under 0.1% errors outside revision swaps. M13 past the time limit: 0,yes
+ImpactStatement.missing_volume,None to report while arrivals stay within the baseline: computed as Stage.expected_arrivals for the window minus the arrivals read (M01),yes
+State.visible_to_customer,"WebApp's orders list shows every order with its status and total (flow register promise, WebApp/Components/Pages/User/Orders.razor:25). So Submitted, AwaitingValidation, StockConfirmed, Paid, Cancelled and Shipped are each visible as a status. The cancellation reason (Description) is not shown",yes
+FailureMode.customer_told,"For the modes of stage ST2's moves (L03 to L07): a mode that cancels the order (a stock rejection at step 5; a payment decision that fails, at step 7): the customer sees the order as Cancelled in the orders list, with no message, email or reason. A mode that strands or delays the order (a lost, unread or failed message; a slow consumer; a failed act; a database or broker outage): the customer sees the order stay at its last status and is not told",yes
+SeverityScheme.id,"SEV-SCHEME-01: priority P1 to P4 from impact (wide, significant, moderate, minor) and urgency (high, medium, low): wide or significant impact with high urgency is P1; significant with medium, or moderate with high, is P2; moderate with medium is P3; else P4. Impact is wide when a main-path stage fails for all cases or more than 50 cases in an hour",yes
+SeverityScheme.major_threshold,"Declare a major incident when any of: customers can see the failure and it is ongoing; 50 or more orders lost, failed or cancelled in error in an hour; a second team is needed; 30 minutes of concentrated work without a location",yes
+Role.name,responder; incident commander; communications lead; part owner,yes
+Role.duty,"responder: runs triage (parts 1 and 2) and states the location. Incident commander: owns the incident once declared major, decides mitigations, approves rollbacks with the part owner. Communications lead: sends and keeps current the impact statement to its audiences. Part owner: the on-call of the team that owns the implicated part; acts on it",yes
+IncidentRole.who (in play),"Responder: an agent playing the exercise, supervised by a person. Incident commander: the duty incident manager, reached by paging 'incident-commander'. Communications lead: assigned by the incident commander on declaration. Part owners: per Component.on_call",yes
+Party.party_id,P01; P02; P03; P04; P05; P06; P07,yes
+Party.name,P01 customer service team lead on shift; P02 order platform team on-call; P03 catalog team on-call; P04 platform operations on-call; P05 storefront team on-call; P06 duty incident manager; P07 business owner of online ordering,yes
+Party.kind,"P01, P07: our own staff (business). P02 to P06: our own staff (technology). The customers who placed orders are parties too (customer), reached only through customer service",yes
+Party.contact_ref,"P01: operations chat channel. P02 to P05: paging tool, by team name. P06: paging tool, 'incident-commander'. P07: phone, via P06",yes
+Party.maintained_where,Team directory and paging tool rota,yes
