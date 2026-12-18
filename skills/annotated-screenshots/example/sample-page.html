@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Order queue</title>
+<style>
+body{font:14px/1.45 system-ui,sans-serif;margin:0;color:#1d2330;background:#fff}
+header{display:flex;align-items:center;gap:24px;padding:14px 24px;border-bottom:1px solid #d9dde5}
+header h1{font-size:18px;margin:0}
+nav a{margin-right:16px;color:#2457c5;text-decoration:none}
+nav a.on{color:#1d2330;font-weight:600}
+main{padding:20px 24px;max-width:760px}
+#tiles{display:flex;gap:16px;margin-bottom:20px}
+.tile{border:1px solid #d9dde5;border-radius:6px;padding:12px 16px;min-width:180px}
+.tile b{display:block;font-size:26px}
+.tile.warn{border-color:#d08a00;background:#fff8e8}
+#filters{margin-bottom:12px;display:flex;gap:12px;align-items:center}
+select,input{font:inherit;padding:4px 6px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #e4e7ee}
+th{font-size:12px;text-transform:uppercase;color:#5b6475}
+.st{font-size:12px;font-weight:600;padding:1px 7px;border-radius:3px;color:#fff}
+.st.ok{background:#2e7d32}.st.wait{background:#b26a00}.st.fail{background:#c62828}
+</style>
+<header><h1>Order queue</h1>
+<nav><a class="on" href="#">Queue</a><a href="#">Shipped</a><a href="#">Returns</a><a href="#">Settings</a></nav></header>
+<main>
+<div id="tiles">
+<div class="tile"><span>Orders waiting</span><b>42</b></div>
+<div class="tile warn" id="oldest"><span>Oldest waiting</span><b>3 h 10 min</b></div>
+<div class="tile"><span>Failed today</span><b>3</b></div>
+</div>
+<div id="filters"><label>Status <select><option>All</option></select></label><label>Search <input placeholder="Order number"></label></div>
+<table id="t">
+<thead><tr><th>Order</th><th>Placed</th><th>Status</th><th>Waiting for</th><th>Assigned to</th></tr></thead>
+<tbody>
+<tr><td>A-1042</td><td>09:12</td><td><span class="st wait">Waiting</span></td><td>Payment check</td><td>—</td></tr>
+<tr id="failed"><td>A-1043</td><td>09:15</td><td><span class="st fail">Failed</span></td><td>Address check</td><td>—</td></tr>
+<tr><td>A-1044</td><td>09:31</td><td><span class="st wait">Waiting</span></td><td>Stock check</td><td>Packing team</td></tr>
+<tr><td>A-1045</td><td>09:40</td><td><span class="st ok">Ready</span></td><td>—</td><td>Packing team</td></tr>
+<tr><td>A-1046</td><td>10:02</td><td><span class="st wait">Waiting</span></td><td>Payment check</td><td>—</td></tr>
+</tbody></table>
+</main>

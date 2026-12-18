@@ -1,0 +1,88 @@
+{
+  "title": "Order queue, marked up",
+  "question": "Can a support lead see which orders need action now?",
+  "version": "v1 · sample-page.html in this folder, captured at 1102 CSS pixels wide",
+  "scale": 1.25,
+  "shots": [
+    {
+      "heading": "Order queue",
+      "source": "sample-page.html in this folder",
+      "image": "order-queue.png",
+      "alt": "The order queue page: three summary tiles above a table of five orders",
+      "callouts": [
+        {
+          "n": 1,
+          "box": [
+            25,
+            19,
+            842,
+            105
+          ],
+          "title": "Summary tiles",
+          "text": "Two of three tiles concern orders that need action.",
+          "parts": [
+            {
+              "n": "1a",
+              "box": [
+                313,
+                19,
+                268,
+                105
+              ],
+              "title": "Oldest waiting",
+              "text": "Shown in amber. No stated threshold for amber.",
+              "stamp": "top"
+            },
+            {
+              "n": "1b",
+              "box": [
+                599,
+                19,
+                268,
+                105
+              ],
+              "title": "Failed today",
+              "text": "Shows 3. The table lists 1 failed order.",
+              "stamp": "top"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "box": [
+            25,
+            286,
+            950,
+            44
+          ],
+          "title": "Failed order A-1043",
+          "text": "Marked only by a red badge. Not sorted to the top."
+        },
+        {
+          "n": 3,
+          "box": [
+            490,
+            203,
+            254,
+            261
+          ],
+          "title": "Waiting for",
+          "text": "Names the check each order waits on: payment, address or stock.",
+          "stamp": "bottom"
+        },
+        {
+          "n": 4,
+          "box": [
+            744,
+            203,
+            231,
+            261
+          ],
+          "title": "Assigned to",
+          "text": "Empty for 3 of 5 orders, including the failed order.",
+          "stamp": "right"
+        }
+      ]
+    }
+  ]
+}
