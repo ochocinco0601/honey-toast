@@ -89,7 +89,7 @@ VIEWS = [
      "Is there a change, a known error, an open incident or a planned event that explains it?",
      ["0", "2", "2.1"],
      ["Change", "KnownError", "Component", "CI", "Move", "Remedy", "Expectation", "DependencyNotice",
-      "CheckFinding", "ComponentCall", "MoveComponent", "Incident"],
+      "CheckFinding", "ComponentCall", "MoveComponent", "Incident", "IncidentChange"],
      ["MeasureObservation.value", "Stage.expected_arrivals", "Baseline.method"],
      "none",
      "Change and deploy events on the incident timeline (PagerDuty Change Events, FireHydrant, incident.io); "
@@ -99,7 +99,8 @@ VIEWS = [
      ["2.3", "2.5", "2.6", "2.7", "2.A"],
      ["FailureMode", "KnownError", "Remedy", "Hop", "Measure", "MeasureObservation", "Incident", "IncidentCase",
       "Location", "Operation", "Problem", "IncidentProblem", "CI", "Component", "Change", "OutcomeComparison",
-      "OutcomeTerm", "SubscriptionPost", "Item", "CheckFinding", "ImpactStatement", "Party", "Move", "MoveComponent"],
+      "OutcomeTerm", "SubscriptionPost", "Item", "CheckFinding", "ImpactStatement", "Party", "Move", "MoveComponent",
+      "IncidentChange", "ComponentParty"],
      [],
      "the stage kit's runbook per alert (bfo-stage-kit, RUNBOOK.html in each stage folder of one_canvas.py's output)",
      "Runbooks and runbook automation (PagerDuty Runbook Automation, Rundeck); incident.io and FireHydrant "
@@ -108,7 +109,7 @@ VIEWS = [
      "How urgent is it by the scheme, is it major, and who has to be pulled in?",
      ["7", "S", "2.S"],
      ["Incident", "Priority", "SeverityScheme", "ImpactStatement", "Component", "IncidentRole", "Role", "Party",
-      "FailureMode", "State", "Subscription"],
+      "FailureMode", "State", "Subscription", "ComponentParty"],
      ["Role.name", "Role.duty"],
      "none",
      "The incident header of incident.io, PagerDuty and FireHydrant: severity, status, roles, responders, "
@@ -131,7 +132,7 @@ SHOWS = {
         ("How it came in, and every arrival since, with its time and sender",
          ["Incident.way_in", "Incident.opened_by", "Arrival.kind", "Arrival.arrived_at", "Arrival.party_id", "Party.name"], ""),
         ("Priority now", ["Priority.value"], ""),
-        ("The roles filled and by whom", ["IncidentRole.role", "IncidentRole.who"], ""),
+        ("The roles filled and by whom", ["IncidentRole.role", "IncidentRole.party_id", "Party.name"], ""),
         ("Each step's answer as recorded, who gave it and when",
          ["IncidentEntry.method_step", "IncidentEntry.says", "IncidentEntry.by", "IncidentEntry.at"], ""),
         ("Each status change", ["IncidentEntry.kind", "IncidentEntry.status_after", "IncidentEntry.at"], ""),
@@ -157,7 +158,7 @@ SHOWS = {
          ["OperationStep.component_id", "Operation.operation_name", "ComponentCall.caller_id", "ComponentCall.callee_id"], ""),
         ("The flow's edges: where cases start and end", ["Flow.starts_at", "Flow.ends_at"], ""),
         ("The expectation of the chosen stage: who counts on it, satisfied when, its bound or 'not stated'",
-         ["Expectation.party", "Expectation.satisfied_when", "Expectation.objective", "Stage.time_limit"], ""),
+         ["Expectation.party_id", "Party.name", "Expectation.satisfied_when", "Expectation.objective", "Stage.time_limit"], ""),
     ],
     "V2b": [
         ("The path from the unhealthy stage down: moves, hops, calls and operations",
@@ -169,7 +170,8 @@ SHOWS = {
         ("The flow's edges", ["Flow.starts_at", "Flow.ends_at"], ""),
         ("For each part, where it sits against the span: upstream, within or downstream", ["ComponentFlow.position"], ""),
         ("Who runs it: we, a third party or both",
-         ["ComponentFlow.run_by", "Component.is_third_party", "Subscription.is_third_party"], ""),
+         ["ComponentFlow.run_by", "Component.is_third_party", "Subscription.is_third_party", "Subscription.party_id"], ""),
+        ("For each part, what it is: software, an outside endpoint or people", ["Component.kind"], ""),
         ("The fault's place, once known", ["ImpactStatement.fault_locus"], ""),
         ("The search path taken level by level", [],
          "kept as step 2.4's entries in the running record (V0), not on this view"),
@@ -188,7 +190,7 @@ SHOWS = {
          ["MeasureObservation.window_start", "MeasureObservation.window_end", "ImpactStatement.window_start",
           "ImpactStatement.window_end"], ""),
         ("The case list: key, last state, waiting since, value, who, channel",
-         ["Case.case_key", "Case.last_state", "Case.waiting_since", "Case.value", "Case.who", "Case.channel"], ""),
+         ["Case.case_key", "Case.last_state", "Case.waiting_since", "Case.value", "Case.party_id", "Case.channel"], ""),
         ("Each case harmed or not, as of when", ["IncidentCase.harm", "IncidentCase.harm_as_of"], ""),
         ("How each case was found", ["IncidentCaseFinding.found_how"], ""),
         ("Slices affected and not affected", ["ImpactStatement.not_affected", "Case.channel"], ""),
@@ -203,6 +205,8 @@ SHOWS = {
     "V4": [
         ("The changes around the start time on the placed part and the parts it calls",
          ["Change.time", "Change.kind", "Change.component_id", "ComponentCall.callee_id"], ""),
+        ("The changes suspected in this incident, each suspected, ruled in or ruled out",
+         ["IncidentChange.change_id", "IncidentChange.status"], ""),
         ("The release running when the signal began", ["Component.version"], ""),
         ("Traffic: arrivals into the placed stage against normal, and how normal is set",
          ["MeasureObservation.value", "Stage.expected_arrivals", "Baseline.method"], ""),
@@ -225,7 +229,7 @@ SHOWS = {
         ("The location once stated: part, operation, code",
          ["Location.component_id", "Location.operation_name", "Location.code_ref", "Operation.operation_name"], ""),
         ("Where it sits and who runs it", ["ImpactStatement.fault_locus"], ""),
-        ("The kind of mitigation", ["Location.mitigation_kind"], ""),
+        ("The mitigation it points to, and its kind", ["Location.remedy_id", "Location.mitigation_kind"], ""),
         ("How sure the location is", [], "model gap: Location has no attribute for how sure"),
         ("The remedies it points to, and whether each needs approval",
          ["FailureMode.remedy_id", "Remedy.action", "Remedy.kind", "Remedy.needs_approval"], ""),
@@ -237,10 +241,11 @@ SHOWS = {
         ("The impact level that feeds it", ["ImpactStatement.level"], ""),
         ("The major-incident threshold", ["SeverityScheme.major_threshold"], ""),
         ("Whether customers can see the failure", ["State.visible_to_customer", "FailureMode.customer_told"], ""),
-        ("The roles filled and by whom", ["IncidentRole.role", "IncidentRole.who", "Role.duty"], ""),
+        ("The roles filled and by whom", ["IncidentRole.role", "IncidentRole.party_id", "Party.name", "Role.duty"], ""),
         ("For the implicated parts: owner, on-call, criticality, and whether a third party runs them",
-         ["Component.owner", "Component.on_call", "Component.criticality", "Component.is_third_party",
-          "Subscription.is_third_party"], ""),
+         ["Component.owner_party_id", "Component.on_call_party_id", "Component.criticality", "Component.is_third_party",
+          "Subscription.is_third_party", "Subscription.party_id"], ""),
+        ("For a part made of people, the parties who perform it", ["Component.kind", "ComponentParty.party_id"], ""),
         ("For parties, how to reach them", ["Party.contact_ref", "Party.maintained_where"], ""),
     ],
     "V7": [
@@ -254,7 +259,7 @@ SHOWS = {
          ["Report.answer", "Report.answered_at", "HealthQuestion.answer", "HealthQuestion.reason",
           "DependencyNotice.sender_reference", "Case.last_state", "Case.waiting_since"], ""),
         ("How to reach them", ["Party.contact_ref"], ""),
-        ("Who owns the part located, to name in the statement and to escalate to", ["Component.owner"], ""),
+        ("Who owns the part located, to name in the statement and to escalate to", ["Component.owner_party_id", "Party.name"], ""),
     ],
 }
 
@@ -264,7 +269,7 @@ EXTRA_NOTE = {"V1": "CheckFinding's keys, which no step names, so a check's find
               "V6": "Role.name and Role.duty, marked every step, so the roles can be named where they are filled"}
 
 # the header and timeline: on V0's face at every step
-V0_FACE = ["Incident.status", "Incident.way_in", "Priority.value", "IncidentRole.role", "IncidentRole.who",
+V0_FACE = ["Incident.status", "Incident.way_in", "Priority.value", "IncidentRole.role", "IncidentRole.party_id",
            "Arrival.kind", "Arrival.arrived_at", "Party.name", "Communication.audience", "Communication.sent_at",
            "IncidentEntry.method_step", "IncidentEntry.kind", "IncidentEntry.says", "IncidentEntry.status_after",
            "IncidentEntry.at", "IncidentEntry.by"]
@@ -273,16 +278,24 @@ V0_FACE = ["Incident.status", "Incident.way_in", "Priority.value", "IncidentRole
 V7_FACE = ["ImpactStatement.impacted", "ImpactStatement.window_start", "ImpactStatement.fault_locus",
            "Communication.statement_id"]
 # the owner of the part located, on V7's face at step 8 for every way in (tabletop 01, finding 16)
-V7_OWNER = ["Component.owner"]
+V7_OWNER = ["Component.owner_party_id"]
 # fields a way in names that no walk listed: a relayed report says whom it speaks for (tabletop 01, finding 4)
-WAY_NEEDS = {("walk 03", "0"): ["Report.on_behalf_of"]}
+WAY_NEEDS = {("walk 03", "0"): ["Report.on_behalf_of"],
+             # a notice from a supplier is matched to the subscriptions its sender holds (conceptual model change 4)
+             ("walk 05", "0"): ["Subscription.party_id"]}
 
 ENTRY = ["IncidentEntry.method_step", "IncidentEntry.kind", "IncidentEntry.says", "IncidentEntry.at", "IncidentEntry.by"]
 STATUS = ["Incident.status", "IncidentEntry.status_after"]
 # what each step records, beyond its entry in the running record
 STEP_NEEDS = {"3": ["Expectation.satisfied_when", "Expectation.objective"],
               # step 2.1 asks what changed in "the part, its dependencies or its traffic"
-              "2.1": ["MeasureObservation.value", "Stage.expected_arrivals", "Baseline.method"]}
+              "2.1": ["MeasureObservation.value", "Stage.expected_arrivals", "Baseline.method"],
+              # step 2.2 asks who runs the part, and 2.S pulls in "the owner, on-call or third party the search points
+              # to": what the part is, the parties who perform a part made of people, and the subscriber who runs an
+              # endpoint (conceptual model changes 1, 2 and 4); 2.A engages the performer to apply a remedy
+              "2.2": ["Component.kind", "Subscription.party_id"],
+              "2.S": ["Component.kind", "ComponentParty.party_id", "Subscription.party_id"],
+              "2.A": ["ComponentParty.party_id"]}
 
 WRITES = {
     "0": ["Arrival.incident_id", "Incident.opened_by"] + STATUS,
@@ -294,12 +307,14 @@ WRITES = {
     "7": ["Priority.value", "Priority.scheme_id"],
     "8": ["Communication.audience", "Communication.sent_at", "Communication.statement_id", "Report.answer",
           "Report.answered_at", "HealthQuestion.answer", "HealthQuestion.reason"],
-    "S": ["IncidentRole.role", "IncidentRole.who"],
+    "S": ["IncidentRole.role", "IncidentRole.party_id"],
     "2.5": ["Incident.notes", "IncidentCase.failure_mode_id"],
-    "2.6": ["Location.component_id", "Location.operation_name", "Location.code_ref", "Location.mitigation_kind"],
+    "2.1": ["IncidentChange.change_id", "IncidentChange.status"],
+    "2.6": ["Location.component_id", "Location.operation_name", "Location.code_ref", "Location.mitigation_kind",
+            "Location.remedy_id"],
     "2.7": ["Problem.id", "Problem.ci_id", "IncidentProblem.problem_id"],
     "2.A": STATUS,
-    "2.S": ["IncidentRole.role", "IncidentRole.who"],
+    "2.S": ["IncidentRole.role", "IncidentRole.party_id"],
 }
 
 # every way in in ways_in.csv: the walk that tested it, what holds its arrival, the view it opens on, the views it

@@ -1,4 +1,4 @@
-# Glossary: incident triage over a business-flow model
+# Glossary: business-flow incident response
 
 The words the method, the models and the views use, each with its source and how the method uses it. Where the method uses a word in a narrower sense than the field, the last column says so. The views page reads this table: every term a view labels has a row here.
 
@@ -53,7 +53,7 @@ Source tags: **[checked]** read from the published source or a secondary source 
 | **Conceptual, logical, physical and external levels** | One model held at four levels: what the things are; every relation fully specified; the stored form; and one user's view of it for a task. An **external view** is one such view (a screen, dashboard, runbook step, alert) | ANSI/SPARC three-schema architecture (1975) [recalled] | Every model's readiness is stated per level |
 | **Built at design time / built at incident time** | Whether a thing is set up before an incident (the method, the model) or produced during one (the value, the count) | IMPACT-STATEMENT-FORM.md, design time against incident time [ours] | Triage always uses a model of the flow; the choice is when it is built: in advance (the stage kit's) or during the incident (an agent reading the code) |
 | **Walk** | Walk one scenario step by step through the model and record what must exist at each step; the competency questions fix what the model must answer | Use-case realization (Jacobson, Unified Process); competency questions (Grüninger & Fox 1995) [recalled] | A model counts as walked only when its competency questions are answered on an instance |
-| **The purpose's three outcomes** | Find sooner, state impact sooner, restore sooner | [ours] | Shown per incident, phase by phase |
+| **The purpose's three outcomes** | Notice sooner, state impact sooner and correctly, stop the harm sooner | [ours] | Shown per incident, moment by moment |
 | **Flow model** | The model of a business flow: flow, stage, step, component, the case's lifecycle, expectations and case attributes. The stage kit's register is one instance of it; its drawing is the **flow map** | [ours]; the stage kit register's `lifecycle.csv`, `expectations.csv`, `case-attributes.csv` | The case, its states, expectation and attributes are part of the flow model; baseline, arrivals and missing volume are the impact statement's terms (IMPACT-STATEMENT-FORM.md) |
 | **Impact statement standard** | The form of the statement triage step 8 writes | IMPACT-STATEMENT-FORM.md [ours] | View V7 shows it |
 | **Flow** | The ordered work that carries a business case to its outcome, from where it starts to where it ends | Business process model (BPMN) [recalled]; `model/conceptual-model.csv`, "Business flow" [ours] | One flow per outcome the business delivers. eShop: F1, Fulfilling a customer's order, from the order written to the order delivered |

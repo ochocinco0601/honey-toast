@@ -78,3 +78,12 @@ SubscriptionPost,Case,is made for,many-to-one,SubscriptionPost.case_key,3; 4; 5;
 SubscriptionPost,Subscription,is made to,many-to-one,SubscriptionPost.subscription_id,3; 4; 5; P3,missing: nothing records which subscriptions were posted for an order or what each answered,walk 05
 Incident,IncidentEntry,keeps its running record in,one-to-many,IncidentEntry.incident_id,every step (the running record),"missing: the incident record keeps free notes (Incident.notes), not one entry per step answer",stage 5 views review
 IncidentEntry,Party,is recorded by,many-to-one,IncidentEntry.by,every step (the running record),missing: nothing records the parties as one set,stage 5 views review
+Component,Party,is performed by,many-to-many; only a part of kind people,ComponentParty (component_id; party_id),2.S; 2.A,missing: the register names a part made of people by its people (as its name and kind) but keeps no party and no link to one,walk 03
+Component,Party,is owned by,many-to-zero-or-one,Component.owner_party_id,8; 2.5; 2.A; 2.S,"missing: the register holds a proposed owner as text, not a party; nothing holds the parties as one set",walk 03; walk 05
+Component,Party,has on call,many-to-zero-or-one,Component.on_call_party_id,S; 2.S,"missing: the register holds a proposed responder as text, not a party; nothing holds the parties as one set",walk 03; walk 05
+Subscription,Party,is held by,many-to-zero-or-one,Subscription.party_id,0; 2.2; 2.S,"missing: the webhooks database keeps the URL a subscriber registered, not who holds it",walk 05
+Expectation,Party,is held by,many-to-zero-or-one,Expectation.party_id,1; 8,"missing: the register names who counts on an expectation as text, not a party",walk 03
+Case,Party,belongs to,many-to-zero-or-one,Case.party_id,5; 8,"maintained elsewhere: application database, the order's buyer; not held as a party",walk 03
+IncidentRole,Party,is filled by,many-to-one,IncidentRole.party_id,S; 2.S,maintained elsewhere: incident record,walk 03
+Location,Remedy,points to,many-to-zero-or-one,Location.remedy_id,2.6; 2.A; P3,missing: nothing records a location; a remedy is reached only through a failure mode,walk 03
+Incident,Change,is suspected to be caused by,many-to-many,IncidentChange (incident_id; change_id),2; 2.1,missing: the incident record keeps no list of the changes suspected; change records are searched by name,walk 03; walk 05

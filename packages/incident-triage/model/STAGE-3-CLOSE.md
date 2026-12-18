@@ -2,9 +2,9 @@
 
 **What changed:** the five ways an incident can arrive now share one supertype, `Arrival`. Who an arrival came from is now a reference to a `Party`, not free text. Applies walk 05's recommendation ("Recommended, not restructured: Arrival", `WALK-05-README.md`), with an independent review's corrections (below). Level: engineering the model, not using it on a case.
 
-**Totals:** 54 entities and 247 attributes (236 stored, 11 derived). 79 relationships: missing 38, exists 22, elsewhere 15, blank 3, ambiguous 1. 706 mapping rows. The close's 17: missing 16, elsewhere 1; 15 without an eShop value.
+**Totals:** 56 entities and 255 attributes (244 stored, 11 derived). 88 relationships: missing 45, exists 22, elsewhere 17, blank 3, ambiguous 1. 718 mapping rows. The close's 17: missing 16, elsewhere 1; 15 without an eShop value.
 
-These totals are the current model's, so they include the model additions made with the stage 5 views (`Incident.status` and `IncidentEntry`, the incident's running record): see `VIEWS-README.md`, "Model additions", and the views check 2 mapping fixes below (one mapping row added); and tabletop 01's `Report.on_behalf_of`, one attribute and one mapping row (`../tabletop/01-change-suspected/FINDINGS.md`, "Folded", finding 4). At the close itself the model had 53 entities and 237 attributes, 77 relationships and 695 mapping rows.
+These totals are the current model's, so they include the model additions made with the stage 5 views (`Incident.status` and `IncidentEntry`, the incident's running record): see `VIEWS-README.md`, "Model additions", and the views check 2 mapping fixes below (one mapping row added); and tabletop 01's `Report.on_behalf_of`, one attribute and one mapping row (`../tabletop/01-change-suspected/FINDINGS.md`, "Folded", finding 4); and the conceptual model's logical changes 1 to 7, applied after the close (`CONCEPTUAL-README.md`, "Logical model changes this implies": two association entities, `ComponentParty` and `IncidentChange`, 8 attributes net, 9 relationships and 12 mapping rows; five text attributes replaced by keys to `Party`, listed in `triage-superseded.csv`). At the close itself the model had 53 entities and 237 attributes, 77 relationships and 695 mapping rows.
 
 Before: 51 entities and 239 attributes (229 stored, 10 derived), 74 relationships, 678 mapping rows. `python -I check_model.py` checks both lines above against the files, the before line against the saved copy of the model before the close, `baseline-pre-stage3-close/`.
 
@@ -20,6 +20,8 @@ An independent review of this close (14 findings) found errors. What changed, an
 - **`Arrival.arrived_at` for an alert** means when it fired (was generated). The close's mapping row said monitoring holds firings. The register holds alert definitions (`alerts.csv`), not firings, so that claim is dropped.
 - **`Party.kind` is a role**: customer, partner or supplier, or our own staff. It used to mix roles with types ("internal team", "person").
 - **Views check 2 mapping fixes**. `Step.id` walk 01 now names steps 1 and 2, as walk 01's step 0 row does (it held step 1 only). `Item.id` walk 04 now holds items 17 and 23 only: item 8 for order 5207 is learned at step 2.5 and is already in `CaseLine.item_id` walk 04, so it no longer shows at step 0. `Communication.sent_at` gains a walk 02 row (maintained elsewhere, as walk 01's), so the running record shows its kind for walk 02 instead of "no mapping row"; its found_by gains walk 02. That adds 1 mapping row to the totals above.
+
+- **Party keys hold no party in eShop** (conceptual model changes 3 and 5, applied after the close and reviewed). `Component.owner_party_id`, `Component.on_call_party_id` and `Expectation.party_id` replaced text attributes whose eShop rows said "exists (proposed)". The register holds only a proposed name as text, and `Party.party_id` is missing, so a key is not held: each such row is now missing, its value labelled "text only, no party record" with the proposal kept. Walk 05's S18 owner and on-call are blank, since a part standing for many subscribers' endpoints has neither, its runner being held per subscription. The walk files' status cells follow.
 
 The pinned carry-over check in `check_model.py` names the mapping rows these corrections changed, and fails on any other change since the baseline copy.
 
@@ -93,8 +95,8 @@ Added after review:
 ## Judgment calls and open
 
 - **`Arrival>Incident` is "missing", not "maintained elsewhere".** Monitoring and the incident record hold the link for alerts only, and nothing holds it for the other four kinds. Walk 01's `Incident>Alert` row said "maintained elsewhere". That fact now lives on `Arrival>Alert` and in the where text.
-- **Still free text: `Component.owner` and `Expectation.party`.** Both are party candidates. Neither was in scope here.
-- **`Subscription` has no party reference.** A `Subscription.party_id` would let 2.S go from S18's subscription to the partner. It is not added, because the design decided here did not include it.
+- **`Component.owner` and `Expectation.party` were free text at this close.** Both were party candidates, out of scope here. They are now keys to `Party` (`Component.owner_party_id`, `Expectation.party_id`), applied after the close from `CONCEPTUAL-README.md`, changes 3 and 5.
+- **`Subscription` had no party reference at this close.** A `Subscription.party_id` would let 2.S go from S18's subscription to the partner; it was not in the design decided here. It was added after the close (`CONCEPTUAL-README.md`, change 4).
 - A notice naming several parts, and the sender's own reference, were already met by `NoticeComponent` and `DependencyNotice.sender_reference`. Its used_by fix carries over: `Arrival.party_id` is used by 0, 2, 8, 2.2, 2.A, 2.S and P3.
 
 ## Model gap: cases waiting behind the harmed ones (Q-C9)

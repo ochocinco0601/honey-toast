@@ -4,7 +4,7 @@
 
 ## What has to be prepared before the tabletop
 
-Before the tabletop exercise can run on eShop, 67 pieces of data have to be prepared. They fall into two kinds of
+Before the tabletop exercise can run on eShop, 71 pieces of data have to be prepared. They fall into two kinds of
 work. The hours are **estimates**, for the parts and flows the five walks used, by one person who knows the material.
 
 **Map from eShop's code: 36 fields, about 2 to 3 days.** Design facts that eShop's code and its flow register already
@@ -19,27 +19,27 @@ imply, but that nobody has written down in a usable form.
 | Finish what the stage kit left blank | 9 | The stage kit filled these for the early walks and left them blank for the later ones: each failure mode's test, its expected and seen values and its remedy; each move's recovery; each stage's time limit (a bound in the code); whether a remedy needs approval; each step's unit and category of impact | half a day to a day |
 | Spell out what "the right outcome" means for a step | 9 | Break each step's right outcome, now a sentence, into terms: what is compared, where the expected value comes from in the case's own record, and where the actual value is recorded. For eShop's stock step the honest answer for the actual is "nothing records it", so the facilitator injects it | half a day |
 
-**The scenario author writes: 31 fields, about 1 to 1.5 days.** Facts about the world around eShop that no code
+**The scenario author writes: 35 fields, about 1 to 1.5 days.** Facts about the world around eShop that no code
 holds, which the exercise package must state before play starts and keep consistent with what it will inject. Each
 one is an exercise artificiality (see the rule below) and is logged as such.
 
 | Work | Fields | What the package states | Estimate |
 |---|---|---|---|
-| Who runs and owns each part | 7 | For each part in play: owner, on-call, how critical it is, whether a third party runs it (and the subscriber endpoints), and a stub configuration-item record with its key, or a statement that there is none | 1 to 2 hours |
+| Who runs and owns each part | 10 | For each part in play: owner, on-call, how critical it is, whether a third party runs it (and the subscriber endpoints, with the party holding each subscription), who performs each part made of people, and a stub configuration-item record with its key, or a statement that there is none | 1 to 2 hours |
 | Records eShop has no system for | 9 | The recent changes and known errors in play, and a severity scheme with its id and its threshold for a major incident. eShop has no change system, no known-error records and no severity scheme | 2 to 3 hours |
 | Normal levels and bounds | 6 | For each stage and measure in play: the expected count and its period, the objective, how normal is judged, the normal failure rate. These must agree with the readings that will be injected; the missing volume follows from them | 2 to 3 hours |
 | What the customer sees | 2 | Whether the customer is told of each failure mode in play, and what the customer sees in each state | 1 hour |
 | Roles | 2 | The roles the exercise uses and their duties. This is a gap in the triage method itself, not in eShop | 1 hour |
-| Parties | 5 | The list of parties in play: customers, suppliers, partners and teams, with their kind and where they are kept | 1 hour |
+| Parties | 6 | The list of parties in play: customers, suppliers, partners and teams, with their kind and where they are kept; and which of them counts on each expectation in play | 1 hour |
 
-**Nothing to prepare: 179 fields.** They are injected by the facilitator during play, typed by the participants,
+**Nothing to prepare: 184 fields.** They are injected by the facilitator during play, typed by the participants,
 computed from fields already filled, or already held by eShop. Two are held only because eShop's catalogue data and
 its single stand-in for subscriber endpoints cover them; their notes say so.
 
 ## Words used here
 
 - **Field**: one item of data the triage method uses, such as "the position of each component in the flow". The
-  model lists 247 of them (`triage-data-model.csv`).
+  model lists 255 of them (`triage-data-model.csv`).
 - **eShop**: Microsoft's public sample online shop, the only real case the effort has. It was studied from its code.
 - **Register**: the written record of eShop's flows that the effort built from that code: its flows, stages, steps,
   parts, failure modes and measures.
@@ -92,12 +92,12 @@ later reviews, tabletop 01 the first tabletop's fold).
 
 | Kind of fact | Exists | Computable | Held by another system | Proposed, not confirmed | Not emitted | Left blank | Missing | Total |
 |---|---|---|---|---|---|---|---|---|
-| Design | 51 | 0 | 1 | 3 | 0 | 11 | 26 | 92 |
-| Reference | 0 | 0 | 10 | 0 | 0 | 3 | 9 | 22 |
+| Design | 52 | 0 | 1 | 2 | 0 | 11 | 27 | 93 |
+| Reference | 0 | 0 | 10 | 0 | 0 | 1 | 14 | 25 |
 | Runtime | 0 | 0 | 21 | 0 | 2 | 0 | 23 | 46 |
-| Recorded | 0 | 0 | 15 | 0 | 0 | 0 | 57 | 72 |
+| Recorded | 0 | 0 | 15 | 0 | 0 | 0 | 61 | 76 |
 | Computed | 1 | 3 | 0 | 0 | 0 | 0 | 11 | 15 |
-| **Total** | 52 | 3 | 47 | 3 | 2 | 14 | 126 | 247 |
+| **Total** | 53 | 3 | 47 | 2 | 2 | 12 | 136 | 255 |
 
 - **Kinds**: design is what the system is (its flows, stages, parts, failure modes, what each measure means);
   reference is held by the organisation's other management systems (owner, on-call, criticality); runtime is emitted
@@ -108,17 +108,17 @@ later reviews, tabletop 01 the first tabletop's fold).
   means the incident tool, monitoring, a configuration management database or the order database holds it, outside
   the register.
 
-What stands out: most of the design exists (51 of 92). The gaps are the links between design records, everything the
+What stands out: most of the design exists (52 of 93). The gaps are the links between design records, everything the
 responder writes during an incident (there is nowhere to write it yet), and runtime facts the code never records.
 
-## What stalls production: 86 fields
+## What stalls production: 90 fields
 
 A field stalls production when a view needs it, eShop lacks it, and no way of supplying it exists today: not mapping
 by hand, not linking to a register, not reading telemetry the system already emits. By cause:
 
-- **The views do not exist as software** (53): everything the responder writes on a view, and the keys of those
-  records (the impact statement, where the fault is, the incident's cases, arrivals other than alerts, each step's
-  entry in the running record). The incident tool holds free notes only.
+- **The views do not exist as software** (57): everything the responder writes on a view, and the keys of those
+  records (the impact statement, where the fault is and the mitigation it points to, the incident's cases and the changes
+  suspected, arrivals other than alerts, each step's entry in the running record). The incident tool holds free notes only.
 - **The business check's output is not taken in** (11): stock counts and reconciliations exist in the business, but
   nothing brings their findings to triage.
 - **The code records nothing** (14): a case key from the first event, that key on telemetry, the channel, the move

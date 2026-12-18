@@ -75,7 +75,7 @@ def service_name():
         "S15": ("eventbus", "remedies.csv row %d (RM12 names the eventbus container app)" % rems["RM12"][0]),
     }
     v = "; ".join(f"{nm(s)}: {cites[s][0]}" for s in PARTS)
-    src = (f"{MAP} row 25 says no column holds it; each name is read from register text: "
+    src = (f"{MAP}, row for Component.service_name, walk 01 says no column holds it; each name is read from register text: "
            + "; ".join(f"{s} {R}{cites[s][1]}" for s in PARTS))
     return v, src
 
@@ -99,19 +99,19 @@ def serves_flows():
     v = "; ".join(f"{nm(s)}: " + ", ".join(f"{f} (flow steps {', '.join(sorted(set(st), key=int))})" for f, st in fs[s].items())
                   for s in PARTS)
     v += ". F2 to F4 have no stages, so no part can be placed on them from the register"
-    return v, (f"derived ({MAP} row 56): {R}participation.csv (subject_id, step) to {R}steps.csv stage to {R}stages.csv flow")
+    return v, (f"derived ({MAP}, row for Component.serves_flows, walk 01): {R}participation.csv (subject_id, step) to {R}steps.csv stage to {R}stages.csv flow")
 
 
 def cf_component():
     fs = flows_served()
     return ("; ".join(f"{nm(s)} on " + ", ".join(fs[s]) for s in PARTS),
-            f"{MAP} row 137 says nothing holds ComponentFlow; the pairs are derived as for serves_flows: {R}participation.csv, steps.csv, stages.csv")
+            f"{MAP}, row for ComponentFlow.component_id, walk 01 says nothing holds ComponentFlow; the pairs are derived as for serves_flows: {R}participation.csv, steps.csv, stages.csv")
 
 
 def cf_flow():
     fs = flows_served()
     return ("; ".join(f"{s}: " + ", ".join(fs[s]) for s in PARTS) + " (F1 Fulfilling a customer's order for every part)",
-            f"{MAP} row 142 says nothing holds it; derived from {R}participation.csv, steps.csv and stages.csv (flow F1)")
+            f"{MAP}, row for ComponentFlow.flow_id, walk 01 says nothing holds it; derived from {R}participation.csv, steps.csv and stages.csv (flow F1)")
 
 
 def move_step():
@@ -120,7 +120,7 @@ def move_step():
         for m in (x.strip() for x in r["source"].split(";") if re.fullmatch(r"L\d\d", x.strip())):
             so.setdefault(m, []).append((k, i))
     v = "; ".join(f"{m}: flow step " + ", ".join(k for k, i in so.get(m, [])) for m in MOVES)
-    src = (f"{MAP} rows 212-213 say no column holds it; read from the moves each row of {R}steps.csv cites in its source column, rows "
+    src = (f"{MAP}, rows for Move.step_id, walks 01 and 02 say no column holds it; read from the moves each row of {R}steps.csv cites in its source column, rows "
            + ", ".join(str(i) for m in MOVES for k, i in so.get(m, [])))
     return v, src
 
@@ -132,13 +132,13 @@ def move_recovery():
 
 def hop_ids():
     return ("not held: the register gives a hop no id; a hop is one item of a move's travels_by cell (for L03 to L07: poll, outbox, message, in-process, and their needs)",
-            f"{MAP} row 235; {R}lifecycle.csv travels_by, rows " + ", ".join(str(life[m][0]) for m in MOVES[2:7]))
+            f"{MAP}, row for Hop.hop_id, walk 01; {R}lifecycle.csv travels_by, rows " + ", ".join(str(life[m][0]) for m in MOVES[2:7]))
 
 
 def movehop_ids():
     seq = "; ".join(f"{m}: " + " then ".join(re.findall(r"(?:^|\); )([a-z-]+) \(", life[m][1]["travels_by"])) for m in MOVES[2:7])
     return ("not held: no hop id, so no MoveHop row. The order of the hop kinds is in the text: " + seq,
-            f"{MAP} row 255; {R}lifecycle.csv travels_by, rows " + ", ".join(str(life[m][0]) for m in MOVES[2:7]))
+            f"{MAP}, row for MoveHop.hop_id, walk 01; {R}lifecycle.csv travels_by, rows " + ", ".join(str(life[m][0]) for m in MOVES[2:7]))
 
 
 def state_ids():
@@ -148,19 +148,19 @@ def state_ids():
             if s and s != "(none)" and s not in names and m[1]["flow"] == "F1":
                 names.append(s)
     return ("; ".join(names) + " (named within flow F1; no state id column)",
-            f"{MAP} row 586; {R}lifecycle.csv from_state and to_state, rows 2-15")
+            f"{MAP}, row for State.id, walk 02; {R}lifecycle.csv from_state and to_state, rows 2-15")
 
 
 def state_stage():
     return ("Submitted: ST1's exit and ST2's entry; AwaitingValidation: ST2; StockConfirmed: ST2; Paid: ST2's exit (by L06) and ST3's entry; "
             "Cancelled: ST2's exit (by L05, L07, L08, L09, L10); Shipped: ST3's exit and ST4's entry. Read from prose: no column holds it, "
             "so a state on a boundary has two readings",
-            f"{MAP} rows 592-593; {R}stages.csv entry and exit, rows " + ", ".join(str(stages[s][0]) for s in ("ST1", "ST2", "ST3", "ST4")))
+            f"{MAP}, rows for State.stage_id, walks 02 and 03; {R}stages.csv entry and exit, rows " + ", ".join(str(stages[s][0]) for s in ("ST1", "ST2", "ST3", "ST4")))
 
 
 def time_limit():
     i, r = stages["ST2"]
-    return (r["bound_in_code"], f"{R}stages.csv row {i} bound_in_code (status: proposed; {MAP} row 116)")
+    return (r["bound_in_code"], f"{R}stages.csv row {i} bound_in_code (status: proposed; {MAP}, row for Stage.time_limit, walk 02)")
 
 
 def exp_step():
@@ -170,7 +170,7 @@ def exp_step():
         st = exps[e][1]["stage"]
         out.append(f"{e} ({st}): flow steps " + ", ".join(k for k, s in so.items() if s == st))
     return ("; ".join(out) + ". Derived through the stage: the register ties an expectation to a stage, not to steps",
-            f"{MAP} row 277 says nothing holds it; {R}expectations.csv stage, rows {exps['e2'][0]}, {exps['e3'][0]}; {R}steps.csv stage")
+            f"{MAP}, row for Expectation.step_id, walk 01 says nothing holds it; {R}expectations.csv stage, rows {exps['e2'][0]}, {exps['e3'][0]}; {R}steps.csv stage")
 
 
 def exp_col(col):
@@ -199,7 +199,7 @@ def measure_step():
 
 def baseline():
     return ("not held: the register keeps no baseline and so no baseline's measure; world-facts.csv Baseline.method names the measures the scenario's baselines use (invented)",
-            f"{MAP} row 295")
+            f"{MAP}, row for Baseline.measure_id, walk 01")
 
 
 def fm(col, label):
@@ -221,14 +221,14 @@ def op_kind():
             "(GracePeriodConfirmedIntegrationEvent, OrderStockConfirmedIntegrationEvent, OrderStockRejectedIntegrationEvent, OrderPaymentSucceededIntegrationEvent, "
             "OrderPaymentFailedIntegrationEvent; OrderStatusChangedToAwaitingValidationIntegrationEvent; OrderStatusChangedToStockConfirmedIntegrationEvent): message. "
             "Read from the form of the operation's name: no column holds the kind",
-            f"{MAP} row 67; {R}participation.csv operation, rows 6, 7, 19, 22, 23, 27, 28, 32, 33, 36, 37")
+            f"{MAP}, row for Operation.operation_kind, walk 02; {R}participation.csv operation, rows 6, 7, 19, 22, 23, 27, 28, 32, 33, 36, 37")
 
 
 def code_fn():
     return ("not held: no column holds the function name logs and traces report. The register's citations name the handler files only: "
             "CreateOrderCommandHandler.cs (flow step 1), OrderStatusChangedToAwaitingValidationIntegrationEventHandler.cs (flow step 4), "
             "OrderStatusChangedToStockConfirmedIntegrationEventHandler.cs (flow steps 6, 7)",
-            f"{MAP} row 69; {R}steps.csv source, rows {steps['1'][0]}, {steps['4'][0]}, {steps['6'][0]}, {steps['7'][0]}")
+            f"{MAP}, row for Operation.code_function, walk 01; {R}steps.csv source, rows {steps['1'][0]}, {steps['4'][0]}, {steps['6'][0]}, {steps['7'][0]}")
 
 
 FILL = {
@@ -237,9 +237,9 @@ FILL = {
     "ComponentFlow.component_id": cf_component,
     "ComponentFlow.flow_id": cf_flow,
     "ComponentFlow.position": lambda: ("not held: nothing in the register says whether a part sits upstream of, within or downstream of F1's span",
-                                       f"{MAP} row 147"),
+                                       f"{MAP}, row for ComponentFlow.position, walk 01"),
     "ComponentFlow.run_by": lambda: ("not held in the register (no column says who runs a part). world-facts.csv Component.is_third_party (invented) says every part in play is run by us, which gives 'we' for all nine",
-                                     f"{MAP} row 148; world-facts.csv Component.is_third_party"),
+                                     f"{MAP}, row for ComponentFlow.run_by, walk 01; world-facts.csv Component.is_third_party"),
     "Move.step_id": move_step,
     "Move.recovery": move_recovery,
     "Hop.hop_id": hop_ids,
@@ -261,8 +261,8 @@ FILL = {
     "Remedy.needs_approval": needs_approval,
     "Operation.operation_kind": op_kind,
     "Operation.code_function": code_fn,
-    "ImpactStatement.fault_locus": lambda: ("not held: computed in play, from the part step 2.6 locates (ComponentFlow.position and run_by)", f"{MAP} row 500"),
-    "ImpactStatement.breadth_and_trend": lambda: ("not held: computed in play, from the part step 2.6 locates and successive readings", f"{MAP} row 490"),
+    "ImpactStatement.fault_locus": lambda: ("not held: computed in play, from the part step 2.6 locates (ComponentFlow.position and run_by)", f"{MAP}, row for ImpactStatement.fault_locus, walk 01"),
+    "ImpactStatement.breadth_and_trend": lambda: ("not held: computed in play, from the part step 2.6 locates and successive readings", f"{MAP}, row for ImpactStatement.breadth_and_trend, walk 01"),
 }
 
 

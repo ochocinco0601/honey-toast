@@ -7,7 +7,7 @@ V0,0,Priority.value,face,every way in (header and timeline),,
 V0,0,Communication.audience,face,every way in (header and timeline),,
 V0,0,Communication.sent_at,face,every way in (header and timeline),,
 V0,0,IncidentRole.role,face,every way in (header and timeline),,
-V0,0,IncidentRole.who,face,every way in (header and timeline),,
+V0,0,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,0,Party.name,face,every way in (header and timeline),,no store
 V0,0,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,0,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -32,7 +32,7 @@ V0,1,Priority.value,face,every way in (header and timeline),,
 V0,1,Communication.audience,face,every way in (header and timeline),,
 V0,1,Communication.sent_at,face,every way in (header and timeline),,
 V0,1,IncidentRole.role,face,every way in (header and timeline),,
-V0,1,IncidentRole.who,face,every way in (header and timeline),,
+V0,1,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,1,Party.name,face,every way in (header and timeline),,no store
 V0,1,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,1,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -54,7 +54,7 @@ V0,2,Priority.value,face,every way in (header and timeline),,
 V0,2,Communication.audience,face,every way in (header and timeline),,
 V0,2,Communication.sent_at,face,every way in (header and timeline),,
 V0,2,IncidentRole.role,face,every way in (header and timeline),,
-V0,2,IncidentRole.who,face,every way in (header and timeline),,
+V0,2,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,2,Party.name,face,every way in (header and timeline),,no store
 V0,2,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,2,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -74,7 +74,7 @@ V0,3,Priority.value,face,every way in (header and timeline),,
 V0,3,Communication.audience,face,every way in (header and timeline),,
 V0,3,Communication.sent_at,face,every way in (header and timeline),,
 V0,3,IncidentRole.role,face,every way in (header and timeline),,
-V0,3,IncidentRole.who,face,every way in (header and timeline),,
+V0,3,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,3,Party.name,face,every way in (header and timeline),,no store
 V0,3,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,3,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -94,7 +94,7 @@ V0,4,Priority.value,face,every way in (header and timeline),,
 V0,4,Communication.audience,face,every way in (header and timeline),,
 V0,4,Communication.sent_at,face,every way in (header and timeline),,
 V0,4,IncidentRole.role,face,every way in (header and timeline),,
-V0,4,IncidentRole.who,face,every way in (header and timeline),,
+V0,4,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,4,Party.name,face,every way in (header and timeline),,no store
 V0,4,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,4,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -114,7 +114,7 @@ V0,5,Priority.value,face,every way in (header and timeline),,
 V0,5,Communication.audience,face,every way in (header and timeline),,
 V0,5,Communication.sent_at,face,every way in (header and timeline),,
 V0,5,IncidentRole.role,face,every way in (header and timeline),,
-V0,5,IncidentRole.who,face,every way in (header and timeline),,
+V0,5,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,5,Party.name,face,every way in (header and timeline),,no store
 V0,5,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,5,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -135,7 +135,7 @@ V0,6,Priority.value,face,every way in (header and timeline),,
 V0,6,Communication.audience,face,every way in (header and timeline),,
 V0,6,Communication.sent_at,face,every way in (header and timeline),,
 V0,6,IncidentRole.role,face,every way in (header and timeline),,
-V0,6,IncidentRole.who,face,every way in (header and timeline),,
+V0,6,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,6,Party.name,face,every way in (header and timeline),,no store
 V0,6,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,6,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -155,7 +155,7 @@ V0,7,Priority.value,face,every way in (header and timeline),,
 V0,7,Communication.audience,face,every way in (header and timeline),,
 V0,7,Communication.sent_at,face,every way in (header and timeline),,
 V0,7,IncidentRole.role,face,every way in (header and timeline),,
-V0,7,IncidentRole.who,face,every way in (header and timeline),,
+V0,7,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,7,Party.name,face,every way in (header and timeline),,no store
 V0,7,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,7,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -178,7 +178,7 @@ V0,8,Priority.value,face,every way in (header and timeline),,
 V0,8,Communication.audience,face,every way in (header and timeline),,
 V0,8,Communication.sent_at,face,every way in (header and timeline),,
 V0,8,IncidentRole.role,face,every way in (header and timeline),,
-V0,8,IncidentRole.who,face,every way in (header and timeline),,
+V0,8,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,8,Party.name,face,every way in (header and timeline),,no store
 V0,8,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,8,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -205,7 +205,7 @@ V0,S,Priority.value,face,every way in (header and timeline),,
 V0,S,Communication.audience,face,every way in (header and timeline),,
 V0,S,Communication.sent_at,face,every way in (header and timeline),,
 V0,S,IncidentRole.role,face,every way in (header and timeline),,
-V0,S,IncidentRole.who,face,every way in (header and timeline),,
+V0,S,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,S,Party.name,face,every way in (header and timeline),,no store
 V0,S,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,S,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -227,7 +227,7 @@ V0,2.0,Priority.value,face,every way in (header and timeline),,
 V0,2.0,Communication.audience,face,every way in (header and timeline),,
 V0,2.0,Communication.sent_at,face,every way in (header and timeline),,
 V0,2.0,IncidentRole.role,face,every way in (header and timeline),,
-V0,2.0,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.0,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,2.0,Party.name,face,every way in (header and timeline),,no store
 V0,2.0,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,2.0,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -247,7 +247,7 @@ V0,2.1,Priority.value,face,every way in (header and timeline),,
 V0,2.1,Communication.audience,face,every way in (header and timeline),,
 V0,2.1,Communication.sent_at,face,every way in (header and timeline),,
 V0,2.1,IncidentRole.role,face,every way in (header and timeline),,
-V0,2.1,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.1,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,2.1,Party.name,face,every way in (header and timeline),,no store
 V0,2.1,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,2.1,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -268,7 +268,7 @@ V0,2.2,Priority.value,face,every way in (header and timeline),,
 V0,2.2,Communication.audience,face,every way in (header and timeline),,
 V0,2.2,Communication.sent_at,face,every way in (header and timeline),,
 V0,2.2,IncidentRole.role,face,every way in (header and timeline),,
-V0,2.2,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.2,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,2.2,Party.name,face,every way in (header and timeline),,no store
 V0,2.2,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,2.2,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -289,7 +289,7 @@ V0,2.3,Priority.value,face,every way in (header and timeline),,
 V0,2.3,Communication.audience,face,every way in (header and timeline),,
 V0,2.3,Communication.sent_at,face,every way in (header and timeline),,
 V0,2.3,IncidentRole.role,face,every way in (header and timeline),,
-V0,2.3,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.3,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,2.3,Party.name,face,every way in (header and timeline),,no store
 V0,2.3,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,2.3,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -309,7 +309,7 @@ V0,2.4,Priority.value,face,every way in (header and timeline),,
 V0,2.4,Communication.audience,face,every way in (header and timeline),,
 V0,2.4,Communication.sent_at,face,every way in (header and timeline),,
 V0,2.4,IncidentRole.role,face,every way in (header and timeline),,
-V0,2.4,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.4,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,2.4,Party.name,face,every way in (header and timeline),,no store
 V0,2.4,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,2.4,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -329,7 +329,7 @@ V0,2.5,Priority.value,face,every way in (header and timeline),,
 V0,2.5,Communication.audience,face,every way in (header and timeline),,
 V0,2.5,Communication.sent_at,face,every way in (header and timeline),,
 V0,2.5,IncidentRole.role,face,every way in (header and timeline),,
-V0,2.5,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.5,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,2.5,Party.name,face,every way in (header and timeline),,no store
 V0,2.5,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,2.5,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -351,7 +351,7 @@ V0,2.6,Priority.value,face,every way in (header and timeline),,
 V0,2.6,Communication.audience,face,every way in (header and timeline),,
 V0,2.6,Communication.sent_at,face,every way in (header and timeline),,
 V0,2.6,IncidentRole.role,face,every way in (header and timeline),,
-V0,2.6,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.6,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,2.6,Party.name,face,every way in (header and timeline),,no store
 V0,2.6,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,2.6,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -372,7 +372,7 @@ V0,2.7,Priority.value,face,every way in (header and timeline),,
 V0,2.7,Communication.audience,face,every way in (header and timeline),,
 V0,2.7,Communication.sent_at,face,every way in (header and timeline),,
 V0,2.7,IncidentRole.role,face,every way in (header and timeline),,
-V0,2.7,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.7,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,2.7,Party.name,face,every way in (header and timeline),,no store
 V0,2.7,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,2.7,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -395,7 +395,7 @@ V0,2.A,Priority.value,face,every way in (header and timeline),,
 V0,2.A,Communication.audience,face,every way in (header and timeline),,
 V0,2.A,Communication.sent_at,face,every way in (header and timeline),,
 V0,2.A,IncidentRole.role,face,every way in (header and timeline),,
-V0,2.A,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.A,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,2.A,Party.name,face,every way in (header and timeline),,no store
 V0,2.A,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,2.A,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -417,7 +417,7 @@ V0,2.S,Priority.value,face,every way in (header and timeline),,
 V0,2.S,Communication.audience,face,every way in (header and timeline),,
 V0,2.S,Communication.sent_at,face,every way in (header and timeline),,
 V0,2.S,IncidentRole.role,face,every way in (header and timeline),,
-V0,2.S,IncidentRole.who,face,every way in (header and timeline),,
+V0,2.S,IncidentRole.party_id,face,every way in (header and timeline),,
 V0,2.S,Party.name,face,every way in (header and timeline),,no store
 V0,2.S,IncidentEntry.kind,face,every way in (header and timeline),yes,no store
 V0,2.S,IncidentEntry.method_step,face,every way in (header and timeline),yes,no store
@@ -473,6 +473,7 @@ V1,0,Subscription.id,face,walk 05,,
 V1,0,Subscription.component_id,face,walk 05,,
 V1,0,Subscription.event_type,face,walk 05,,
 V1,0,Subscription.is_third_party,face,walk 05,,no store
+V1,0,Subscription.party_id,face,walk 05,,no store
 V1,0,Arrival.kind,one click,,,no store
 V1,0,Party.name,one click,,,no store
 V1,0,Incident.id,link,,,
@@ -524,6 +525,7 @@ V2a,0,Subscription.id,face,walk 05,,
 V2a,0,Subscription.component_id,face,walk 05,,
 V2a,0,Subscription.event_type,face,walk 05,,
 V2a,0,Subscription.is_third_party,face,walk 05,,no store
+V2a,0,Subscription.party_id,face,walk 05,,no store
 V2a,0,Party.name,one click,,,no store
 V2a,0,CI.id,link,,,
 V2a,0,Operation.component_id,link,,,
@@ -536,11 +538,12 @@ V2a,1,Step.right_outcome,face,walk 04; walk 05,,proposed only
 V2a,1,Stage.time_limit,face,walk 02; walk 03; walk 04; walk 05,,not stated (some walks); proposed only (some walks)
 V2a,1,Expectation.stage_id,face,all five walks,,
 V2a,1,Expectation.step_id,face,walk 04; walk 05,,no store
-V2a,1,Expectation.party,face,all five walks,,proposed only
+V2a,1,Expectation.party_id,face,all five walks,,no store
 V2a,1,Expectation.satisfied_when,face,all five walks,,proposed only
 V2a,1,Expectation.objective,face,all five walks,,not stated
 V2a,1,Stage.id,link,,,
 V2a,1,Expectation.id,link,,,
+V2b,2.2,Component.kind,face,all five walks,,
 V2b,2.2,Component.is_third_party,face,walk 01; walk 03; walk 04,,no store
 V2b,2.2,Flow.starts_at,face,all five walks,,
 V2b,2.2,Flow.ends_at,face,walk 01; walk 03; walk 04; walk 05,,
@@ -557,6 +560,7 @@ V2b,2.2,MeasureObservation.value,face,walk 01; walk 02; walk 03; walk 05,,
 V2b,2.2,ImpactStatement.fault_locus,face,walk 05,,no store
 V2b,2.2,BusinessCheck.what_compared,face,walk 04,,no store
 V2b,2.2,Subscription.is_third_party,face,walk 05,,no store
+V2b,2.2,Subscription.party_id,face,all five walks,,no store
 V2b,2.2,Subject.kind,one click,,,
 V2b,2.2,MeasureObservation.window_start,one click,,,
 V2b,2.2,Party.kind,one click,,,no store
@@ -588,6 +592,7 @@ V2b,2.4,Measure.layer,face,walk 01,,
 V2b,2.4,Measure.stage_id,face,walk 02; walk 03,,
 V2b,2.4,MeasureObservation.value,face,all five walks,,
 V2b,2.4,Subject.kind,one click,,,
+V2b,2.4,Component.kind,one click,,,
 V2b,2.4,MoveHop.sequence,one click,,,
 V2b,2.4,MeasureObservation.window_start,one click,,,
 V2b,2.4,Subject.id,link,,,
@@ -666,6 +671,7 @@ V3,0,State.flow_id,link,,,
 V3,0,DependencyNotice.arrival_id,link,,,no store
 V3,0,Subscription.id,link,,,
 V3,0,Subscription.component_id,link,,,
+V3,0,Subscription.party_id,link,,,no store
 V3,2,Component.ci_id,face,walk 01,,not stated
 V3,2,Case.correlation_id,face,walk 01,,
 V3,2,Case.last_state,face,walk 03,,
@@ -788,7 +794,7 @@ V3,5,Case.flow_id,face,walk 01,,
 V3,5,Case.correlation_id,face,walk 01,,
 V3,5,Case.id_in_telemetry,face,walk 01,,no store
 V3,5,Case.value,face,all five walks,,
-V3,5,Case.who,face,all five walks,,
+V3,5,Case.party_id,face,all five walks,,
 V3,5,Case.channel,face,walk 01; walk 02; walk 03,,no store
 V3,5,Move.id,face,walk 02,,
 V3,5,Move.from_state,face,walk 02,,
@@ -915,12 +921,15 @@ V4,2,CheckFinding.found,face,walk 04,,no store
 V4,2,DependencyNotice.words,face,walk 05,,no store
 V4,2,DependencyNotice.says_from,face,walk 05,,no store
 V4,2,MeasureObservation.value,face,walk 05,,
+V4,2,IncidentChange.status,one click,,,no store
 V4,2,Component.id,link,,,
 V4,2,CI.id,link,,,
 V4,2,Move.id,link,,,
 V4,2,Expectation.id,link,,,
 V4,2,Change.id,link,,,
 V4,2,KnownError.id,link,,,
+V4,2,IncidentChange.incident_id,link,,,no store
+V4,2,IncidentChange.change_id,link,,,no store
 V4,2.1,Component.ci_id,face,walk 01,,not stated
 V4,2.1,Component.version,face,all five walks,,no store
 V4,2.1,ComponentCall.caller_id,face,walk 01,,
@@ -929,6 +938,8 @@ V4,2.1,MoveComponent.role,face,walk 02; walk 03; walk 04; walk 05,,
 V4,2.1,Change.component_id,face,all five walks,,
 V4,2.1,Change.time,face,all five walks,,
 V4,2.1,Change.kind,face,all five walks,,
+V4,2.1,IncidentChange.change_id,face,every way in (recorded here),yes,no store
+V4,2.1,IncidentChange.status,face,every way in (recorded here),yes,no store
 V4,2.1,DependencyNotice.words,face,walk 05,,no store
 V4,2.1,MeasureObservation.value,face,all five walks,,
 V4,2.1,Stage.expected_arrivals,face,all five walks,,not stated
@@ -938,6 +949,7 @@ V4,2.1,CI.id,link,,,
 V4,2.1,ComponentCall.callee_id,link,,,
 V4,2.1,MoveComponent.move_id,link,,,
 V4,2.1,Change.id,link,,,
+V4,2.1,IncidentChange.incident_id,link,,,no store
 V5,2.3,Component.id,face,all five walks,,
 V5,2.3,Move.id,face,all five walks,,
 V5,2.3,Hop.hop_id,face,walk 02; walk 03; walk 05,,no store
@@ -954,7 +966,7 @@ V5,2.3,KnownError.diagnosis,face,all five walks,,
 V5,2.3,Hop.target,one click,,,
 V5,2.3,KnownError.id,link,,,
 V5,2.5,Incident.notes,face,all five walks,yes,
-V5,2.5,Component.owner,face,walk 03,,not stated (some walks); proposed only (some walks)
+V5,2.5,Component.owner_party_id,face,walk 03,,no store (some walks); not stated (some walks)
 V5,2.5,Measure.counted_how,face,walk 04; walk 05,,
 V5,2.5,MeasureObservation.value,face,walk 04; walk 05,,
 V5,2.5,FailureMode.id,face,walk 04; walk 05,,
@@ -967,6 +979,7 @@ V5,2.5,IncidentCase.harm_as_of,face,walk 03; walk 04,,no store
 V5,2.5,IncidentCase.failure_mode_id,face,walk 03; walk 04; walk 05,yes,no store
 V5,2.5,OutcomeComparison.actual,face,walk 04,,no store
 V5,2.5,SubscriptionPost.outcome,face,walk 05,,no store
+V5,2.5,IncidentChange.status,one click,,,no store
 V5,2.5,Incident.id,link,,,
 V5,2.5,IncidentCase.incident_id,link,,,no store
 V5,2.5,SubscriptionPost.case_key,link,,,no store
@@ -979,6 +992,7 @@ V5,2.6,Location.component_id,face,all five walks,yes,no store
 V5,2.6,Location.operation_name,face,every way in (recorded here),yes,no store
 V5,2.6,Location.code_ref,face,all five walks,yes,no store
 V5,2.6,Location.mitigation_kind,face,all five walks,yes,no store
+V5,2.6,Location.remedy_id,face,every way in (recorded here),yes,no store
 V5,2.6,Operation.operation_name,one click,,,
 V5,2.6,Incident.id,link,,,
 V5,2.6,Component.id,link,,,
@@ -996,8 +1010,9 @@ V5,2.7,Incident.id,link,,,
 V5,2.7,Component.id,link,,,
 V5,2.7,CI.id,link,,,
 V5,2.7,IncidentProblem.incident_id,link,,,
-V5,2.A,Component.owner,face,walk 03; walk 04; walk 05,,not stated (some walks); proposed only (some walks)
+V5,2.A,Component.owner_party_id,face,walk 03; walk 04; walk 05,,no store (some walks); not stated (some walks)
 V5,2.A,Component.version,face,walk 01,,no store
+V5,2.A,ComponentParty.party_id,face,all five walks,,no store
 V5,2.A,FailureMode.remedy_id,face,all five walks,,not stated (some walks)
 V5,2.A,Remedy.action,face,all five walks,,
 V5,2.A,Remedy.kind,face,all five walks,,
@@ -1007,9 +1022,11 @@ V5,2.A,Change.time,face,walk 01,,
 V5,2.A,Item.id,face,walk 04,,
 V5,2.A,CheckFinding.found,face,walk 04,,no store
 V5,2.A,Component.id,link,,,
+V5,2.A,ComponentParty.component_id,link,,,no store
 V5,2.A,FailureMode.id,link,,,
 V5,2.A,Remedy.id,link,,,
 V5,2.A,Change.id,link,,,
+V5,2.A,Location.remedy_id,link,,,no store
 V5,2.A,Party.party_id,link,,,no store
 V6,7,Component.criticality,face,all five walks,,no store
 V6,7,Priority.incident_id,face,all five walks,,
@@ -1022,13 +1039,13 @@ V6,7,Role.duty,one click,,,no store
 V6,7,Incident.id,link,,,
 V6,7,Component.id,link,,,
 V6,7,ImpactStatement.id,link,,,no store
-V6,S,Component.owner,face,walk 05,,not stated (some walks); proposed only (some walks)
-V6,S,Component.on_call,face,all five walks,,not stated (some walks); proposed only (some walks)
+V6,S,Component.owner_party_id,face,walk 05,,no store (some walks); not stated (some walks)
+V6,S,Component.on_call_party_id,face,all five walks,,no store (some walks); not stated (some walks)
 V6,S,FailureMode.customer_told,face,walk 01; walk 02; walk 03; walk 04,,no store
 V6,S,SeverityScheme.id,face,all five walks,,no store
 V6,S,SeverityScheme.major_threshold,face,all five walks,,
 V6,S,IncidentRole.role,face,all five walks,yes,
-V6,S,IncidentRole.who,face,all five walks,yes,
+V6,S,IncidentRole.party_id,face,all five walks,yes,
 V6,S,State.visible_to_customer,face,walk 03; walk 04; walk 05,,no store
 V6,S,Subscription.is_third_party,face,walk 05,,no store
 V6,S,Role.name,one click,,,no store
@@ -1037,13 +1054,16 @@ V6,S,Incident.id,link,,,
 V6,S,Component.id,link,,,
 V6,S,FailureMode.id,link,,,
 V6,S,IncidentRole.incident_id,link,,,
-V6,2.S,Component.owner,face,all five walks,,not stated (some walks); proposed only (some walks)
-V6,2.S,Component.on_call,face,all five walks,,not stated (some walks); proposed only (some walks)
+V6,2.S,Component.kind,face,all five walks,,
+V6,2.S,Component.owner_party_id,face,all five walks,,no store (some walks); not stated (some walks)
+V6,2.S,Component.on_call_party_id,face,all five walks,,no store (some walks); not stated (some walks)
 V6,2.S,Component.is_third_party,face,walk 01; walk 02; walk 03; walk 04,,no store
+V6,2.S,ComponentParty.party_id,face,all five walks,,no store
 V6,2.S,SeverityScheme.major_threshold,face,walk 01,,
 V6,2.S,IncidentRole.role,face,all five walks,yes,
-V6,2.S,IncidentRole.who,face,walk 01,yes,
+V6,2.S,IncidentRole.party_id,face,walk 01,yes,
 V6,2.S,Subscription.is_third_party,face,walk 05,,no store
+V6,2.S,Subscription.party_id,face,all five walks,,no store
 V6,2.S,Party.name,one click,,,no store
 V6,2.S,Party.kind,one click,,,no store
 V6,2.S,Party.contact_ref,one click,,,no store
@@ -1052,17 +1072,18 @@ V6,2.S,Role.name,one click,,,no store
 V6,2.S,Role.duty,one click,,,no store
 V6,2.S,Incident.id,link,,,
 V6,2.S,Component.id,link,,,
+V6,2.S,ComponentParty.component_id,link,,,no store
 V6,2.S,SeverityScheme.id,link,,,no store
 V6,2.S,IncidentRole.incident_id,link,,,
 V6,2.S,Party.party_id,link,,,no store
 V7,8,Arrival.incident_id,face,walk 02; walk 03,,no store (some walks)
 V7,8,Arrival.party_id,face,walk 02; walk 03; walk 04; walk 05,,no store
-V7,8,Component.owner,face,every way in (owner of the part located),,not stated (some walks); proposed only (some walks)
-V7,8,Case.who,face,walk 04; walk 05,,
+V7,8,Component.owner_party_id,face,every way in (owner of the part located),,no store (some walks); not stated (some walks)
+V7,8,Case.party_id,face,walk 04; walk 05,,
 V7,8,Case.last_state,face,walk 03,,
 V7,8,Case.waiting_since,face,walk 03,,
 V7,8,Expectation.step_id,face,walk 04,,no store
-V7,8,Expectation.party,face,all five walks,,proposed only
+V7,8,Expectation.party_id,face,all five walks,,no store
 V7,8,FailureMode.customer_told,face,walk 03; walk 04,,no store
 V7,8,ImpactStatement.impacted,face,every way in (the statement),,no store
 V7,8,ImpactStatement.window_start,face,every way in (the statement),,no store

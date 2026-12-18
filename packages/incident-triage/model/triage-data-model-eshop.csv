@@ -28,16 +28,18 @@ Component.ci_id,walk 02,subjects.application_id,blank in eShop,blank; no CMDB,wa
 Component.ci_id,walk 03,subjects.application_id,blank in eShop,blank; no CMDB,walk 01; walk 02; walk 03; walk 04; walk 05
 Component.ci_id,walk 04,subjects.application_id,blank in eShop,blank; no CMDB,walk 01; walk 02; walk 03; walk 04; walk 05
 Component.ci_id,walk 05,subjects.application_id,blank in eShop,blank; no CMDB,walk 01; walk 02; walk 03; walk 04; walk 05
-Component.owner,walk 01,subjects.owner; subjects.owner_as_of,exists (proposed),proposed: the team that deploys the eShop AppHost; no source names a team (2026-08-28),walk 01; walk 02; walk 03; walk 04; walk 05
-Component.owner,walk 02,subjects.owner; subjects.owner_as_of,exists (proposed),"S15, S07: proposed: the team that deploys the eShop AppHost; no source names a team (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
-Component.owner,walk 03,subjects.owner; subjects.owner_as_of,blank in eShop,"S17: blank, not even proposed; S05: proposed: the team that deploys the eShop AppHost (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
-Component.owner,walk 04,subjects.owner; subjects.owner_as_of,exists (proposed),S07 and S13: proposed: the team that deploys the eShop AppHost; no source names a team (2026-08-28),walk 01; walk 02; walk 03; walk 04; walk 05
-Component.owner,walk 05,subjects.owner; subjects.owner_as_of,exists (proposed),S18: proposed: each subscriber; no source names one (2026-08-28). S11: proposed: the team that deploys the eShop AppHost,walk 01; walk 02; walk 03; walk 04; walk 05
-Component.on_call,walk 01,subjects.responder; subjects.responder_as_of,exists (proposed),proposed: that team's on-call; no source names one (2026-08-28),walk 01; walk 02; walk 03; walk 04; walk 05
-Component.on_call,walk 02,subjects.responder; subjects.responder_as_of,exists (proposed),"S15, S07: proposed: that team's on-call; no source names one (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
-Component.on_call,walk 03,subjects.responder; subjects.responder_as_of,blank in eShop,"S17: blank, not even proposed; S05: proposed: that team's on-call (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
-Component.on_call,walk 04,subjects.responder; subjects.responder_as_of,exists (proposed),S07 and S13: proposed: that team's on-call; no source names one (2026-08-28),walk 01; walk 02; walk 03; walk 04; walk 05
-Component.on_call,walk 05,subjects.responder; subjects.responder_as_of,exists (proposed),S18: proposed: each subscriber (2026-08-28),walk 01; walk 02; walk 03; walk 04; walk 05
+Component.kind,walk 03,"subjects.part_kind, in the register's own words",exists,"S17: person, so people; S05: API service, S12: database, S10: identity provider, so software",walk 03; walk 05
+Component.kind,walk 05,"subjects.part_kind, in the register's own words",exists,"S18: third-party API, so an outside endpoint; S11: API service, S14: database, S15: message broker, so software",walk 03; walk 05
+Component.owner_party_id,walk 01,subjects.owner; subjects.owner_as_of,missing,"text only, no party record: proposed: the team that deploys the eShop AppHost; no source names a team (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
+Component.owner_party_id,walk 02,subjects.owner; subjects.owner_as_of,missing,"text only, no party record: S15, S07: proposed: the team that deploys the eShop AppHost; no source names a team (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
+Component.owner_party_id,walk 03,subjects.owner; subjects.owner_as_of,blank in eShop,"S17: blank, not even proposed; S05: text only, no party record: proposed: the team that deploys the eShop AppHost (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
+Component.owner_party_id,walk 04,subjects.owner; subjects.owner_as_of,missing,"text only, no party record: S07 and S13: proposed: the team that deploys the eShop AppHost; no source names a team (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
+Component.owner_party_id,walk 05,subjects.owner; subjects.owner_as_of,missing,"S18: blank, a part standing for every subscriber's endpoint, whose runner is held per subscription (Subscription.party_id); the register's text says 'proposed: each subscriber'. S11: text only, no party record: proposed: the team that deploys the eShop AppHost",walk 01; walk 02; walk 03; walk 04; walk 05
+Component.on_call_party_id,walk 01,subjects.responder; subjects.responder_as_of,missing,"text only, no party record: proposed: that team's on-call; no source names one (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
+Component.on_call_party_id,walk 02,subjects.responder; subjects.responder_as_of,missing,"text only, no party record: S15, S07: proposed: that team's on-call; no source names one (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
+Component.on_call_party_id,walk 03,subjects.responder; subjects.responder_as_of,blank in eShop,"S17: blank, not even proposed; S05: text only, no party record: proposed: that team's on-call (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
+Component.on_call_party_id,walk 04,subjects.responder; subjects.responder_as_of,missing,"text only, no party record: S07 and S13: proposed: that team's on-call; no source names one (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
+Component.on_call_party_id,walk 05,subjects.responder; subjects.responder_as_of,missing,"S18: blank, as for its owner; the register's text says 'proposed: each subscriber' (2026-08-28)",walk 01; walk 02; walk 03; walk 04; walk 05
 Component.version,walk 01,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
 Component.version,walk 02,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
 Component.version,walk 03,nothing holds it,missing,-,walk 01; walk 02; walk 03; walk 04; walk 05
@@ -154,6 +156,8 @@ ComponentFlow.position,walk 04,nothing holds it,missing,"within, if S07; the she
 ComponentFlow.run_by,walk 04,missing (derivable once Component.is_third_party is held),missing,S07: not recorded; the shelf is no part,walk 01; walk 02; walk 03; walk 04; walk 05
 ComponentFlow.position,walk 05,nothing holds it,missing,"within, read by a person: S18 serves steps 10 and 12, between F1's start (the order written) and its end (delivered)",walk 01; walk 02; walk 03; walk 04; walk 05
 ComponentFlow.run_by,walk 05,missing (derivable once Subscription.is_third_party is held),missing,"both, by subscription: the notifying partner's is a third party's (inv); a receiver the AppHost runs would be ours (set-aside.csv)",walk 01; walk 02; walk 03; walk 04; walk 05
+ComponentParty.component_id,walk 03,nothing holds it: subjects.csv names a part made of people by its people (S17's name and part_kind) but keeps no party and no link to one,missing,S17,walk 03
+ComponentParty.party_id,walk 03,nothing holds it: subjects.csv names a part made of people by its people (S17's name and part_kind) but keeps no party and no link to one,missing,"Fulfilment staff, known only as S17's name; no party record, and whether they are the shop's own staff is not recorded",walk 03
 Case.case_key,walk 01,"nothing holds it: ordering.requests holds the request id and ordering.orders the Order.Id, with no link between them",missing,x-requestid serves until the order exists; it cannot be followed to Order.Id,walk 01; walk 03
 Case.case_key,walk 03,nothing holds it: a created order is named by Order.Id (Case.id); no other case key is kept,missing,"none needed here: the customer gave the order number, which names a created order",walk 01; walk 03
 Case.id,walk 01,maintained elsewhere: application database (ordering.orders Id); named in flows.case_identifier,maintained elsewhere,none: no order row exists for the 97 (inv),walk 01; walk 02; walk 03; walk 04; walk 05
@@ -170,11 +174,11 @@ Case.value,walk 02,maintained elsewhere: application database (ordering.orders);
 Case.value,walk 03,maintained elsewhere: application database (ordering.orders); named in case-attributes.csv,maintained elsewhere,"the 37 orders' totals are held, not summed: what the harmed cases are worth is not stated while harm is unknown. If someone in fulfilment answers (inv): 2,960 over the 15 impacted",walk 01; walk 02; walk 03; walk 04; walk 05
 Case.value,walk 04,maintained elsewhere: application database (ordering.orders); named in case-attributes.csv,maintained elsewhere,"the 19 order totals are held, but they are not what this harm costs: the cost is in stock units",walk 01; walk 02; walk 03; walk 04; walk 05
 Case.value,walk 05,maintained elsewhere: application database (ordering.orders); named in case-attributes.csv,maintained elsewhere,the order totals are held; not what a missed post costs,walk 01; walk 02; walk 03; walk 04; walk 05
-Case.who,walk 01,maintained elsewhere: application database (ordering.orders buyer); named in case-attributes.csv,maintained elsewhere,buyer IdentityGuid; no buyer row before L01 completes,walk 01; walk 02; walk 03; walk 04; walk 05
-Case.who,walk 02,maintained elsewhere: application database (ordering.orders buyer); named in case-attributes.csv,maintained elsewhere,buyer: 198 buyers (inv),walk 01; walk 02; walk 03; walk 04; walk 05
-Case.who,walk 03,maintained elsewhere: application database (ordering.orders buyer); named in case-attributes.csv,maintained elsewhere,the buyers of the 37 (inv); the reporter is the buyer of 4931. If someone in fulfilment answers (inv): 15 buyers,walk 01; walk 02; walk 03; walk 04; walk 05
-Case.who,walk 04,maintained elsewhere: application database (ordering.orders buyer); named in case-attributes.csv,maintained elsewhere,the 19 buyers (inv); none is known to be harmed,walk 01; walk 02; walk 03; walk 04; walk 05
-Case.who,walk 05,maintained elsewhere: application database (ordering.orders buyer); named in case-attributes.csv,maintained elsewhere,the 35 buyers (inv); none affected,walk 01; walk 02; walk 03; walk 04; walk 05
+Case.party_id,walk 01,maintained elsewhere: application database (ordering.orders buyer); named in case-attributes.csv,maintained elsewhere,buyer IdentityGuid; no buyer row before L01 completes,walk 01; walk 02; walk 03; walk 04; walk 05
+Case.party_id,walk 02,maintained elsewhere: application database (ordering.orders buyer); named in case-attributes.csv,maintained elsewhere,buyer: 198 buyers (inv),walk 01; walk 02; walk 03; walk 04; walk 05
+Case.party_id,walk 03,maintained elsewhere: application database (ordering.orders buyer); named in case-attributes.csv,maintained elsewhere,the buyers of the 37 (inv); the reporter is the buyer of 4931. If someone in fulfilment answers (inv): 15 buyers,walk 01; walk 02; walk 03; walk 04; walk 05
+Case.party_id,walk 04,maintained elsewhere: application database (ordering.orders buyer); named in case-attributes.csv,maintained elsewhere,the 19 buyers (inv); none is known to be harmed,walk 01; walk 02; walk 03; walk 04; walk 05
+Case.party_id,walk 05,maintained elsewhere: application database (ordering.orders buyer); named in case-attributes.csv,maintained elsewhere,the 35 buyers (inv); none affected,walk 01; walk 02; walk 03; walk 04; walk 05
 Case.channel,walk 01,nothing holds it,missing,web front end or app; not held,walk 01; walk 02; walk 03
 Case.channel,walk 02,nothing holds it,missing,not held,walk 01; walk 02; walk 03
 Case.channel,walk 03,nothing holds it,missing,not held,walk 01; walk 02; walk 03
@@ -277,11 +281,11 @@ Expectation.stage_id,walk 05,expectations.stage,exists,ST3 (e4); ST4 (e5),walk 0
 Expectation.step_id,walk 01,nothing holds it,missing,-,walk 01; walk 04; walk 05
 Expectation.step_id,walk 04,nothing holds it,missing,none: no expectation names step 9 or stock,walk 01; walk 04; walk 05
 Expectation.step_id,walk 05,nothing holds it,missing,none: no expectation names step 10 or 12,walk 01; walk 04; walk 05
-Expectation.party,walk 01,expectations.party,exists (proposed),the customer who placed the order,walk 01; walk 02; walk 03; walk 04; walk 05
-Expectation.party,walk 02,expectations.party,exists (proposed),the customer who placed the order,walk 01; walk 02; walk 03; walk 04; walk 05
-Expectation.party,walk 03,expectations.party,exists (proposed),the customer who placed the order,walk 01; walk 02; walk 03; walk 04; walk 05
-Expectation.party,walk 04,expectations.party,exists (proposed),e4: the customer who placed the order; no party for step 9,walk 01; walk 02; walk 03; walk 04; walk 05
-Expectation.party,walk 05,expectations.party,exists (proposed),"e4 and e5: the customer who placed the order; no party for steps 10 and 12; e8, the subscriber, is F4's",walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.party_id,walk 01,expectations.party,missing,"text only, no party record: the customer who placed the order",walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.party_id,walk 02,expectations.party,missing,"text only, no party record: the customer who placed the order",walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.party_id,walk 03,expectations.party,missing,"text only, no party record: the customer who placed the order",walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.party_id,walk 04,expectations.party,missing,"text only, no party record: e4: the customer who placed the order; no party for step 9",walk 01; walk 02; walk 03; walk 04; walk 05
+Expectation.party_id,walk 05,expectations.party,missing,"text only, no party record: e4 and e5: the customer who placed the order; no party for steps 10 and 12; e8, the subscriber, is F4's",walk 01; walk 02; walk 03; walk 04; walk 05
 Expectation.satisfied_when,walk 01,expectations.satisfied_when,exists (proposed),one order row in Submitted for the checkout (L01),walk 01; walk 02; walk 03; walk 04; walk 05
 Expectation.satisfied_when,walk 02,expectations.satisfied_when,exists (proposed),"the order in Paid (L06), or Cancelled for lack of stock or the customer's request (L05, L08-L10)",walk 01; walk 02; walk 03; walk 04; walk 05
 Expectation.satisfied_when,walk 03,expectations.satisfied_when,exists (proposed),the order in Shipped (L13),walk 01; walk 02; walk 03; walk 04; walk 05
@@ -526,6 +530,7 @@ Location.mitigation_kind,walk 02,nothing holds it,missing,"re-drive (FM29 > RM1)
 Location.mitigation_kind,walk 03,nothing holds it,missing,re-drive (FM114 > RM14),walk 01; walk 02; walk 03; walk 04; walk 05
 Location.mitigation_kind,walk 04,nothing holds it,missing,correct the record: none of the register's remedy kinds,walk 01; walk 02; walk 03; walk 04; walk 05
 Location.mitigation_kind,walk 05,nothing holds it,missing,"act through the third party, then resend: no remedy in the register",walk 01; walk 02; walk 03; walk 04; walk 05
+Location.remedy_id,walk 03,nothing holds it,missing,"RM14, reached only through FM114 (FailureMode.remedy_id); the location, suspected at S17, holds none",walk 03
 Communication.incident_id,walk 01,maintained elsewhere: incident communications,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
 Communication.incident_id,walk 02,maintained elsewhere: incident communications,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
 Communication.incident_id,walk 03,maintained elsewhere: incident communications,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
@@ -559,6 +564,12 @@ IncidentProblem.problem_id,walk 02,maintained elsewhere: problem records,maintai
 IncidentProblem.problem_id,walk 03,maintained elsewhere: problem records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
 IncidentProblem.problem_id,walk 04,maintained elsewhere: problem records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
 IncidentProblem.problem_id,walk 05,maintained elsewhere: problem records,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentChange.incident_id,walk 03,nothing holds it: the incident record keeps no list of the changes suspected,missing,-,walk 03; walk 05
+IncidentChange.incident_id,walk 05,nothing holds it: the incident record keeps no list of the changes suspected,missing,-,walk 03; walk 05
+IncidentChange.change_id,walk 03,nothing holds it: the incident record keeps no list of the changes suspected; change records are searched by name,missing,"none suspected: no change found on S05, S12 or S10 (inv); S17 is a person, and the register names no record of changes to its work",walk 03; walk 05
+IncidentChange.change_id,walk 05,nothing holds it: the incident record keeps no list of the changes suspected; change records are searched by name,missing,"none suspected on our parts: no change on S05, S11, S14 or S15 since noon (inv); S18's changes are the partner's, in no record of ours",walk 03; walk 05
+IncidentChange.status,walk 03,nothing holds it,missing,-,walk 03; walk 05
+IncidentChange.status,walk 05,nothing holds it,missing,-,walk 03; walk 05
 Role.name,walk 01,"nothing holds it: the method defines no roles (THINKING.md section 8, known gaps)",missing,-,walk 01
 Role.duty,walk 01,nothing holds it,missing,-,walk 01
 IncidentRole.incident_id,walk 01,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
@@ -571,11 +582,11 @@ IncidentRole.role,walk 02,maintained elsewhere: incident record,maintained elsew
 IncidentRole.role,walk 03,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
 IncidentRole.role,walk 04,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
 IncidentRole.role,walk 05,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
-IncidentRole.who,walk 01,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
-IncidentRole.who,walk 02,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
-IncidentRole.who,walk 03,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
-IncidentRole.who,walk 04,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
-IncidentRole.who,walk 05,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.party_id,walk 01,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.party_id,walk 02,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.party_id,walk 03,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.party_id,walk 04,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
+IncidentRole.party_id,walk 05,maintained elsewhere: incident record,maintained elsewhere,-,walk 01; walk 02; walk 03; walk 04; walk 05
 HealthQuestion.arrival_id,walk 02,nothing holds it: the register keeps no record of a question,missing,-,walk 02; stage 3 close
 HealthQuestion.flow_id,walk 02,nothing holds it,missing,F1,walk 02
 Arrival.party_id,walk 02,nothing holds it,missing,a manager (inv),walk 02; walk 03; walk 04; walk 05; stage 3 close
@@ -674,6 +685,7 @@ Subscription.id,walk 05,maintained elsewhere: webhooks database,maintained elsew
 Subscription.component_id,walk 05,maintained elsewhere: webhooks database; subjects S18 stands for every URL a subscriber registered,maintained elsewhere,"S18, for every subscription",walk 05
 Subscription.event_type,walk 05,maintained elsewhere: webhooks database,maintained elsewhere,OrderPaid or OrderShipped: every subscription of a type receives every order (L12 if_not),walk 05
 Subscription.is_third_party,walk 05,"nothing holds it: the webhooks database keeps the URL a subscriber registered, not who runs it",missing,"the notifying partner's: a third party (inv); set-aside.csv says the AppHost runs a receiver of its own, so a subscriber can be ours",walk 05
+Subscription.party_id,walk 05,"nothing holds it: the webhooks database keeps the URL a subscriber registered, not who holds it; subjects.csv gives S18's owner as 'proposed: each subscriber'",missing,"the notifying partner, for its own subscription (inv); no other subscriber is named",walk 05
 SubscriptionPost.case_key,walk 05,"nothing holds it: nothing records which subscriptions were posted for an order or what each answered (measure-gaps.csv, step 10, 'was its outcome right': no record)",missing,-,walk 05
 SubscriptionPost.subscription_id,walk 05,"nothing holds it: nothing records which subscriptions were posted for an order or what each answered (measure-gaps.csv, step 10, 'was its outcome right': no record)",missing,-,walk 05
 SubscriptionPost.outcome,walk 05,"nothing holds it: nothing records which subscriptions were posted for an order or what each answered (measure-gaps.csv, step 10, 'was its outcome right': no record)",missing,"unknown for every post of the 35; M79 counts attempts, retries included, across all subscribers: 7 server errors and no client errors (inv), tied to no post",walk 05
@@ -685,7 +697,7 @@ Arrival.arrived_at,stage 3 close,"nothing in the register holds it: alerts.csv h
 Arrival.party_id,stage 3 close,"nothing holds it: arrivals other than alerts are not recorded, and no register of parties exists",missing,-,walk 02; walk 03; walk 04; walk 05; stage 3 close
 Party.party_id,stage 3 close,"nothing holds parties as one set. Customers are held elsewhere as buyers in the ordering store (case-attributes.csv F1, Buyer); a webhook subscriber only as the URL it registered, in the webhooks database (subjects.csv S18); teams are proposed, not named (subjects.csv owner column)",missing,-,stage 3 close
 Party.name,stage 3 close,as for Party.party_id: no one record; the register names no subscriber and no team,missing,"the customer who placed order 4931 (walk 03); the partner that receives the posts (inv, walk 05); the team that deploys the eShop AppHost (proposed)",stage 3 close
-Party.kind,stage 3 close,nothing holds it,missing,"customer; partner (webhook subscriber); our own staff (the team that deploys the eShop AppHost, proposed; fulfilment staff, subjects.csv S17)",stage 3 close
+Party.kind,stage 3 close,nothing holds it,missing,"customer; partner (webhook subscriber); our own staff (the team that deploys the eShop AppHost, proposed); fulfilment staff (subjects.csv S17), whose role, ours or another party's, is not recorded",stage 3 close
 Party.contact_ref,stage 3 close,"nothing holds it: subjects.csv says 'no source names one' for the subscriber (S18) and for the on-call (S10); a customer's sign-in identity is in the identity store, set aside as out of scope (set-aside.csv), and whether it holds a usable contact was not read",missing,-,stage 3 close
 Party.maintained_where,stage 3 close,nothing holds it,missing,-,stage 3 close
 Alert.arrival_id,stage 3 close,monitoring (the alert's own id); nothing holds it as an arrival,maintained elsewhere,-,walk 01; stage 3 close

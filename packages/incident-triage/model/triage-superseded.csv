@@ -22,3 +22,8 @@ HealthQuestion>Incident,Arrival>Incident,each subtype's link to its incident is 
 Report>Incident,Arrival>Incident,each subtype's link to its incident is now the supertype's,stage 3 close
 BusinessCheck>Incident,Arrival>Incident,each subtype's link to its incident is now the supertype's,stage 3 close
 DependencyNotice>Incident,Arrival>Incident,each subtype's link to its incident is now the supertype's,stage 3 close
+Component.owner,Component.owner_party_id,"the free text is now a reference to a Party, zero or one per part (conceptual model change 3)",conceptual model
+Component.on_call,Component.on_call_party_id,"the free text is now a reference to a Party, zero or one per part (conceptual model change 3)",conceptual model
+Expectation.party,Expectation.party_id,the free text is now a reference to a Party (conceptual model change 5),conceptual model
+Case.who,Case.party_id,the free text is now a reference to a Party (conceptual model change 5),conceptual model
+IncidentRole.who,IncidentRole.party_id,the free text is now a reference to a Party (conceptual model change 5),conceptual model

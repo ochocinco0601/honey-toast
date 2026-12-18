@@ -69,9 +69,9 @@ The result, face against `fed_by` per view: V0 18/35, V1 37/45, V2a 51/60, V2b 3
 
 - **No store** (missing, not emitted): the model's store does not exist in eShop. A real gap.
 - **Not stated** (blank in eShop): the store exists and is empty. For `Expectation.objective` and `Stage.time_limit` the walks call that a correct result where no one states a bound. It is a finding about the business, not about the view.
-- **Proposed only** (exists (proposed)): the value is a proposal with no source, such as `Component.owner` and `on_call`, or `Expectation.party` and `satisfied_when`.
+- **Proposed only** (exists (proposed)): the value is a proposal with no source, such as `Expectation.satisfied_when`. The keys to a party that replaced the proposed text owner, on-call and who counts on an expectation (`Component.owner_party_id`, `Component.on_call_party_id`, `Expectation.party_id`) are no store: the register's proposal is text, and no party is held.
 
-"(some walks)" means only some walks' rows say so. The stage 3 close's scenario rows are not counted as walks; an attribute that only a close maps is marked "(no walk)". Gaps per view, no store / not stated / proposed only: V0 24/0/0, V1 31/1/0, V2a 15/3/4, V2b 16/0/0, V3 65/7/2, V4 13/3/0, V5 20/7/1, V6 16/2/2, V7 17/1/2. The ones that matter most: in V1 the arrival and its kind are not held, so no way in can be logged; V0's running record has no store; V3 has no store for which cases an incident covers (`IncidentCase`), and no baseline; V6 has no severity scheme link; V7 has no store for the statement.
+"(some walks)" means only some walks' rows say so. The stage 3 close's scenario rows are not counted as walks; an attribute that only a close maps is marked "(no walk)". Gaps per view, no store / not stated / proposed only (from `views.csv`): V0 24/0/0, V1 33/1/0, V2a 20/3/3, V2b 17/0/0, V3 69/7/3, V4 19/4/0, V5 26/7/0, V6 21/2/0, V7 20/1/0. The ones that matter most: in V1 the arrival and its kind are not held, so no way in can be logged; V0's running record has no store; V3 has no store for which cases an incident covers (`IncidentCase`), and no baseline; V6 has no severity scheme link; V7 has no store for the statement.
 
 ## Model additions
 

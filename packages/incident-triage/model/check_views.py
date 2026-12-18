@@ -16,7 +16,8 @@ Checks:
 - ways in: every way in in ways_in.csv has one row in view-ways-in.csv, its opens_on and moves_to views serve step 0,
   its arrival entity exists (or it says it has none), and a way with a walk names a walk that exists;
 - tiers: a link is a reference (a foreign key or an identifier); gap kinds are the three named ones.
-Also reports, without failing, the attributes (links aside) a step uses that are on no face of its views for any way in (a
+Also reports, without failing, the attributes a view's shows phrase promises but that view draws at no step (a link is
+not drawn), and the attributes (links aside) a step uses that are on no face of its views for any way in (a
 step's attribute should be on a face or one click away), and the face sizes per view, step and way in.
 
 This is verification, not validation: it cannot say whether a responder can do the step on the view. The competency
@@ -174,6 +175,12 @@ def main():
     print(f"face per view, step and way in: largest {max(sizes.values())}, median {sorted(sizes.values())[len(sizes) // 2]}")
     print(f"Used at a step, not a link, but on no face of its views for any walked way in ({len(noface)}): "
           + "; ".join(noface))
+    # report: an attribute a view's shows phrase promises that renders on that view at no step, on the face or one
+    # click away (a link is not drawn). Not a failure: identifiers named in a phrase (a case's key, a move's id) are
+    # shown through the rows they key, and five such phrases exist; a failing check would need each judged first.
+    rendered = {(r["view_id"], r["attribute"]) for r in fields if r["tier"] in ("face", "one click")}
+    unshown = sorted({f"{r['view_id']} {a}" for r in shows for a in split(r["fed_by"]) if (r["view_id"], a) not in rendered})
+    print(f"Promised by a shows phrase but drawn nowhere on its view ({len(unshown)}): " + "; ".join(unshown))
     for f in fails:
         print("FAIL: " + f)
     print("OK" if not fails else f"{len(fails)} failures")

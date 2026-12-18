@@ -99,6 +99,7 @@ ENTITY_KIND = {
     "NoticeComponent": ("Notice's component", None), "SubscriptionPost": ("Subscription post", None),
     "MeasureObservation": ("Measure reading", None), "SeverityScheme": ("Severity scheme", None),
     "KnownError": ("Known error", None), "OperationStep": ("Operation's step", None),
+    "IncidentChange": ("Suspected change", None), "ComponentParty": ("Who performs the component", None),
 }
 FIELD_LABEL = {
     "id": "Which ones", "fault_locus": "Where the fault is", "ci_id": "Configuration item", "code_ref": "Place in the code",
@@ -107,6 +108,9 @@ FIELD_LABEL = {
     "needs_approval": "Needs approval?", "hop_id": "Hop", "case_key": "Case key", "kept_for": "Kept for",
     "way_in": "How it came in", "opened_by": "What opened it", "says": "What it says", "by": "Who", "at": "When",
     "status_after": "Status after", "method_step": "Triage step", "serves_flows": "Flows it serves", "harm_as_of": "Harm as of",
+    "owner_party_id": "Owner", "on_call_party_id": "On call", "party_id": "Party", "remedy_id": "Remedy",
+    # these replaced the text fields IncidentRole.who and Case.who, labelled "Who" (triage-superseded.csv)
+    "IncidentRole.party_id": "Who", "Case.party_id": "Who",
     # FailureMode.expected holds what the test shows when the mode is NOT the cause; .seen, when it is (triage-data-model.csv).
     "FailureMode.expected": "If not the cause, the test shows", "FailureMode.seen": "If the cause, the test shows",
 }
@@ -119,7 +123,7 @@ ENTITY_TERM = {
     "OperationStep": "Component", "IncidentCase": "Business case", "IncidentCaseFinding": "Business case",
     "IncidentProblem": "Problem", "SubscriptionPost": "Hop", "OutcomeComparison": "Expectation",
     "ImpactStatement": "Impact assessment / impact statement", "Priority": "Priority", "SeverityScheme": "Priority",
-    "KnownError": "Known error",
+    "KnownError": "Known error", "IncidentChange": "Change", "ComponentParty": "Component",
 }
 CONCEPT_TERM = {"Event and alert": "Alert", "Fault location": "Fault localization", "Mitigation": "Mitigation", "Service": "Service"}
 # Labels the drawings and the page itself carry.
@@ -237,7 +241,7 @@ def drop_heading(v, k):
     if len(k["items"]) != 1:
         return v, False
     tok = re.escape(OPEN + k["k"] + SEP + k["items"][0]["c"] + SEP) + "[^" + CLOSE + "]*" + re.escape(CLOSE)
-    out = re.sub(r"(^|; |\. )" + tok + r"(?::|,)? ?(?=\S|$)", r"\1", v).strip()
+    out = re.sub(r"(^|; |\. )" + tok + r"(?!['’]s\b)(?::|,)? ?(?=\S|$)", r"\1", v).strip()
     if out == v:
         return v, False
     if out in ("", ":", "."):
@@ -290,6 +294,7 @@ def kind_label(entity):
 # (parts.csv, draft-part2.csv, the view files) always means the triage; walk and eShop text means the flow, except where
 # it cites the method. "design method step 2" and the like cite a reference's own steps and are left as they are.
 STEP_RE = re.compile(r"\b(?:(design method |diagnostic chain )|([Mm]ethod ))?([Ss])(teps?) (?=\d)")
+SENSED_BEFORE = re.compile(r"(?i)\b(?:flow|triage) $")  # the step already says its sense: not prefixed again
 TRIAGE_BEFORE = re.compile(r"(walk \d\d, |parts\.csv |step_needs, |[Pp]art \d |Its cost shows at |drafted from |come only at )$")
 PART_RE = re.compile(r"(?<![\w-])([Pp])art (?=\d\b)")
 BARE_STEP_RE = re.compile(r"(?<!flow )(?<!triage )(?<!design method )(?<!diagnostic chain )\b[Ss]teps? \d", re.I)
@@ -298,7 +303,7 @@ BARE_PART_RE = re.compile(r"(?<!method )(?<![\w-])[Pp]art \d\b", re.I)
 
 def senses(text, method):
     def step(m):
-        if m.group(1):
+        if m.group(1) or (not m.group(2) and SENSED_BEFORE.search(text[:m.start()])):
             return m.group(0)
         triage = method or m.group(2) or TRIAGE_BEFORE.search(text[:m.start()]) or re.match(r"\d\.\d", text[m.end():])
         word = "triage" if triage else "flow"
@@ -367,6 +372,8 @@ def load_layouts(view_order):
 # Tabletop exercises shown beside the walks: (key, package folder under ../tabletop/, choice label, way in, run).
 # Each run reads its own play log, play-log-run<run>.csv; a second run is a second entry with its own key.
 TABLETOPS = [("T01", "01-change-suspected", "Tabletop 01 (change suspected), run 1", "A change is suspected", 1)]
+# old model names a tabletop package may still use, each read as the name that replaced it
+SUPERSEDED = {r["old"]: r["new"] for r in read("triage-superseded.csv")}
 TT_HELD = "eShop doesn't keep this"
 TT_CAME = "a message in the shop's operations chat channel (inv)"  # arrival.md, "How"
 KEY_RE = re.compile(r"\b(CHG-\d+|KE-\d+|CI-\d+|P\d\d|ST\d|S\d\d|e\d|L\d\d|FM\d+|RM\d+)\b")
@@ -394,7 +401,13 @@ def load_tabletop(folder, step_ids, run):
         if not os.path.exists(p):
             return []
         with open(p, newline="", encoding="utf-8") as f:
-            return list(csv.DictReader(f))
+            rows = list(csv.DictReader(f))
+        for r in rows:  # a package keeps the field names it used; a superseded name reads as its new name
+            fld = r.get("field") or ""
+            for old, new in SUPERSEDED.items():
+                if fld == old or fld.startswith(old + " "):
+                    r["field"] = new + fld[len(old):]
+        return rows
 
     def inv(r, v):
         return v + " (inv)" if r.get("invented", "").strip() == "yes" else v
@@ -863,7 +876,7 @@ def statement(n, values, step_name, expand):
     def slot(x):
         return ["v", x] if x else ["x", "not known"]
     base = v("Baseline.method") or v("Baseline.measure_id")
-    return [slot(v("ImpactStatement.impacted")), ["t", " "], slot(unit), ["t", ", for "], slot(v("Expectation.party")),
+    return [slot(v("ImpactStatement.impacted")), ["t", " "], slot(unit), ["t", ", for "], slot(v("Expectation.party_id")),
             ["t", ", from "], slot(v("ImpactStatement.window_start")), ["t", "; ends: "], slot(v("ImpactStatement.window_end")),
             ["t", "; against normal: "], slot(base), ["t", ". The problem is "], slot(v("ImpactStatement.fault_locus")),
             ["t", "; the cause is "], ["x", "not known"], ["t", ". Not affected: "], slot(v("ImpactStatement.not_affected")),
@@ -881,7 +894,7 @@ CHECK_ITEMS = [("Consequence for customers", None), ("Financial consequence", No
                ("How each figure is known: measured, estimated or not measured", ("ImpactStatement.figure_basis",)),
                ("What is not affected", ("ImpactStatement.not_affected",)),
                ("Where the problem sits", ("ImpactStatement.fault_locus",)),
-               ("Who owns the part located", ("Component.owner",)),
+               ("Who owns the part located", ("Component.owner_party_id",)),
                ("Next update, and what changed since the last", None)]
 
 
@@ -933,7 +946,7 @@ PAGE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Incident triage: what the responder sees, step by step (eShop walks)</title>
+<title>Business-flow incident response: what the responder sees, step by step (eShop walks)</title>
 <style>
 :root{--ink:#1d232b;--mute:#5b6570;--line:#d9dee4;--bg:#f6f7f9;--card:#fff;
 --hold:#1f7a3a;--holdbg:#e3f4e8;--part:#8a5a00;--partbg:#fdf1d8;--brk:#a32020;--brkbg:#fbe3e3;--grey:#555;--greybg:#eceef1;

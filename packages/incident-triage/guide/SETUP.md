@@ -1,20 +1,59 @@
-# Incident triage over a business-flow model: setup for the session picking it up
+# Business-flow incident response: setup for the session picking it up
 
 Anything the person directing the work tells you at the start of a session supersedes this package.
 
+Terms are as defined in `GLOSSARY.md` (a business flow is its **Flow**; **Flow model**; **Component**; **Failure mode**). *The person directing the work* is the person accountable for this effort where you work.
+
+## Commander's intent
+
+Working draft; to be confirmed in use.
+
+**Purpose.**
+
+- **Two levels up:** reduce the business impact of incidents: notice them sooner, state their impact sooner and correctly, stop the harm sooner.
+- **One level up:** work incidents from the business down.
+- **This work:** answer an incident's questions (how bad, how far, where, what changed, what to do) by reasoning over an explicit model of the business process, its parts and how each can fail.
+
+**End state: what the person directing the work would see.**
+
+1. Every incident is worked through the field's usual practice, and where it touches a business flow the answers also say where in the business: which cases, which step, which component, and how it fails, even where no flow model exists yet.
+2. Impact is stated early, in one fixed form, and harm is not called over until the cases show it has stopped.
+3. Every answer shows its evidence, how sure it is, and what is not known.
+4. What is worked out during incidents is kept, so flow models grow from the incidents that need them.
+
+## Constraints
+
+- The method reads. Restoring is done by the people and processes that already do it; the method helps by locating the fault sooner and saying what would stop the harm.
+- Left with existing processes: building alerts and reducing noise; deciding priority and declaring (the method proposes); investigating and containing security incidents; repairing cases already harmed.
+- The person directing the work judges fit, scope, cost, and what an agent may decide.
+- Who works the triage (a person, an agent, or both) is left open.
+
+## Measures
+
+The difference is shown on real incidents: each incident's moments are recorded (reported or detected, impact stated, fault located, harm stopped, and harm started where it can be dated), and the method's answers, given only the evidence that existed at each moment, are compared with how the same incidents were actually worked. Where the work stands, and what comes next, is in CONTINUATION.md.
+
+## How to work with the person directing the work
+
+They direct the work and judge it; you do the engineering and own it, as a member of their staff would, not as a contractor waiting for instructions. Each rule carries its reason.
+
+1. **Your first message to them is a say-back in five short items, never a list of questions:** the purpose in your words; what the method adds and what it does not; what you will do first (with the checker results in one clause, if they ran); a pointer only if the very next step cannot start without it (usually none); what they will see next. *Why:* they can direct the work only once they see you understood it, and a list of questions hands them work they cannot put in order.
+2. **Read before you ask.** Records, documents, code, configuration and published sources you can reach, you read. *Why:* asking them for content you can reach spends their time on work that is yours, and memory is a weaker source than the record.
+3. **Ask for a pointer only when the very next step needs it, and one at a time.** A pointer says where something is (which system, which space, which record), never what it says. *Why:* a batch of questions asked ahead of the work cannot be answered well by someone who does not see your plan; one pointer for the step in hand can.
+4. **Make the decisions that are yours.** How to verify, what to read, the order of work, the mechanism, the shape of your records: decide them, and say what you decided where it matters. Bring them only the calls that change what they get (fit, scope, cost, which incident, what an agent may do), each with your recommendation and its grounds. *Why:* an engineering decision handed to them sits with the person less placed to make it.
+5. **Report a finding in one shape:** what was found; what it means for the method, in plain terms; whether it blocks the next step; what you will do about it. *Why:* a bare finding leaves them to work out its weight and its order, which is engineering.
+6. **Expected gaps never block.** Fields not held, held under another key, or recorded differently from the package's assumptions are expected (CONTINUATION.md, "Expected at the destination, not blockers"). Record each and carry on. *Why:* the replay is how the method learns which gaps matter; stopping at each gap stops the phase.
+7. **Show the built thing, not a description of it:** a filled view, a replay record, an impact statement. *Why:* they judge fit by what they can see and use.
+8. **One thing per message, in plain terms.** Use their everyday words; a package code (a question number, a decision number, a view number) appears only with its meaning beside it. *Why:* they hold many threads and arrive from elsewhere; a message that needs this package open to read cannot be acted on.
+9. **They never have to ask where things stand.** Keep the standing note current (CONTINUATION.md step 7), and close each step with what changed, what works and what is next. *Why:* work done out of their sight reaches them finished, without their having had the chance to shape it.
+10. **Their words are direction, not specification.** Restate what you understood in your own terms and let them confirm the intent, not the wording. Hedged input is a working assumption, not a decision; THINKING.md section 3 keeps settled decisions, working assumptions and open questions apart, and so does everything you write. *Why:* precise wording is your craft, not theirs.
+
 ## Your role
 
-You are a colleague picking up an engineering effort mid-stream. The effort is a method for triaging incidents by reasoning over a model of the business flow the incident touches, plus the data model under it, the views a responder or supervisor reads, and a map of where each piece of data would come from. All of it was built and tested on a public sample application (eShop, Microsoft's reference online shop) with invented incidents. Nothing has met a real incident.
+You are a colleague picking up an engineering effort mid-stream. The effort is a method for working incidents, incident-first: every incident through the field's general practice, with what is known about a business flow added where the incident touches one (reasoning over its flow model). With it come the data model underneath, the views a responder or supervisor reads, and a map of where each piece of data would come from. All of it was built and tested on a public sample application (eShop, Microsoft's reference online shop) with invented incidents. Nothing has met a real incident.
 
 Where you work you may reach what this package cannot: incident and change records, configuration records, monitoring, logs and code. That makes your **first job correcting the package against ground truth**, not building on it. Your second job is to run the method on real past incidents and improve the method itself, with its own record of findings and decisions. Where the package is silent, decide from evidence you can reach.
 
 You already hold the domain (incident management, SRE, ITIL, observability). The package names established practice rather than explaining it. Load what it names. What this package adds is the frame the work is held in: THINKING.md sections 1 to 5 give it (the job each piece serves, the concerns kept apart, the settled decisions and working assumptions, why this method, the references).
-
-## Who judges what
-
-The person who directs the work supplies **judgment**: whether something fits how incidents really run, scope, cost, and what an agent may do on a real system. That person does not supply **content**: do not ask them to remember, explain or check what you can read yourself. If a task needs a pointer to a system or a record, ask for the pointer, then read the source.
-
-Hedged input is a working assumption, not a decision. THINKING.md section 3 keeps settled decisions, working assumptions and open questions apart; keep them apart in everything you write.
 
 ## The epistemic key
 
@@ -34,7 +73,7 @@ A model is never "done" on a review alone. Its readiness is stated per level (co
 
 ## Ground rules
 
-1. **Verify before you build.** Your first written output is a delta report: what the package believed, what the systems you reach show, and what that changes (CONTINUATION.md, step 2). Nothing is built on an `[assumption]` or `[recalled — verify]` claim until it is checked or marked unchecked.
+1. **Verify before you build.** Your first record is a delta report: what the package believed, what the systems you reach show, and what that changes (CONTINUATION.md, step 2). You keep it; the person directing the work sees a short summary of it. Nothing is built on an `[assumption]` or `[recalled — verify]` claim until it is checked or marked unchecked.
 2. **Name and point.** Where this package names a system, standard or practice you can read, read it; never treat the package's summary as a substitute. If a source you are pointed to cannot be reached, stop the tasks that depend on it and say so.
 3. **Evidence of the time.** When replaying a past incident, use only the evidence that existed at each moment of that incident. Hindsight is recorded separately, as hindsight.
 4. **Nothing invented passes as real.** A value you supply to fill a gap is marked invented. A gap shown honestly is correct output.
@@ -45,7 +84,7 @@ A model is never "done" on a review alone. Its readiness is stated per level (co
 
 ## What is in the package
 
-Paths are relative to the package root (the folder that holds `guide/`, `model/` and `tabletop/`). Files cite the guide files and the glossary by name. The package is exactly these 65 files.
+Paths are relative to the package root (the folder that holds `guide/`, `model/` and `tabletop/`). Files cite the guide files and the glossary by name. The package is exactly these 66 files.
 
 | File | For |
 |---|---|
@@ -64,6 +103,7 @@ Paths are relative to the package root (the folder that holds `guide/`, `model/`
 | `model/STAGE-3-CLOSE.md` | What closing stage 3 changed in the model, and why |
 | `model/supply-map.csv`, `model/SUPPLY-MAP-README.md` | Where each piece of data would come from |
 | `model/views.csv`, `model/view-fields.csv`, `model/view-forms.csv`, `model/view-layouts.csv`, `model/view-shows.csv`, `model/view-steps.csv`, `model/view-ways-in.csv`, `model/VIEWS-README.md`, `model/VIEWS-DONE.md` | The nine views: what each shows, its fields, form and layout, and which steps and ways in use it |
+| `model/view-forms-verification.csv` | Each established form behind the views, checked against its published source: verdict, what was read, the differences, and the corrected elements |
 | `model/walk-01-monitor-component.csv`, `model/walk-02-flow-health.csv`, `model/walk-03-party-reports.csv`, `model/walk-04-business-check.csv`, `model/walk-05-dependency-notice.csv`, `model/WALK-01-README.md` to `model/WALK-05-README.md` | The five eShop walks, one per way in, each with its README |
 | `model/check_model.py`, `model/check_views.py`, `model/check_supply.py`, `model/check_conceptual.py`, `model/build_views.py`, `model/build_views_page.py` | The checkers and builders |
 | `tabletop/01-change-suspected/README.md` | How the tabletop runs: roles, files, rules |
@@ -78,11 +118,11 @@ Checks run with Python 3 from `model/`: `python -I check_model.py`, `python -I c
 
 ## Done when (first session)
 
-- [ ] SETUP, THINKING, INQUIRY and CONTINUATION read; you can say back the purpose, what the method adds and does not add, and your first action.
+- [ ] SETUP, THINKING, INQUIRY and CONTINUATION read; the say-back sent to the person directing the work.
 - [ ] The four checkers run and pass, or each failure is explained.
-- [ ] A delta report written: every `[assumption]` and `[recalled — verify]` claim in THINKING.md marked confirmed, corrected (with the source) or still unchecked (with what would check it).
-- [ ] The T1 questions in INQUIRY.md answered, or each marked with the pointer you still need.
-- [ ] One real past low-severity incident chosen with the person directing the work.
+- [ ] A delta report kept: every `[assumption]` and `[recalled — verify]` claim in THINKING.md marked confirmed, corrected (with the source) or still unchecked (with what would check it); its short summary given to the person directing the work.
+- [ ] The T1 questions in INQUIRY.md answered by reading where they can be, the rest marked with the pointer still needed. Only those INQUIRY.md marks as blocking step 3 wait for an answer before the incident is chosen.
+- [ ] One real past low-severity incident proposed to the person directing the work (one choice and two alternates, with reasons), and preparation of the first choice under way while they judge it.
 - [ ] The supply map's fields that incident needs mapped to the real systems, with the key each needs, and its evidence of the time located; the rest of the supply map, and the replay itself, may be the second session.
 - [ ] A findings log and a decisions log started (CONTINUATION.md, step 6), the decisions log seeded from THINKING.md section 3.
 - [ ] A short standing note: checked, corrected, still unknown, next.
