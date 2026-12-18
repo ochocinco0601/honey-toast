@@ -23,14 +23,14 @@ Every claim is tagged with the key in SETUP.md. Where a file in the package hold
 |---|---|---|---|
 | 1 | Frame: the purpose and its terms | done: the purpose accepted as a working draft by the person directing the work, to be confirmed in use; its outcomes' operational meanings still open | The purpose above; `GLOSSARY.md` |
 | 2 | Review the models the triage steps trace to (flow model, case, impact model, links to service records and telemetry) | done | Readiness per model and level (section 7); gaps recorded as open model gaps |
-| 3 | Walk: one scenario per way in, deriving the data model | done: five walks; two ways in not walked (D6) | The data model; `model/WALK-0*-README.md` |
-| 4 | Validate on live data | not done; it happens where real systems can be reached | none |
+| 3 | Walk: one scenario per way in, deriving the data model | done: five walks; two ways in not walked (D6), walked when a real incident arrives that way | The data model; `model/WALK-0*-README.md` |
+| 4 | Test on a real instance: the first walk of the method on a real case with the evidence of the time | **open, due now.** The rerun on the sample application was skipped; the walk on real data was deferred until real systems could be reached, which is where you work. The first replay of a real past incident is this stage | none |
 | 5 | Design the external views | done, good enough for a facilitated tabletop only | Nine views; `views-page.html` |
 | 5a | Supply map | done | `model/supply-map.csv` |
-| 6 | Tabletop | one run and one paired run done; no more invented scenarios (D13) | `tabletop/01-change-suspected/` |
-| 7 | Show the difference in production: replay real past incidents with the evidence of the time, then time real incidents before and after | not started; this is the next work | none |
+| 6 | Tabletop and further rounds of cases | **open:** one round and one paired run done on the sample application; further rounds after stage 4, on real past incidents, published postmortems or a case posed on a real flow (no more invented ones on the sample application, D13) | `tabletop/01-change-suspected/` |
+| 7 | Show the difference in production: time real incidents before and after, per incident (SETUP.md, Measures) | not started; it follows rounds on real cases in stages 4 and 6 | none |
 
-Replaying past incidents with the evidence of the time is the step no stage has done yet: the walks were invented and stage 4 has not run. It is the first real job (CONTINUATION.md, steps 3 to 5).
+The build is not finished: stages 4 and 6 have open work, and two ways in are not yet walked (D6). Replaying a real past incident with the evidence of the time is stage 4, the first walk of the method on a real instance; while stages 4 and 6 are open, using the method at work and building it are the same rounds (SETUP.md, "Your role"). The steps are CONTINUATION.md, steps 3 to 6.
 
 ### Each piece, and the job it serves one and two levels up
 
@@ -41,8 +41,8 @@ Replaying past incidents with the evidence of the time is the step no stage has 
 | **Supply map** | Says how each field the model needs comes to exist: kind, system of record, method, key | The model filled at incident time on real systems, so the method can run on real incidents |
 | **Views** (nine) and the **supervisor's report** (first version only) | Show a person what each step concluded and on what evidence, so they can continue, question, redirect or stop | Safe supervision of the responder, which lets the method be trusted in use |
 | **Impact statement form** (`IMPACT-STATEMENT-FORM.md`) | What step 8 says, with every figure's basis and harm kept apart from missing volume | State impact sooner, and correctly |
-| **Tabletop 01 and the paired run** | Showed what the method adds beyond a capable agent (the statement's form and discipline, not detection) | Set what the method can claim, and that the next evidence must come from real incidents |
-| **This package** | Lets the work continue, and the method improve, with its own records | Stage 7: the method proven, or corrected, on real incidents |
+| **Tabletop 01 and the paired run** | Showed what the method adds beyond a capable agent (the statement's form and discipline, not detection) | Set what the method can claim on an invented case; further rounds use real cases |
+| **This package** | Lets the build continue where real systems can be reached, and the method be used there, with its own records | Stages 4 and 6 run on real cases, then stage 7's measure |
 
 Check at fixed moments, not only when you notice: before you build, launch a worker or report "nothing needs you", name the job one level up and check the step still serves it.
 
@@ -79,7 +79,7 @@ The work runs several concerns at different heights. Keep them separate; a findi
 | D10 | A view counts as done once it passes five checks (`model/VIEWS-DONE.md`), re-judged each time they are used; stage 5 is done when the views can run a facilitated tabletop, not production. | The bar is the next test, not the final tool | the person directing the work |
 | D11 | **Each view's form follows its job** (orient, assess, locate, investigate, decide, communicate), not one shared form for all views. | Each job has an established form (section 11); one form for all would fit none | the person directing the work |
 | D12 | **Nine views**, grouped so that steps share a view only when the responder looks at the same subject. Alternatives rejected: one view per step (steps 3 to 6 would redraw the same cases), one page with everything (hides which data each task needs), one per method part (Part 2 alone looks at four subjects), one per signal layer (steps need more than one layer). | `model/VIEWS-README.md`, "Why this grouping" and "Alternatives considered" | the engineering team |
-| D13 | **Stop rule:** no more invented-scenario tabletops; the next evidence comes from real incidents. Stated before the paired run's results. | One clean invented scenario already showed what such runs can show; more would test the scenario writer, not the method | the engineering team |
+| D13 | **No more invented-scenario tabletops on the sample application.** Further rounds use real past incidents, published postmortems, or a case posed on a real flow (A5). | One clean invented scenario already showed what such runs can show on the sample application; more would test the scenario writer, not the method | the engineering team |
 | D14 | The supply map was done before the tabletop. | A tabletop needs to know which readings could exist at all | the person directing the work |
 | D15 | Severity is **assumed, not modelled**: the model holds a link to the organisation's own severity scheme (reference data, held elsewhere) and does not define one. | Severity schemes are organisation-specific; eShop has none; inventing one would be a value passed off as real (INQUIRY T1.3) | the engineering team |
 | D16 | `Subscription.party_id` **is added** to the logical model (logical change 4 in `model/CONCEPTUAL-README.md`), with changes 1 to 7, which the walks back; changes 8 to 10 are held until a walk exercises them. | It is the only route from a supplier to the flows that depend on it (walk 05, asked from the supplier); the walk-backed changes were applied together as one step, not piecemeal | the engineering team |
@@ -137,9 +137,9 @@ The work runs several concerns at different heights. Keep them separate; a findi
 | Harm stopped, for business cases | 3 |
 | Cases repaired | 3 |
 
-**Reading, by failure kind:** loud technical failures reach mitigation at layer 1; silent business failures need layer 3 from the first step. So the method is expected to add least on a loud, change-caused fault (which is what tabletop 01 was, section 13) and most where nothing technical alerts. Choose replay incidents by failure kind with this in mind (CONTINUATION.md, step 3). Where an AI triage surface already exists (INQUIRY T1.5), place it in this table before positioning the method against it.
+**Reading, by failure kind:** loud technical failures reach mitigation at layer 1; silent business failures need layer 3 from the first step. So the method is expected to add least on a loud, change-caused fault (which is what tabletop 01 was, section 13) and most where nothing technical alerts. Choose replay incidents by failure kind with this in mind (CONTINUATION.md, step 3). Where an AI triage surface already exists (INQUIRY T1.5), it is context: note where it sits in this table. Positioning the method against it is not a line of work unless the person directing the work asks for it.
 
-**How to judge the options: one test for all of them.** Replay past incidents with the evidence frozen as it existed at each moment. For each option, record when it produced a correct impact assessment, the fault's location, the mitigation, and the list of affected cases; score each against what actually happened. Nothing is broken on purpose. `[judgment]`
+**What the method adds on a round:** run the same incident with and without the method, yours to run if it needs nothing from the person directing the work and touches nothing they control, otherwise proposed with its cost (CONTINUATION.md, step 5). Judging the other options (platforms, an existing surface) by the same test is later, and only if the person directing the work asks for it. The test: replay past incidents with the evidence frozen as it existed at each moment. For each option, record when it produced a correct impact assessment, the fault's location, the mitigation, and the list of affected cases; score each against what actually happened. Nothing is broken on purpose. `[judgment]`
 
 ## 5. The references the reasoning stands on
 
@@ -176,7 +176,7 @@ Readiness words: drafted, reviewed, walked.
 | Model | Conceptual | Logical | Physical | External |
 |---|---|---|---|---|
 | Triage method (Part 1, Part 2) | reviewed | drafted at the grain of "what each step needs" (`model/draft-part2-needs.csv`); fields come from the data model | none | the views |
-| Triage data model | reviewed (19 concepts, 47 relationships; `model/CONCEPTUAL-README.md`) | `[walked on a sample case]` five times, each walk reviewed; 54 entities, 247 attributes, 79 relationships; checker passes `[checked]` | eShop only (`model/triage-data-model-eshop.csv`, 706 rows) | nine views, reviewed; good enough for a facilitated tabletop, not for production |
+| Triage data model | reviewed (19 concepts, 47 relationships; `model/CONCEPTUAL-README.md`) | `[walked on a sample case]` five times, each walk reviewed; 56 entities, 255 attributes, 88 relationships; checker passes `[checked]` | eShop only (`model/triage-data-model-eshop.csv`, 706 rows) | nine views, reviewed; good enough for a facilitated tabletop, not for production |
 | Supply map | reviewed | 247 rows, one per field; checker passes `[checked]` | names kinds of system of record, not real systems | n/a |
 | Impact statement form | reviewed | terms and value lists; no keys | the statement has no store | three forms (update, resolution, postmortem) `[drafted]` |
 
@@ -224,7 +224,7 @@ Files: `model/triage-data-model.csv` (attributes, with meaning, key, cardinality
 File: `model/supply-map.csv`, explained in `model/SUPPLY-MAP-README.md`. One row per field: its **kind**, its **system of record**, the **method** that fills it, **when** it must exist, the **key needed** to join it, and whether its absence stalls a tabletop or only production.
 
 - Five kinds `[reviewed]`: **design** (what the system is: flows, stages, parts, failure modes; from code and mapping), **reference** (held by other management systems: owner, on-call, criticality, configuration item, changes, known errors, severity scheme), **runtime** (emitted while the system runs), **recorded** (written by the responder during the incident), **computed** (from other fields).
-- On eShop, of 247 fields: 52 exist, 3 computable, 47 held by another system, 3 proposed, 2 not emitted, 14 left blank, 126 missing. 86 would stall production, mostly because the views do not exist as software (53), the code records no case key and related facts (14), and business-check output is not taken in (11). `[checked]` (counted by `check_supply.py`); eShop figures, not those of any real environment.
+- On eShop, of the 247 fields before logical changes 1 to 7 added eight: 52 exist, 3 computable, 47 held by another system, 3 proposed, 2 not emitted, 14 left blank, 126 missing. 86 would stall production, mostly because the views do not exist as software (53), the code records no case key and related facts (14), and business-check output is not taken in (11). `[checked]` (counted by `check_supply.py`); eShop figures, not those of any real environment.
 - Six supply methods have nothing yet: mapping the links by hand; linking to the organisation's registers by key; taking in arrivals other than alerts; the views as a working record; instrumenting the case key; setting normal levels and objectives. `[reviewed]`
 - The source-to-target and system-of-record framing is data-integration practice (DAMA-DMBOK). `[recalled — verify]`
 
